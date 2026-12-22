@@ -1,5 +1,6 @@
 package dev.larpest.hunger.mixin.client;
 
+import dev.larpest.hunger.HungerConfig;
 import dev.larpest.hunger.client.HungerHud;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.hud.InGameHud;
@@ -20,6 +21,7 @@ abstract class InGameHudMixin {
 
     @Inject(method = "render(FZII)V", at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glDisable(I)V", ordinal = 1))
     private void larpest$renderFood(float tickDelta, boolean screenOpen, int mouseX, int mouseY, CallbackInfo ci) {
+        if (!HungerConfig.enabled()) return;
         HungerHud.render((InGameHud) (Object) this, this.minecraft);
     }
 }

@@ -2,6 +2,7 @@ package dev.larpest.creative.mixin.client;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import dev.larpest.creative.CreativeBreak;
+import dev.larpest.creative.CreativeConfig;
 import net.minecraft.client.SingleplayerInteractionManager;
 import net.minecraft.entity.player.PlayerEntity;
 import net.modificationstation.stationapi.api.entity.player.PlayerHelper;
@@ -23,12 +24,14 @@ abstract class SingleplayerInteractionManagerCreativeMixin {
             target = "Lnet/minecraft/block/Block;getHardness(Lnet/minecraft/entity/player/PlayerEntity;)F")
     )
     private float larpest$instantBreakHardness(float hardness) {
+        if (!CreativeConfig.enabled()) return hardness;
         PlayerEntity player = PlayerHelper.getPlayerFromGame();
         return player != null && CreativeBreak.canBreakInstantly(player) ? 1.0F : hardness;
     }
 
     @Inject(method = "processBlockBreakingAction(IIII)V", at = @At("HEAD"), cancellable = true)
     private void larpest$breakDuringProcessing(int x, int y, int z, int side, CallbackInfo ci) {
+        if (!CreativeConfig.enabled()) return;
         PlayerEntity player = PlayerHelper.getPlayerFromGame();
         if (player == null || !CreativeBreak.canBreakInstantly(player)) return;
 

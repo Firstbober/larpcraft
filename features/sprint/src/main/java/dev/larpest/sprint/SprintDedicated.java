@@ -19,6 +19,7 @@ public final class SprintDedicated {
 
     /** Sprint cost from the position change in an accepted movement packet. */
     private static void chargeMovement(ServerMovement.Step step) {
+        if (!SprintConfig.enabled()) return;
         ServerPlayerEntity player = step.player();
         if (!PlayerDataTracker.isSprinting(player)) return;
         if (!SprintLogic.canSprint(player)) {

@@ -1,5 +1,6 @@
 package dev.larpest.hunger.mixin;
 
+import dev.larpest.hunger.HungerConfig;
 import dev.larpest.hunger.Eating;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
@@ -16,6 +17,7 @@ abstract class MushroomStewItemMixin {
     @Inject(method = "use", at = @At("HEAD"), cancellable = true)
     private void larpest$beginEating(ItemStack stack, World world, PlayerEntity player,
                                      CallbackInfoReturnable<ItemStack> cir) {
+        if (!HungerConfig.enabled()) return;
         ItemStack result = Eating.use(stack, world, player);
         if (result != null) cir.setReturnValue(result);
     }

@@ -1,6 +1,7 @@
 package dev.larpest.creative.mixin;
 
 import dev.larpest.core.Abilities;
+import dev.larpest.creative.CreativeConfig;
 import dev.larpest.creative.CreativeItems;
 import dev.larpest.creative.GameModes;
 import net.minecraft.entity.Entity;
@@ -24,17 +25,20 @@ abstract class PlayerEntityCreativeMixin {
     /** A world that moves its own player: landing ends flight on its tick. Dedicated servers use applied packets. */
     @Inject(method = "tickMovement()V", at = @At("RETURN"))
     private void larpest$finishAuthorityFlightTick(CallbackInfo ci) {
+        if (!CreativeConfig.enabled()) return;
         PlayerEntity player = (PlayerEntity) (Object) this;
         if (!player.world.isRemote && !GameModes.dedicated()) GameModes.tick(player);
     }
 
     @Inject(method = "onLanding(F)V", at = @At("HEAD"), cancellable = true)
     private void larpest$skipMayFlyFall(float fallDistance, CallbackInfo ci) {
+        if (!CreativeConfig.enabled()) return;
         if (Abilities.get((PlayerEntity) (Object) this).mayFly()) ci.cancel();
     }
 
     @Inject(method = "interact(Lnet/minecraft/entity/Entity;)V", at = @At("HEAD"))
     private void larpest$captureEntityUse(Entity target, CallbackInfo ci) {
+        if (!CreativeConfig.enabled()) return;
         PlayerEntity player = (PlayerEntity) (Object) this;
         ItemStack stack = player.getHand();
         larpest$preserveEntityUse = stack != null && CreativeItems.keepsMaterials(player);
@@ -48,6 +52,7 @@ abstract class PlayerEntityCreativeMixin {
 
     @Inject(method = "interact(Lnet/minecraft/entity/Entity;)V", at = @At("RETURN"))
     private void larpest$restoreEntityUse(Entity target, CallbackInfo ci) {
+        if (!CreativeConfig.enabled()) return;
         if (!larpest$preserveEntityUse) return;
 
         PlayerEntity player = (PlayerEntity) (Object) this;

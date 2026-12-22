@@ -11,6 +11,7 @@ public final class SprintMelee {
 
     /** A sprint ends on a melee hit that knocked the target back, not on incoming damage. */
     public static void onMeleeHit(PlayerAttack.Hit hit) {
+        if (!SprintConfig.enabled()) return;
         if (!hit.player().world.isRemote && hit.knockedBack() && hit.target() instanceof LivingEntity) {
             PlayerDataTracker.setSprinting(hit.player(), false);
         }

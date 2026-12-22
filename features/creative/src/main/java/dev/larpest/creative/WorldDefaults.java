@@ -26,12 +26,14 @@ public final class WorldDefaults {
 
     @EventListener
     public static void load(WorldPropertiesEvent.Load event) {
+        if (!CreativeConfig.enabled()) return;
         GameMode mode = CreativeRules.parse(event.nbt.getString(KEY));
         if (mode != null) BY_PROPERTIES.put(event.worldProperties, mode);
     }
 
     @EventListener
     public static void save(WorldPropertiesEvent.Save event) {
+        if (!CreativeConfig.enabled()) return;
         GameMode mode = BY_PROPERTIES.get(event.worldProperties);
         event.nbt.putString(KEY, (mode == null ? GameMode.SURVIVAL : mode).name().toLowerCase(Locale.ROOT));
     }

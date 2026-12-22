@@ -69,7 +69,7 @@ abstract class MinecraftServerSmokeMixin {
             SmokeChecks.LOGGER.error("LARPEST-SMOKE: FAIL {}", failures);
             Runtime.getRuntime().halt(1);
         }
-        SmokeChecks.LOGGER.info("LARPEST-SMOKE: OK modules={}", Features.initialized());
+        SmokeChecks.LOGGER.info("LARPEST-SMOKE: OK modules={} off={}", Features.initialized(), SmokeChecks.off());
         if (!LARPEST_MULTIPLAYER) stop();
     }
 
@@ -83,8 +83,8 @@ abstract class MinecraftServerSmokeMixin {
         }
         boolean hunger = Features.isInitialized("larpest-hunger");
         boolean sprint = Features.isInitialized("larpest-sprint");
-        boolean creative = Features.isLoaded("larpest-creative");
-        boolean blocks = Features.isLoaded("larpest-blocks");
+        boolean creative = Features.isEnabled("larpest-creative");
+        boolean blocks = Features.isEnabled("larpest-blocks");
         if (!hunger && !sprint && !creative && !blocks) {
             // Nothing would ever stop the server, so fail now instead of waiting for a client that cannot pass.
             SmokeChecks.LOGGER.error("LARPEST-MULTIPLAYER-SMOKE: SERVER FAIL no multiplayer scenario is installed: select larpest-sprint, larpest-hunger, larpest-creative, or larpest-blocks");
@@ -116,6 +116,7 @@ abstract class MinecraftServerSmokeMixin {
             case "biomes" -> dev.larpest.smoke.biomes.BIOMESMultiplayerServerSmoke.serverTick(server);
             case "mobs" -> dev.larpest.smoke.mobs.MOBSMultiplayerServerSmoke.serverTick(server);
             case "structures" -> dev.larpest.smoke.structures.STRUCTURESMultiplayerServerSmoke.serverTick(server);
+            case "legacy-off", "toggle-mismatch" -> dev.larpest.smoke.ToggleMultiplayerServerSmoke.tick(server);
             default -> { }
         }
     }

@@ -1,5 +1,6 @@
 package dev.larpest.hunger.mixin;
 
+import dev.larpest.hunger.HungerConfig;
 import dev.larpest.core.PlayerDataTracker;
 import dev.larpest.hunger.HungerServer;
 import net.minecraft.entity.player.PlayerEntity;
@@ -14,6 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class PlayerEntityHungerMixin {
     @Inject(method = "tick", at = @At("TAIL"))
     private void larpest$hungerTick(CallbackInfo ci) {
+        if (!HungerConfig.enabled()) return;
         PlayerEntity player = (PlayerEntity) (Object) this;
         if (!player.world.isRemote) HungerServer.tick(player);
     }
@@ -25,11 +27,13 @@ abstract class PlayerEntityHungerMixin {
     @ModifyArg(method = "tickMovement", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/entity/player/PlayerEntity;heal(I)V"), index = 0)
     private int larpest$ownPeacefulHealing(int amount) {
+        if (!HungerConfig.enabled()) return amount;
         return 0;
     }
 
     @Inject(method = "jump", at = @At("TAIL"))
     private void larpest$jumpExhaustion(CallbackInfo ci) {
+        if (!HungerConfig.enabled()) return;
         PlayerEntity player = (PlayerEntity) (Object) this;
         if (!player.world.isRemote && !PlayerDataTracker.isSprinting(player)) {
             HungerServer.addExhaustion(player, 0.05F);

@@ -14,6 +14,7 @@ public final class GameModeCommands {
     }
 
     public static void register() {
+        if (!CreativeConfig.enabled()) return;
         Commands.register(new Commands.Root() {
             @Override
             public String name() {
@@ -22,6 +23,7 @@ public final class GameModeCommands {
 
             @Override
             public void run(String arguments, Commands.Context context) {
+                if (!CreativeConfig.enabled()) return;
                 gameMode(arguments, context);
             }
         });
@@ -33,6 +35,7 @@ public final class GameModeCommands {
 
             @Override
             public void run(String arguments, Commands.Context context) {
+                if (!CreativeConfig.enabled()) return;
                 defaultGameMode(arguments, context);
             }
         });

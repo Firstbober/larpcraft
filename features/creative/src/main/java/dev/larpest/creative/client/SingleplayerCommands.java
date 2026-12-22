@@ -1,6 +1,7 @@
 package dev.larpest.creative.client;
 
 import dev.larpest.core.Commands;
+import dev.larpest.creative.CreativeConfig;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.PlayerEntity;
@@ -11,6 +12,7 @@ public final class SingleplayerCommands {
     }
 
     public static boolean dispatch(Minecraft minecraft, String line) {
+        if (!CreativeConfig.enabled()) return false;
         PlayerEntity self = minecraft.player;
         if (self == null || self.world == null || self.world.isRemote) return false;
 

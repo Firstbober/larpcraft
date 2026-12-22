@@ -23,6 +23,7 @@ public final class HungerDedicated {
     }
 
     private static void send(PlayerEntity player, HungerStateS2CPacket packet) {
+        if (!HungerConfig.enabled()) return;
         ((ServerPlayerEntity) player).networkHandler.sendPacket(packet);
     }
 
@@ -31,6 +32,7 @@ public final class HungerDedicated {
      * tick of a jump that is not a sprint jump (the sprint jar charges those itself).
      */
     private static void chargeMovement(ServerMovement.Step step) {
+        if (!HungerConfig.enabled()) return;
         PlayerEntity player = step.player();
         HungerServer.chargeSwim(player, step.x(), step.z());
         if (!PlayerDataTracker.isSprinting(player) && step.wasOnGround()

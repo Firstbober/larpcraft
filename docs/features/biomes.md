@@ -135,5 +135,5 @@ StationAPI's `WorldGenEvent.ChunkDecoration` (`biome`, `x`, `z`, `random`, `worl
 - Water colour and water fog (swamp #617b64, #232317) are not delivered; altitude snow on the windswept hills is not delivered (`Biome#canSnow()` has no position).
 - No vegetation or mob of the 26.4.1 biomes is generated: mushroom islands carry no mushrooms, swamps no oaks or lily pads (M2d / later content).
 - Chunks that already exist keep their blocks with two exceptions shared with vanilla: mycelium can spread onto dirt in a neighbouring old chunk, and water of a new river can flow across a chunk border once updated.
-- Removing the jar from a world that used it leaves unknown blocks (plan §11).
+- Removing the jar from a world that used it, or turning it off, leaves unknown blocks (plan §11).
 - **Needs the user:** confirm that carving rivers and raising islands in new chunks is wanted, or restrict the jar to labels and surface edits (rivers would then be flat ground only).

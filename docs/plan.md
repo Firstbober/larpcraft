@@ -43,8 +43,8 @@ Status: **M2 content done** (2026-12-22), after M2a blocks (2026-12-21) and M1 p
 | Reference version | **26.4.1** for every feature. Older versions only to explain *why* a mechanic exists, never as spec. |
 | Assets | Mojang-derived textures/sounds ship as **placeholders**, each tracked in `assets.provenance.json` for the artist to repaint. Code is always original. |
 | First scope | Scaffold + `sprint` + `hunger` + `creative` |
-| Config | **Removing the jar is the only on/off switch** — no `enabled` entry. Entries: 26.4.1's own options, plus hunger and sprint hunger-cost values (requested 2026-12-19). Defaults always 26.4.1; no presets; no per-world settings. |
-| Naming | mod id `larpest` (core), `larpest-<feature>`; namespace = mod id; maven group `dev.larpest`; packages `dev.larpest.<module>` |
+| Config | **One on/off entry per jar, `Feature → Enabled`**: off behaves as if the jar were absent, after a restart. Larpest warns instead of blocking a world that used the feature. Back up the world before changing its enabled content. Other entries: 26.4.1's own options, plus hunger and sprint hunger-cost values. No presets or per-world settings. |
+| Naming | mod id `larpest` (core), `larpest-<theme>` such as `larpest-mobs` or `larpest-structures`, never a version prefix (decided 2026-12-22): a new feature joins the theme jar it belongs to, or gets its own theme jar when it is large enough, and jars may merge later. Namespace = mod id; maven group `dev.larpest`; packages `dev.larpest.<module>` |
 | Versions | b1.7.3 only. Core stays version-agnostic where it costs nothing. |
 | License | "All Rights Reserved" in every `fabric.mod.json` until you choose one. |
 
@@ -97,8 +97,8 @@ Build rules:
 - **Use `implementation(project(path = ":core", configuration = "namedElements"))` for sibling modules.** Loom's default variant points at the intermediary production jar, which cannot run on the named dev classpath. Pack assembly uses `remapJar` outputs.
 - **StationAPI event listeners are `public static`** unless the class registers a privileged `MethodHandles.lookup()`.
 - **`InitEvent` order is not dependency order** (features ran before core in the smoke run): core contracts must be safe as static initializers, never initialized in core's own `InitEvent`.
-- **Attachment types are registered by the jar that owns the data, in the static initializer of its entrypoint class.** `PlayerData` refuses a registration after the first player data was used; `LarpestCore` registers only core's own (`Abilities`).
-- **Core mixins own shared injection points** and dispatch to listeners: `ServerMovement` (accepted movement packets on a dedicated server), `PlayerAttack` (melee hits around the target's damage call), `PlayerDamage` (a player's damage, with a veto). A feature registers its listener in its entrypoint's static initializer and never adds its own mixin there.
+- **Attachment types belong to the jar that owns the data.** Register them before reading any player data, but after config load for optional features. `LarpestCore` registers only core's own (`Abilities`).
+- **Core mixins own shared injection points** and dispatch to listeners: `ServerMovement` (accepted movement packets on a dedicated server), `PlayerAttack` (melee hits around the target's damage call), `PlayerDamage` (a player's damage, with a veto). Features listen through core rather than adding another mixin at the same point.
 - **Commands are core `Commands` roots.** b1.7.3 has no registry, so core's hook in `ServerCommandHandler#executeCommand` offers each line to the registered roots first; a singleplayer chat line reaches the same roots through a local context.
 - **Dedicated-server-only classes load only on the server.** Fabric Loader refuses `ServerPlayerEntity`, `ServerPlayNetworkHandler` and `MinecraftServer` on a client (`Cannot load class … in environment type CLIENT`), and the verifier loads them for a cast, an `instanceof` or an assignability check. Code that names them lives in a class that only the `stationapi:event_bus_server` entrypoint loads (`SprintDedicated`, `HungerDedicated`), and common code reaches it through a hook field.
 - **Feature mixins preserve the vanilla path.** Prefer `@Inject`; use an argument modifier when the call needs to remain intact. Avoid `@Overwrite` or `@Redirect`.
@@ -190,11 +190,12 @@ Run from the repo root. `tools/lp` requires Python 3.11+ and uses the wrapper; c
 | `gradle assembleInstance` | `build/pack/mods`, Prism/MultiMC instance in `build/pack/instance`, zip in `build/distributions/` |
 
 ### 8.5 Config
-- **One GCAPI root per jar** (`@ConfigRoot`, YAML), screen reachable from ModMenu: GCAPI registers a ModMenu `ConfigScreenFactory`. Core declares no entries; it only carries the sync repair (§5).
-- **No `enabled` entry.** Removing the jar is the only switch.
+- **One GCAPI root per jar** (`@ConfigRoot`, YAML), reachable from ModMenu. Core has no configuration screen.
+- **One on/off entry per jar: `Feature → Enabled`.** The switch applies only at startup. A disabled jar adds no gameplay content or behavior. Multiplayer requires the same enabled set; Larpest rejects mismatches at login before StationAPI syncs registries.
+- **Login carries the enabled set.** The client sends its eight feature flags in the login hello packet's dimension byte (`FeatureSync`, fixed append-only bit order: sprint, hunger, creative, blocks, food, biomes, mobs, structures). The server compares before StationAPI's registry sync and disconnects with both sides' differences; a client that sends none counts as having none.
 - **Defaults are 26.4.1.** Every entry names the reference member it mirrors; acceptance checks run at defaults.
 - **Gameplay entries are server-synced** (`multiplayerSynced = true`): GCAPI delivers the server's values at login, so client-side prediction matches server decisions; local values apply in singleplayer and again after leaving a server. Client-only entries are not synced.
-- **When values apply.** Singleplayer: live from the config screen, because rule code reads the settings object on every call. Dedicated server: read from the server's file at start, so file edits apply on restart.
+- **When other settings apply.** Singleplayer: live from the config screen. Dedicated server: read from the server's file at start; file edits apply on restart.
 - **Numeric limits.** GCAPI rejects malformed values. Sprint clamps valid numeric input to the documented effective ranges at use, without rewriting the player's file.
 - **Rule functions are pure and unit-tested** with defaults and at least one non-default value per entry; knob wiring needs no server boot.
 - **No presets, no per-world settings.**
@@ -223,6 +224,7 @@ Run from the repo root. `tools/lp` requires Python 3.11+ and uses the wrapper; c
 | **M2c biomes — done** | `larpest-biomes`: ocean, river, swamp, extreme hills, mushroom island; ravines | new chunks use the biome set; old chunks unchanged (19 unit tests; seed-1 sites, reload and loopback smokes) |
 | **M2d mobs — done** | `larpest-mobs`: enderman, cave spider, silverfish | spawn, AI, drops; silverfish needs M2a's infested block (6 unit tests; gameplay and loopback smokes: infested stone by hand in 24 ticks, three mobs and a pearl tracked to a client) |
 | **M2e structures — done** | `larpest-structures`: abandoned mineshafts and villages (no villagers; strongholds dropped with the End on 2026-12-21) | generates from M2a blocks only; absent without that jar (unit tests; seed-0 presence and absence smokes; loopback structure digest equal on both sides) |
+| **M2.1 toggles and naming — done** | content jars renamed to theme ids (`larpest-blocks`, `larpest-food`, `larpest-biomes`, `larpest-mobs`, `larpest-structures`); every jar has a restart-only `Feature → Enabled`, captured after the config load; core's world feature record warns and loads; the client's eight feature flags travel in the login hello packet and the server rejects a differing set before registry sync | 91 unit tests; `tools/lp smoke toggles` passes (eight single-jar-off boots; the trio off on both sides with a live config flip ignored; clients with structures and with blocks+creative off rejected before admission, both sides named; one saved world reloaded with sprint disabled, missing and restored, each warning checked); food loopback three times, blocks loopback, the sprint/hunger/creative chain, the stand-in and the blocks+food content chain pass |
 | M4 Later content | redstone components, wood types, horses, … | per-feature specs |
 
 ## 11. Risks and open items
@@ -232,15 +234,15 @@ Run from the repo root. `tools/lp` requires Python 3.11+ and uses the wrapper; c
 | StationAPI is `2.0.0-alpha` — API churn | pin exact version; isolate StationAPI touches behind core where cheap; bump deliberately |
 | Future content jars may make saves depend on the pack | use the subset matrix for boot compatibility; test affected saves before removing a content jar |
 | Mixin conflicts between our jars and other Babric mods | rules 4–5; smoke-run with the full pack, not single jars |
-| Flattening changes world format | feature jars become world locks; core records enabled features in `WorldProperties` and warns on mismatch |
+| Flattening changes world format | Larpest remembers which features a world was saved with and warns if one is now disabled or missing. It does not block the load or guarantee that unknown content survives saving. |
 | Legal: Mojang code/content in jars | code original; assets tracked as placeholders; `tools/reference/` gitignored; mod requires owning the game |
 | StationAPI numbers its managed packets in registration order, and that order differed between runs and between the dev client and the dev server (ids 7–17); the client may print `Bad packet id` for StationAPI packets that arrive while it is leaving a server | `larpest-sprint:sprint` sat at id 6 on both sides and decoded in every run; every new Larpest packet joins the multiplayer smoke before it ships |
 | Vanilla's hurt window ignores an equal or smaller damage within 10 ticks of the previous one; Beta health is whole-numbered | gameplay rules assume real intervals; smoke scenarios shorten intervals but read damage after the window, and fractional regeneration goes through a saved carry |
-| A client and a server whose jar sets differ can disagree on sprint eligibility; the client then keeps its predicted sprint and asks again every tick while the server refuses | supported packs run the same jars on both sides; with a food system on both, eligibility follows the synced values |
+| A client and server with different features may disagree about registered content or gameplay | Use matching Larpest versions and enabled features. Login rejects a mismatch before registry sync; gameplay settings still follow the server after joining. |
 | Eating animation / item-use state has no b1.7.3 equivalent | solved in core `PlayerDataTracker` entry 30 (item-use ticks), shared by observers |
 | Prism instance import not exercised (no Prism Launcher on the dev box) | `assembleInstance` mirrors the official `babric/prism-instance` zip plus `minecraft/mods/`; first import is part of M1 manual acceptance |
 | M2a is the first jar with binary assets; every existing module's `assets.provenance.json` is empty, so the manifest path, `source` format and ModMenu/creative icon lookup are untested with real textures | exercised 2026-12-21: the catalog check asserts a stitched icon sprite for every block and captures the catalog's last rows, and `check` covers the manifest; the textures themselves are placeholders awaiting the artist (`gradle assetWorklist`) |
-| A content jar removed from a world leaves unknown blocks/items in saves | same as the existing world-lock risk: `smokeMatrix` boots every subset, and a removed content jar is documented as unsupported for worlds that used it |
+| A content jar removed or turned off may leave unknown blocks, items or entities in saves | Back up the world before changing the enabled set; do not rely on re-enabling a jar to recover content from a save made while it was off. |
 | Playing requires a Microsoft account owning Java Edition | build and headless smoke do not |
 | License undecided | every `fabric.mod.json` says "All Rights Reserved" until chosen |
 

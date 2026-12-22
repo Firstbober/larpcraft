@@ -1,5 +1,6 @@
 package dev.larpest.sprint;
 
+import dev.larpest.core.FeatureToggle;
 import net.glasslauncher.mods.gcapi3.api.ConfigCategory;
 import net.glasslauncher.mods.gcapi3.api.ConfigEntry;
 import net.glasslauncher.mods.gcapi3.api.ConfigRoot;
@@ -7,19 +8,30 @@ import net.glasslauncher.mods.gcapi3.api.ConfigRoot;
 /**
  * Larpest Sprint's config: one GCAPI root in {@code config/larpest-sprint/config.yml}.
  *
- * <p>There is no on/off entry; removing the jar is the only switch. Every default is the 26.4.1 value.
- * GCAPI constructs this class for the {@code gcapi3} entrypoint and loads the file into it, which is when
- * {@link #INSTANCE} is set.
+ * <p>The Feature/Enabled entry leaves the jar installed but makes it behave as absent; changes apply after restart.
+ * Every default is the 26.4.1 value. GCAPI constructs this class for the {@code gcapi3} entrypoint and sets
+ * {@link #INSTANCE} when it loads the file.
  */
-public final class SprintConfig {
+public final class SprintConfig implements FeatureToggle {
     /** The loaded config; non-null once GCAPI has run its pre-launch load. */
     public static SprintConfig INSTANCE;
+
+    private static boolean startupEnabled = true;
 
     @ConfigRoot(value = "config", visibleName = "Larpest Sprint", index = 0)
     public final Root root = new Root();
 
     public SprintConfig() {
         INSTANCE = this;
+    }
+
+    @Override
+    public void captureStartupToggle() {
+        startupEnabled = root.feature.enabled;
+    }
+
+    public static boolean enabled() {
+        return startupEnabled;
     }
 
     public static boolean toggleSprint() {
@@ -47,11 +59,20 @@ public final class SprintConfig {
     }
 
     public static final class Root {
+        @ConfigCategory(name = "Feature")
+        public final Feature feature = new Feature();
+
         @ConfigCategory(name = "Client")
         public final Client client = new Client();
 
         @ConfigCategory(name = "Gameplay", multiplayerSynced = true)
         public final Gameplay gameplay = new Gameplay();
+    }
+
+    public static final class Feature {
+        @ConfigEntry(name = "Enabled", requiresRestart = true,
+            comment = "Off: the jar stays installed but adds nothing. Back up worlds before disabling. Applies after a restart.")
+        public Boolean enabled = Boolean.TRUE;
     }
 
     /** Local to each player; changes apply immediately and are not synced. */

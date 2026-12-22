@@ -21,6 +21,7 @@ public final class Eating {
 
     /** Returns null for vanilla to handle non-food items; every food use cancels vanilla's instant healing. */
     public static ItemStack use(ItemStack stack, World world, PlayerEntity player) {
+        if (!HungerConfig.enabled()) return null;
         if (stack == null || stack.count <= 0 || FoodProperties.get(stack) == null) return null;
         if (world.isRemote) {
             clientPrediction.test(player, stack);
@@ -32,6 +33,7 @@ public final class Eating {
 
     /** Starts eating the held food if allowed, or accepts an idempotent repeat for the same item. */
     public static boolean begin(PlayerEntity player) {
+        if (!HungerConfig.enabled()) return false;
         if (player.dead) return false;
         PlayerInventory inventory = player.inventory;
         ItemStack stack = inventory.main[inventory.selectedSlot];
@@ -51,6 +53,7 @@ public final class Eating {
 
     /** Stops an active use on the authority and clears the shared hand-use timer. */
     public static void cancel(PlayerEntity player) {
+        if (!HungerConfig.enabled()) return;
         HungerState state = HungerState.get(player);
         state.eatTicks = 0;
         state.eatingItem = 0;
@@ -58,11 +61,13 @@ public final class Eating {
     }
 
     public static boolean isEating(PlayerEntity player) {
+        if (!HungerConfig.enabled()) return false;
         return HungerState.get(player).eatTicks > 0;
     }
 
     /** Advances the authoritative use timer and consumes one item on completion, unless the player has infinite materials. */
     public static void tick(PlayerEntity player) {
+        if (!HungerConfig.enabled()) return;
         HungerState state = HungerState.get(player);
         if (state.eatTicks <= 0) return;
 

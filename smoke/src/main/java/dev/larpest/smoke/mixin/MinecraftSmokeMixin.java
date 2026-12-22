@@ -5,6 +5,7 @@ import dev.larpest.smoke.SmokeChecks;
 import dev.larpest.smoke.client.BlocksGameplaySmoke;
 import dev.larpest.smoke.client.CreativeMultiplayerClientSmoke;
 import dev.larpest.smoke.client.GameplaySmoke;
+import dev.larpest.smoke.mixin.client.DisconnectedScreenAccessor;
 import dev.larpest.smoke.client.MultiplayerSprintSmoke;
 import dev.larpest.smoke.creative.CreativeGameplaySmoke;
 import dev.larpest.smoke.hunger.HungerGameplaySmoke;
@@ -16,6 +17,7 @@ import dev.larpest.smoke.structures.STRUCTURESGameplaySmoke;
 import net.minecraft.client.InteractionManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screen.DisconnectedScreen;
 import net.minecraft.client.gui.screen.TitleScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -58,6 +60,9 @@ abstract class MinecraftSmokeMixin {
     private boolean larpest$titleChecked;
 
     @Unique
+    private boolean larpest$disconnectLogged;
+
+    @Unique
     private long larpest$deadline;
 
     @Unique
@@ -67,14 +72,14 @@ abstract class MinecraftSmokeMixin {
     @Inject(method = "pauseGame", at = @At("HEAD"), cancellable = true)
     private void larpest$keepSmokeWorldRunning(CallbackInfo ci) {
         // The pause menu releases every key and would end a smoke-driven sprint or an emulated item use.
-        if ((Features.isLoaded("larpest-sprint") && GameplaySmoke.started())
-            || (Features.isLoaded("larpest-hunger") && HungerGameplaySmoke.started())
-            || (Features.isLoaded("larpest-creative") && CreativeGameplaySmoke.started())
-            || (Features.isLoaded("larpest-blocks") && BlocksGameplaySmoke.started())
-            || (Features.isLoaded("larpest-food") && FOODGameplaySmoke.started())
-            || (Features.isLoaded("larpest-biomes") && BIOMESGameplaySmoke.started())
-            || (Features.isLoaded("larpest-mobs") && MOBSGameplaySmoke.started())
-            || (Features.isLoaded("larpest-structures") && STRUCTURESGameplaySmoke.started())
+        if ((Features.isEnabled("larpest-sprint") && GameplaySmoke.started())
+            || (Features.isEnabled("larpest-hunger") && HungerGameplaySmoke.started())
+            || (Features.isEnabled("larpest-creative") && CreativeGameplaySmoke.started())
+            || (Features.isEnabled("larpest-blocks") && BlocksGameplaySmoke.started())
+            || (Features.isEnabled("larpest-food") && FOODGameplaySmoke.started())
+            || (Features.isEnabled("larpest-biomes") && BIOMESGameplaySmoke.started())
+            || (Features.isEnabled("larpest-mobs") && MOBSGameplaySmoke.started())
+            || (Features.isEnabled("larpest-structures") && STRUCTURESGameplaySmoke.started())
             || LARPEST_MULTIPLAYER_PORT != null) ci.cancel();
     }
 
@@ -82,7 +87,7 @@ abstract class MinecraftSmokeMixin {
     @Redirect(method = "handleMouseDown", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/client/InteractionManager;cancelBlockBreaking()V"))
     private void larpest$keepScriptedDigHeld(InteractionManager manager) {
-        if (!Features.isLoaded("larpest-mobs") || !MOBSGameplaySmoke.isMiningInfestedBlock()) {
+        if (!Features.isEnabled("larpest-mobs") || !MOBSGameplaySmoke.isMiningInfestedBlock()) {
             manager.cancelBlockBreaking();
         }
     }
@@ -90,35 +95,41 @@ abstract class MinecraftSmokeMixin {
     @Inject(method = "tick", at = @At("RETURN"))
     private void larpest$afterTick(CallbackInfo ci) {
         Minecraft client = (Minecraft) (Object) this;
-        if (Features.isLoaded("larpest-creative") && CreativeGameplaySmoke.started()) {
+        // The reason a connection ended is the first thing a failed pair needs; vanilla does not log it.
+        if (!larpest$disconnectLogged && client.currentScreen instanceof DisconnectedScreen screen) {
+            larpest$disconnectLogged = true;
+            SmokeChecks.LOGGER.warn("LARPEST-SMOKE: disconnected reason={}",
+                ((DisconnectedScreenAccessor) screen).larpest$reason());
+        }
+        if (Features.isEnabled("larpest-creative") && CreativeGameplaySmoke.started()) {
             CreativeGameplaySmoke.tick(client);
             return;
         }
-        if (Features.isLoaded("larpest-sprint") && GameplaySmoke.started()) {
+        if (Features.isEnabled("larpest-sprint") && GameplaySmoke.started()) {
             GameplaySmoke.tick(client);
             return;
         }
-        if (Features.isLoaded("larpest-hunger") && HungerGameplaySmoke.started()) {
+        if (Features.isEnabled("larpest-hunger") && HungerGameplaySmoke.started()) {
             HungerGameplaySmoke.tick(client);
             return;
         }
-        if (Features.isLoaded("larpest-blocks") && BlocksGameplaySmoke.started()) {
+        if (Features.isEnabled("larpest-blocks") && BlocksGameplaySmoke.started()) {
             BlocksGameplaySmoke.tick(client);
             return;
         }
-        if (Features.isLoaded("larpest-food") && FOODGameplaySmoke.started()) {
+        if (Features.isEnabled("larpest-food") && FOODGameplaySmoke.started()) {
             FOODGameplaySmoke.tick(client);
             return;
         }
-        if (Features.isLoaded("larpest-biomes") && BIOMESGameplaySmoke.started()) {
+        if (Features.isEnabled("larpest-biomes") && BIOMESGameplaySmoke.started()) {
             BIOMESGameplaySmoke.tick(client);
             return;
         }
-        if (Features.isLoaded("larpest-mobs") && MOBSGameplaySmoke.started()) {
+        if (Features.isEnabled("larpest-mobs") && MOBSGameplaySmoke.started()) {
             MOBSGameplaySmoke.tick(client);
             return;
         }
-        if (Features.isLoaded("larpest-structures") && STRUCTURESGameplaySmoke.started()) {
+        if (Features.isEnabled("larpest-structures") && STRUCTURESGameplaySmoke.started()) {
             STRUCTURESGameplaySmoke.tick(client);
             return;
         }
@@ -126,12 +137,12 @@ abstract class MinecraftSmokeMixin {
             if (LARPEST_MULTIPLAYER_PORT != null) {
                 if (larpest$ownScenario()) {
                     larpest$scenarioTick(client);
-                } else if (Features.isLoaded("larpest-creative") && CreativeMultiplayerClientSmoke.started()) {
+                } else if (Features.isEnabled("larpest-creative") && CreativeMultiplayerClientSmoke.started()) {
                     CreativeMultiplayerClientSmoke.tick(client);
                 }
-                else if (Features.isLoaded("larpest-hunger") && HungerMultiplayerClientSmoke.started()) HungerMultiplayerClientSmoke.tick(client);
-                else if (Features.isLoaded("larpest-sprint")) MultiplayerSprintSmoke.tick(client);
-                else if (Features.isLoaded("larpest-blocks")) dev.larpest.smoke.client.BlocksMultiplayerClientSmoke.tick(client);
+                else if (Features.isEnabled("larpest-hunger") && HungerMultiplayerClientSmoke.started()) HungerMultiplayerClientSmoke.tick(client);
+                else if (Features.isEnabled("larpest-sprint")) MultiplayerSprintSmoke.tick(client);
+                else if (Features.isEnabled("larpest-blocks")) dev.larpest.smoke.client.BlocksMultiplayerClientSmoke.tick(client);
             }
             return;
         }
@@ -154,21 +165,21 @@ abstract class MinecraftSmokeMixin {
                 int port = Integer.parseInt(LARPEST_MULTIPLAYER_PORT);
                 if (larpest$ownScenario()) {
                     larpest$scenarioStart(client, port);
-                } else if (Features.isLoaded("larpest-hunger")) HungerMultiplayerClientSmoke.start(client, port);
-                else if (Features.isLoaded("larpest-sprint")) MultiplayerSprintSmoke.start(client, port);
-                else if (Features.isLoaded("larpest-creative")) CreativeMultiplayerClientSmoke.start(client, port);
-                else if (Features.isLoaded("larpest-blocks")) dev.larpest.smoke.client.BlocksMultiplayerClientSmoke.start(client, port);
+                } else if (Features.isEnabled("larpest-hunger")) HungerMultiplayerClientSmoke.start(client, port);
+                else if (Features.isEnabled("larpest-sprint")) MultiplayerSprintSmoke.start(client, port);
+                else if (Features.isEnabled("larpest-creative")) CreativeMultiplayerClientSmoke.start(client, port);
+                else if (Features.isEnabled("larpest-blocks")) dev.larpest.smoke.client.BlocksMultiplayerClientSmoke.start(client, port);
                 else System.exit(0);
             } else if (isGameplayRun()) {
                 // Sprint goes first; GameplaySmoke chains the hunger scenario and that one exits the process.
-                if (Features.isLoaded("larpest-sprint")) GameplaySmoke.start(client);
-                else if (Features.isLoaded("larpest-hunger")) HungerGameplaySmoke.start(client, false);
-                else if (Features.isLoaded("larpest-creative")) CreativeGameplaySmoke.start(client, false);
-                else if (Features.isLoaded("larpest-blocks")) BlocksGameplaySmoke.start(client, false);
-                else if (Features.isLoaded("larpest-food")) FOODGameplaySmoke.start(client, false);
-                else if (Features.isLoaded("larpest-biomes")) BIOMESGameplaySmoke.start(client, false);
-                else if (Features.isLoaded("larpest-mobs")) MOBSGameplaySmoke.start(client, false);
-                else if (Features.isLoaded("larpest-structures")) STRUCTURESGameplaySmoke.start(client, false);
+                if (Features.isEnabled("larpest-sprint")) GameplaySmoke.start(client);
+                else if (Features.isEnabled("larpest-hunger")) HungerGameplaySmoke.start(client, false);
+                else if (Features.isEnabled("larpest-creative")) CreativeGameplaySmoke.start(client, false);
+                else if (Features.isEnabled("larpest-blocks")) BlocksGameplaySmoke.start(client, false);
+                else if (Features.isEnabled("larpest-food")) FOODGameplaySmoke.start(client, false);
+                else if (Features.isEnabled("larpest-biomes")) BIOMESGameplaySmoke.start(client, false);
+                else if (Features.isEnabled("larpest-mobs")) MOBSGameplaySmoke.start(client, false);
+                else if (Features.isEnabled("larpest-structures")) STRUCTURESGameplaySmoke.start(client, false);
                 else System.exit(0);
             } else {
                 System.exit(0);
@@ -194,6 +205,7 @@ abstract class MinecraftSmokeMixin {
             case "biomes" -> dev.larpest.smoke.biomes.BIOMESMultiplayerClientSmoke.start(client, port);
             case "mobs" -> dev.larpest.smoke.mobs.MOBSMultiplayerClientSmoke.start(client, port);
             case "structures" -> dev.larpest.smoke.structures.STRUCTURESMultiplayerClientSmoke.start(client, port);
+            case "legacy-off", "toggle-mismatch" -> dev.larpest.smoke.ToggleMultiplayerSmoke.start(client, port);
             default -> System.exit(0);
         }
     }
@@ -206,6 +218,7 @@ abstract class MinecraftSmokeMixin {
             case "biomes" -> dev.larpest.smoke.biomes.BIOMESMultiplayerClientSmoke.tick(client);
             case "mobs" -> dev.larpest.smoke.mobs.MOBSMultiplayerClientSmoke.tick(client);
             case "structures" -> dev.larpest.smoke.structures.STRUCTURESMultiplayerClientSmoke.tick(client);
+            case "legacy-off", "toggle-mismatch" -> dev.larpest.smoke.ToggleMultiplayerSmoke.tick(client);
             default -> System.exit(0);
         }
     }

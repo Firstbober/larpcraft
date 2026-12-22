@@ -39,12 +39,13 @@ public final class ContentChecks {
      */
     public static List<String> failures() {
         List<String> failures = new ArrayList<>();
+        failures.addAll(ToggleContentChecks.failures());
         if (Features.isInitialized(BLOCKS_MOD)) failures.addAll(blockFailures());
         // Each jar's own checks name its classes, so they are only linked when the jar is on the classpath.
-        if (Features.isLoaded("larpest-food")) failures.addAll(dev.larpest.smoke.food.FOODContentChecks.failures());
-        if (Features.isLoaded("larpest-biomes")) failures.addAll(dev.larpest.smoke.biomes.BIOMESContentChecks.failures());
-        if (Features.isLoaded("larpest-mobs")) failures.addAll(dev.larpest.smoke.mobs.MOBSContentChecks.failures());
-        if (Features.isLoaded("larpest-structures")) failures.addAll(dev.larpest.smoke.structures.STRUCTURESContentChecks.failures());
+        if (Features.isEnabled("larpest-food")) failures.addAll(dev.larpest.smoke.food.FOODContentChecks.failures());
+        if (Features.isEnabled("larpest-biomes")) failures.addAll(dev.larpest.smoke.biomes.BIOMESContentChecks.failures());
+        if (Features.isEnabled("larpest-mobs")) failures.addAll(dev.larpest.smoke.mobs.MOBSContentChecks.failures());
+        if (Features.isEnabled("larpest-structures")) failures.addAll(dev.larpest.smoke.structures.STRUCTURESContentChecks.failures());
         return failures;
     }
 

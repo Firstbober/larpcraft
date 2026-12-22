@@ -2,6 +2,7 @@ package dev.larpest.creative.mixin.server;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import dev.larpest.creative.CreativeBreak;
+import dev.larpest.creative.CreativeConfig;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.network.ServerPlayerInteractionManager;
 import org.spongepowered.asm.mixin.Mixin;
@@ -20,6 +21,7 @@ abstract class ServerPlayerInteractionManagerCreativeMixin {
             target = "Lnet/minecraft/block/Block;getHardness(Lnet/minecraft/entity/player/PlayerEntity;)F")
     )
     private float larpest$instantBreakHardness(float hardness) {
+        if (!CreativeConfig.enabled()) return hardness;
         return CreativeBreak.canBreakInstantly(player) ? 1.0F : hardness;
     }
 }

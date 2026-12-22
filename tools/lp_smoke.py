@@ -44,6 +44,9 @@ LOOPBACK = {
     'mobs': 'LARPEST-MOBS-MULTIPLAYER',
     'structures': 'LARPEST-STRUCTURES-MULTIPLAYER',
 }
+# Toggle pairs (smoke/.../ToggleMultiplayerServerSmoke): the legacy trio off on both sides, then a client
+# whose toggle set differs from the server's. Each expects 'LARPEST-TOGGLE: SERVER|CLIENT OK'.
+TOGGLE_SCENARIOS = ('legacy-off', 'toggle-mismatch')
 VERDICT = re.compile(r'\bLARPEST-[A-Z]+(?:-[A-Z]+)*: (?:(?:SERVER|CLIENT) )?(?:OK|PASS|FAIL|TIMEOUT)\b')
 TERMINAL_ERROR = re.compile(r'\b(?:java\.lang\.)?NoClassDefFoundError\b|\bMixinApplyError\b')
 PROJECT_FRAME = re.compile(
@@ -68,6 +71,8 @@ def register(commands):
     modes.add_parser('food', help='sprint gameplay with the stand-in food provider')
     multiplayer = modes.add_parser('multiplayer', help='loopback pair with all features or a selected feature set')
     multiplayer.add_argument('features', nargs='?', help='comma-separated names, or core for no features')
+    modes.add_parser('toggles', help='each jar off in a server boot, matching and mismatched loopback toggles, '
+                                     'and warning-and-load on a saved world')
     parser.set_defaults(run=run)
 
 
@@ -112,6 +117,25 @@ def loopback_groups(selected):
 
 async def scenario(root, mode, features):
     asyncio.get_running_loop().add_signal_handler(signal.SIGTERM, asyncio.current_task().cancel)
+    if mode == 'toggles':
+        # Exercise a worldgen-only difference and differences that would otherwise break registry sync.
+        for mismatch in (['structures'], ['blocks', 'creative']):
+            directory = root / ('mismatch-' + '-'.join(mismatch))
+            directory.mkdir()
+            await run_pair(directory, 'multiplayer', mismatch, 'toggle-mismatch',
+                           off={'client': set(mismatch)})
+        trio = list(LEGACY_LOOPBACK)
+        directory = root / 'legacy-off'
+        directory.mkdir()
+        await run_pair(directory, 'multiplayer', trio, 'legacy-off',
+                       off={'server': set(trio), 'client': set(trio)})
+        await world_toggle_reload(root)
+        every = list(GAMEPLAY)
+        for jar in every:
+            directory = root / f'off-{jar}'
+            directory.mkdir()
+            await run_pair(directory, 'server', every, None, off={'server': {jar}})
+        return
     if mode == 'multiplayer':
         for name, group in loopback_groups(features if features is not None else list(GAMEPLAY)):
             directory = root / name
@@ -121,8 +145,35 @@ async def scenario(root, mode, features):
     await run_pair(root, mode, features, None)
 
 
-async def run_pair(root, mode, features, scenario_name):
+async def world_toggle_reload(root):
+    """Reopen the same saved world, including after an off boot has saved it."""
+    previous = None
+    for name, jars, off, expected in (
+        ('enabled', ['sprint'], None, None),
+        ('disabled', ['sprint'], {'server': {'sprint'}}, 'disabled now: [larpest-sprint]'),
+        ('missing', [], None, 'not installed now: [larpest-sprint]'),
+        ('restored', ['sprint'], None, None),
+    ):
+        directory = root / f'world-{name}'
+        directory.mkdir()
+        await run_pair(directory, 'server', jars, None, off=off, saved_world=previous)
+        log = directory / 'server.log'
+        with log.open(errors='replace') as stream:
+            warnings = [line.strip() for line in stream if 'This world was saved with Larpest features' in line]
+        if (expected is None and warnings) or (expected is not None and
+                                               not any(expected in line for line in warnings)):
+            raise RuntimeError(f'{log}: expected saved-world warning {expected!r}, got {warnings}')
+        previous = directory / 'server/world'
+        if not (previous / 'level.dat').is_file():
+            raise RuntimeError(f'{previous}: headless smoke did not save its world')
+        print(f'LARPEST-WORLD: SERVER OK state={name}', flush=True)
+
+
+async def run_pair(root, mode, features, scenario_name, off=None, saved_world=None):
+    """Isolate a run; optionally carry a previously saved world into its server directory."""
+    off = {side: set(jars) for side, jars in (off or {}).items()}
     pair = mode == 'multiplayer'
+    toggle_pair = scenario_name in TOGGLE_SCENARIOS
     ready = asyncio.Event()
     env = {k: v for k, v in os.environ.items() if not k.startswith('LARPEST_SMOKE_')}
     if scenario_name is not None:
@@ -135,6 +186,8 @@ async def run_pair(root, mode, features, scenario_name):
             port = sock.getsockname()[1]
         server = root / 'server'
         server.mkdir()
+        if saved_world is not None:
+            saved_world.rename(server / 'world')
         # The structures fixture is laid out for seed 0; the file's own seed (1) serves every other run.
         world_seed = 0 if 'structures' in (features if features is not None else GAMEPLAY) else 1
         seed = Path('smoke/run/server.properties').read_text()
@@ -164,9 +217,19 @@ async def run_pair(root, mode, features, scenario_name):
         if os.environ.get('LARPEST_SMOKE_WIP'):
             cmd.append('-Plarpest.smokeWip=' + os.environ['LARPEST_SMOKE_WIP'])
         expected = {CLIENT_READY if client else SERVER_READY}
+        side_env = dict(env)
+        for jar in sorted(off.get(side, ())):
+            # GCAPI merges the file over its defaults; the toggle is the only entry the run needs to set.
+            config = directory / f'config/larpest-{jar}/config.yml'
+            config.parent.mkdir(parents=True, exist_ok=True)
+            config.write_text((config.read_text() if config.exists() else '') + 'feature:\n  enabled: false\n')
+        if off.get(side):
+            side_env['LARPEST_SMOKE_OFF'] = ','.join(sorted('larpest-' + jar for jar in off[side]))
         # Every selected jar that has a scenario prints its verdict; no selection means every jar.
         selected = features if features is not None else list(GAMEPLAY)
-        if pair:
+        if toggle_pair:
+            expected.add(f'LARPEST-TOGGLE: {side.upper()} OK')
+        elif pair:
             # A pair plays one scenario: the legacy chain's jars, or the pair's own jar (companions stay silent).
             if scenario_name == 'legacy':
                 expected.update(f'{LOOPBACK[feature]}: {side.upper()} OK' for feature in selected if feature in LEGACY_LOOPBACK)
@@ -176,7 +239,7 @@ async def run_pair(root, mode, features, scenario_name):
             expected.update(GAMEPLAY[feature] for feature in selected if feature in GAMEPLAY)
         if not client and 'structures' in selected:
             expected.add('LARPEST-STRUCTURES-SERVER: OK')
-        await drive(cmd, env, root / f'{side}.log', expected, ready)
+        await drive(cmd, side_env, root / f'{side}.log', expected, ready)
 
     async with asyncio.timeout(420):
         await asyncio.gather(*(launch(side) for side in jobs))

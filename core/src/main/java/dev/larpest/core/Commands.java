@@ -51,6 +51,11 @@ public final class Commands {
         }
     }
 
+    /** Whether a root with this name is registered. */
+    public static boolean has(String name) {
+        return ROOTS.containsKey(name);
+    }
+
     /** Offers a command line to the root named by its first word; true when a root took it. */
     public static boolean dispatch(String line, Context context) {
         String trimmed = line.trim();

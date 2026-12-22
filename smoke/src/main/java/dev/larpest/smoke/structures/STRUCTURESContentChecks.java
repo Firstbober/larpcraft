@@ -10,7 +10,7 @@ public final class STRUCTURESContentChecks {
 
     public static List<String> failures() {
         if (!Features.isInitialized("larpest-structures")) return List.of();
-        boolean blocks = Features.isLoaded("larpest-blocks");
+        boolean blocks = Features.isEnabled("larpest-blocks");
         if (blocks != Structures.active()) {
             return List.of("structures listener should be " + (blocks ? "active" : "inactive") + " with blocks loaded=" + blocks);
         }

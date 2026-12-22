@@ -69,6 +69,7 @@ public final class HungerStateS2CPacket extends Packet implements ManagedPacket<
 
     @Override
     public void apply(NetworkHandler handler) {
+        if (!HungerConfig.enabled()) return;
         ((HungerStateListener) handler).onHungerState(this);
     }
 

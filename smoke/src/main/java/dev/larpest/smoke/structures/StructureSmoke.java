@@ -176,7 +176,7 @@ final class StructureSmoke {
             metrics.put(names[i], counts[i]);
             if (counts[i] == 0) failures.add("no " + names[i] + " below y54 in mineshaft " + MINE + " " + bounds);
         }
-        boolean mobs = Features.isLoaded(MOBS);
+        boolean mobs = Features.isEnabled(MOBS);
         if (spiderCorridors == 0) failures.add("no spider corridor in fixture mineshaft " + MINE);
         if (mobs ? spawners != spiderCorridors : spawners != 0) {
             failures.add("cave spider spawners=" + spawners + "/" + spiderCorridors + " at mineshaft " + MINE + ", mobs=" + mobs);
@@ -308,7 +308,7 @@ final class StructureSmoke {
             else if (id == Item.COAL.id || id == Block.RAIL.asItem().id) max = 8;
             else if (id == Block.POWERED_RAIL.asItem().id || id == Block.DETECTOR_RAIL.asItem().id) max = 4;
             else if (id == Block.TORCH.asItem().id) max = 16;
-            else if (Features.isLoaded(FOOD)) {
+            else if (Features.isEnabled(FOOD)) {
                 Item seeds = ItemRegistry.INSTANCE.get(Identifier.of(FOOD + ":melon_seeds"));
                 if (seeds == null || id != seeds.id) return false;
                 max = 4;

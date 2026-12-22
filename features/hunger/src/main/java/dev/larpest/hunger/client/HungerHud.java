@@ -1,6 +1,7 @@
 package dev.larpest.hunger.client;
 
 import dev.larpest.core.Abilities;
+import dev.larpest.hunger.HungerConfig;
 import dev.larpest.hunger.HungerState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.hud.InGameHud;
@@ -30,6 +31,7 @@ public final class HungerHud {
     }
 
     public static void render(InGameHud hud, Minecraft client) {
+        if (!HungerConfig.enabled()) return;
         ClientPlayerEntity player = client.player;
         if (player == null || Abilities.get(player).invulnerable() || !client.interactionManager.canBeRendered()) {
             return;

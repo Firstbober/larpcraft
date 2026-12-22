@@ -11,6 +11,7 @@ public final class CreativeReach {
 
     @EventListener
     public static void onReach(PlayerEvent.Reach event) {
+        if (!CreativeConfig.enabled()) return;
         if (GameModes.get(event.player) == GameMode.CREATIVE) {
             event.currentReach = CreativeRules.CREATIVE_REACH;
         }

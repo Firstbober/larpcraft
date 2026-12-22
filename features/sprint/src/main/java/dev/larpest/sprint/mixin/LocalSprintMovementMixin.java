@@ -2,6 +2,7 @@ package dev.larpest.sprint.mixin;
 
 import dev.larpest.core.Abilities;
 import dev.larpest.core.PlayerDataTracker;
+import dev.larpest.sprint.SprintConfig;
 import dev.larpest.sprint.SprintLogic;
 import dev.larpest.sprint.SprintRules;
 import net.minecraft.entity.player.ClientPlayerEntity;
@@ -16,6 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class LocalSprintMovementMixin {
     @Inject(method = "updateMovementStats", at = @At("HEAD"))
     private void larpest$sprintDistance(double dx, double dy, double dz, CallbackInfo ci) {
+        if (!SprintConfig.enabled()) return;
         if ((Object) this instanceof ClientPlayerEntity player && !player.world.isRemote) {
             SprintLogic.chargeDistance(player, dx, dz);
         }
@@ -23,6 +25,7 @@ abstract class LocalSprintMovementMixin {
 
     @Inject(method = "jump", at = @At("TAIL"))
     private void larpest$sprintJump(CallbackInfo ci) {
+        if (!SprintConfig.enabled()) return;
         if (!((Object) this instanceof ClientPlayerEntity player) || !PlayerDataTracker.isSprinting(player)
             || Abilities.get(player).flying()) return;
         player.velocityX += SprintRules.forwardX(player.yaw, SprintRules.SPRINT_JUMP_IMPULSE);

@@ -3,6 +3,7 @@ package dev.larpest.biomes.mixin;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
+import dev.larpest.biomes.BiomesConfig;
 import dev.larpest.biomes.BiomesFeature;
 import dev.larpest.biomes.Ravines;
 import dev.larpest.biomes.TerrainEdits;
@@ -37,6 +38,7 @@ abstract class OverworldChunkGeneratorMixin {
     )
     private void larpest$terrainEdits(int chunkX, int chunkZ, CallbackInfoReturnable<Chunk> cir, @Local byte[] blocks,
                                        @Share("larpest_biomes_mycelium") LocalRef<int[]> mycelium) {
+        if (!BiomesConfig.enabled()) return;
         mycelium.set(TerrainEdits.apply(world, chunkX, chunkZ, blocks));
     }
 
@@ -49,12 +51,14 @@ abstract class OverworldChunkGeneratorMixin {
         )
     )
     private void larpest$ravines(int chunkX, int chunkZ, CallbackInfoReturnable<Chunk> cir, @Local byte[] blocks) {
+        if (!BiomesConfig.enabled()) return;
         Ravines.carve(world.getSeed(), chunkX, chunkZ, blocks);
     }
 
     @Inject(method = "getChunk(II)Lnet/minecraft/world/chunk/Chunk;", at = @At("RETURN"))
     private void larpest$installMycelium(CallbackInfoReturnable<Chunk> cir,
                                          @Share("larpest_biomes_mycelium") LocalRef<int[]> mycelium) {
+        if (!BiomesConfig.enabled()) return;
         int[] placeholders = mycelium.get();
         if (placeholders != null && placeholders.length > 0) {
             TerrainEdits.installMycelium(cir.getReturnValue(), placeholders, BiomesFeature.mycelium.id);

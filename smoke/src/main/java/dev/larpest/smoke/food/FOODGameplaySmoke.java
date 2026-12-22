@@ -83,8 +83,8 @@ public final class FOODGameplaySmoke {
         checkTick = 0;
         deadline = System.currentTimeMillis() + TIMEOUT_MS;
         METRICS.put("priorScenarioFailed", precedingScenarioFailed);
-        METRICS.put("hungerLoaded", Features.isLoaded("larpest-hunger"));
-        METRICS.put("blocksLoaded", Features.isLoaded("larpest-blocks"));
+        METRICS.put("hungerLoaded", Features.isEnabled("larpest-hunger"));
+        METRICS.put("blocksLoaded", Features.isEnabled("larpest-blocks"));
         started(true);
         // Alone, this scenario opens its own world; after another gameplay scenario it reuses the open one.
         if (client.world == null) SmokeWorld.startSingleplayer(client, WORLD_DIR, "Larpest Food Smoke", SEED);
@@ -133,7 +133,7 @@ public final class FOODGameplaySmoke {
         // Full daylight: a stem grows only under raw light 9 at the block above it.
         world.setTime(6000L);
         for (int i = 0; i < player.inventory.main.length; i++) player.inventory.main[i] = null;
-        melon = Features.isLoaded("larpest-blocks")
+        melon = Features.isEnabled("larpest-blocks")
             ? BlockRegistry.INSTANCE.get(Identifier.of("larpest-blocks:melon")) : null;
         FoodStemChecks.buildSite(world, baseX, baseZ, floorY);
         List<Check> list = new ArrayList<>();
@@ -154,7 +154,7 @@ public final class FOODGameplaySmoke {
             (client, player2, tick) -> FoodCookingChecks.verifyMelonDrop(melon)));
         list.add(new Check("recipes", NO_SETUP, (client, player2, tick) -> FoodCookingChecks.checkRecipes(melon)));
         list.add(new Check("mobDrops", NO_SETUP, (client, player2, tick) -> checkMobDrops(world, baseX, baseZ, floorY)));
-        if (Features.isLoaded("larpest-hunger")) {
+        if (Features.isEnabled("larpest-hunger")) {
             for (Item food : FoodFeature.FOODS) list.add(FoodEatingChecks.eat(food));
         } else {
             list.add(new Check("inertFoods", NO_SETUP, (client, player2, tick) -> checkInertFoods(player2)));
@@ -244,7 +244,7 @@ public final class FOODGameplaySmoke {
     /** With {@code larpest-creative} the catalog lists all seven items and pick block on a stem yields seeds. */
     private static boolean checkCreative(ClientPlayerEntity player, World world, int baseX, int baseZ, int floorY) {
         int[] stem = FoodStemChecks.pickBlockStem(baseX, baseZ, floorY);
-        boolean loaded = Features.isLoaded("larpest-creative");
+        boolean loaded = Features.isEnabled("larpest-creative");
         METRICS.put("creativeChecked", loaded);
         if (!loaded) {
             FoodStemChecks.clearStem(world, stem);

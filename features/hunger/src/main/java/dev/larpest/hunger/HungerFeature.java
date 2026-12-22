@@ -17,27 +17,29 @@ public final class HungerFeature {
     public static final String MOD_ID = "larpest-hunger";
     public static final Logger LOGGER = LogManager.getLogger("larpest|hunger");
 
-    static {
-        // Before any player data is read: the state's attachment type, the food provider other jars call
-        // through, and this jar's share of melee hits. Dedicated-server code loads in HungerDedicated.
-        PlayerData.register(HungerState.TYPE);
-        FoodState.install(HungerServer.PROVIDER);
-        PlayerAttack.listen(HungerServer::onMeleeHit);
-        PlayerDamage.listen(HungerServer::onDamaged);
+    public HungerFeature() {
+        Features.registerToggle(MOD_ID, HungerConfig::enabled);
     }
 
     @EventListener
     public static void registerPackets(PacketRegisterEvent event) {
+        if (!HungerConfig.enabled()) return;
         HungerPackets.register(event);
     }
 
     @EventListener
     public static void registerFoods(AfterBlockAndItemRegisterEvent event) {
+        if (!HungerConfig.enabled()) return;
+        PlayerData.register(HungerState.TYPE);
+        FoodState.install(HungerServer.PROVIDER);
+        PlayerAttack.listen(HungerServer::onMeleeHit);
+        PlayerDamage.listen(HungerServer::onDamaged);
         VanillaFoods.register();
     }
 
     @EventListener
     public static void init(InitEvent event) {
+        if (!HungerConfig.enabled()) return;
         Features.markInitialized(MOD_ID);
     }
 }

@@ -26,6 +26,7 @@ public final class HungerServer {
 
     /** Advances one authoritative player's use and hunger state, then sends any hunger-state update. */
     public static void tick(PlayerEntity player) {
+        if (!HungerConfig.enabled()) return;
         Eating.tick(player);
         HungerState state = HungerState.get(player);
         HungerRules.Tick result = HungerRules.tick(state, HungerConfig.settings(), player.world.difficulty,
@@ -45,6 +46,7 @@ public final class HungerServer {
 
     /** Applies a scaled exhaustion source unless this player cannot be exhausted. */
     public static void addExhaustion(PlayerEntity player, float amount) {
+        if (!HungerConfig.enabled()) return;
         if (amount == 0.0F || !player.isAlive() || Abilities.get(player).invulnerable()) return;
         HungerRules.addExhaustion(HungerState.get(player), HungerConfig.settings(), amount);
     }
@@ -68,6 +70,7 @@ public final class HungerServer {
 
     /** Charges horizontal swim distance, rounded to centimetres like the server movement statistics. */
     public static void chargeSwim(PlayerEntity player, double dx, double dz) {
+        if (!HungerConfig.enabled()) return;
         if (!player.isInFluid(Material.WATER)) return;
         int centimetres = (int) Math.round(Math.sqrt(dx * dx + dz * dz) * 100.0);
         addExhaustion(player, 0.01F * centimetres * 0.01F);

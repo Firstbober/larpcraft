@@ -47,7 +47,7 @@ Target: b1.7.3 on Babric/StationAPI, `larpest-sprint` plus Larpest core. The hun
 - The `FoodState` provider receives exhaustion in the authoritative world. GCAPI supplies the server's `minFoodToSprint` for prediction when connecting to a matching modded server.
 
 ## Config
-- ModMenu → Larpest Sprint, or `config/larpest-sprint/config.yml`. Remove the jar to disable sprint; there is no master toggle.
+- ModMenu → Larpest Sprint, or `config/larpest-sprint/config.yml`. `Feature → Enabled` is the on/off switch (plan §3): off equals the jar being absent and applies at the next start.
 - The numeric ranges below are effective bounds; a valid number outside the range uses the nearest bound.
 
 Client entries — local, changeable live in the config screen, not synced:

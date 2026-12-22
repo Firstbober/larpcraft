@@ -1,5 +1,6 @@
 package dev.larpest.blocks.client;
 
+import dev.larpest.blocks.BlocksConfig;
 import dev.larpest.blocks.BlocksFeature;
 import dev.larpest.blocks.MelonBlock;
 import net.mine_diver.unsafeevents.listener.EventListener;
@@ -9,8 +10,8 @@ import net.modificationstation.stationapi.api.client.texture.atlas.Atlases;
 import net.modificationstation.stationapi.api.util.Identifier;
 
 /**
- * Binds one atlas sprite to every block of this jar that owns a texture. The sprites are stitched by
- * StationAPI's block atlas source from {@code assets/larpest-blocks/stationapi/textures/block/};
+ * When this jar's feature toggle is enabled, binds one atlas sprite to every block that owns a texture.
+ * The sprites are stitched by StationAPI's block atlas source from {@code assets/larpest-blocks/stationapi/textures/block/};
  * {@code Block#textureId} is only that sprite's index in the atlas, so it is written here, while the atlas
  * is being stitched. Stairs and slabs take their base block's sprite and are not listed.
  */
@@ -20,6 +21,7 @@ public final class BlocksClient {
 
     @EventListener
     public static void registerTextures(TextureRegisterEvent event) {
+        if (!BlocksConfig.enabled()) return;
         var terrain = Atlases.getTerrain();
         BlocksFeature.TEXTURES.forEach((block, path) -> {
             if (block instanceof MelonBlock melon) {

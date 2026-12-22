@@ -35,6 +35,7 @@ public final class BiomesFeature {
     public static Block mycelium;
 
     public BiomesFeature() {
+        Features.registerToggle(MOD_ID, BiomesConfig::enabled);
     }
 
     /**
@@ -45,6 +46,7 @@ public final class BiomesFeature {
      */
     @EventListener
     public static void registerBiomes(BiomeRegisterEvent event) {
+        if (!BiomesConfig.enabled()) return;
         ocean = climateColours(new LarpestBiome("Ocean", 0x7ba4ff, false), 0.5, 0.5);
         frozenOcean = climateColours(new LarpestBiome("Frozen Ocean", 0x7ba4ff, true), 0.5, 0.5);
         river = climateColours(new LarpestBiome("River", -1, false), 0.5, 0.5);
@@ -59,6 +61,7 @@ public final class BiomesFeature {
 
     @EventListener
     public static void registerBlocks(BlockRegistryEvent event) {
+        if (!BiomesConfig.enabled()) return;
         mycelium = new MyceliumBlock(Registry.AUTO_ID)
             .setHardness(0.6F)
             .setSoundGroup(Block.DIRT_SOUND_GROUP);
@@ -69,6 +72,7 @@ public final class BiomesFeature {
     /** Runs after registration on both sides; until then the smoke treats the jar as present but not up. */
     @EventListener
     public static void init(InitEvent event) {
+        if (!BiomesConfig.enabled()) return;
         Features.markInitialized(MOD_ID);
     }
 

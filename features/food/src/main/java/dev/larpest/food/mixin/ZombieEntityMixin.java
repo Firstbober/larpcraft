@@ -1,5 +1,6 @@
 package dev.larpest.food.mixin;
 
+import dev.larpest.food.FoodConfig;
 import dev.larpest.food.FoodFeature;
 import net.minecraft.entity.mob.ZombieEntity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,6 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class ZombieEntityMixin {
     @Inject(method = "getDroppedItemId", at = @At("RETURN"), cancellable = true)
     private void larpest$dropRottenFlesh(CallbackInfoReturnable<Integer> cir) {
+        if (!FoodConfig.enabled()) return;
         cir.setReturnValue(FoodFeature.rottenFlesh.id);
     }
 }

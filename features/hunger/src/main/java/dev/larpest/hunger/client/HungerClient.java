@@ -52,6 +52,7 @@ public final class HungerClient {
 
     /** The client repeated item use on a remote world: predict one full use per hold. */
     public static boolean startEating(PlayerEntity player, ItemStack stack) {
+        if (!HungerConfig.enabled()) return false;
         observe(player);
         if (predictedTicks == 0) {
             predictedTicks = HungerConfig.settings().eatTicks();
@@ -65,6 +66,7 @@ public final class HungerClient {
 
     /** Runs once per tick at the tail of the local player's movement. */
     public static void tick(Minecraft client) {
+        if (!HungerConfig.enabled()) return;
         ClientPlayerEntity player = client.player;
         observe(player);
         localEating = false;
@@ -115,6 +117,7 @@ public final class HungerClient {
 
     /** Whether the first-person hand shows the eating transform for this player. */
     public static boolean isLocalPlayerEating(PlayerEntity player) {
+        if (!HungerConfig.enabled()) return false;
         return player.world.isRemote ? localEating : Eating.isEating(player);
     }
 

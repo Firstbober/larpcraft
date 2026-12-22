@@ -6,10 +6,12 @@
   "mixins": [],
   "server": [
     "MinecraftServerSmokeMixin",
-    "ServerNetworkSmokeMixin"
+    "ServerNetworkSmokeMixin",
+    "ServerLoginSmokeMixin"
   ],
   "client": [
-    "MinecraftSmokeMixin"
+    "MinecraftSmokeMixin",
+    "client.DisconnectedScreenAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

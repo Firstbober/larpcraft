@@ -11,6 +11,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.stream.Collectors;
 
 /**
  * Assertions behind {@code gradle smokeServer} / {@code gradle smokeClient} / {@code gradle smokeMatrix}.
@@ -26,11 +27,23 @@ public final class SmokeChecks {
      */
     public static final String MODULES_ENV = "LARPEST_SMOKE_MODULES";
 
+    /** The Larpest jars this run must find turned off by their configs, comma-separated mod ids; unset otherwise. */
+    public static final String OFF_ENV = "LARPEST_SMOKE_OFF";
+
     private SmokeChecks() {
     }
 
+    /** The mod ids listed in {@link #OFF_ENV}; empty in an ordinary run. */
+    public static Set<String> off() {
+        String off = System.getenv(OFF_ENV);
+        if (off == null || off.isBlank()) return Set.of();
+        return Arrays.stream(off.split(",")).map(String::trim).filter(s -> !s.isEmpty())
+            .collect(Collectors.toCollection(TreeSet::new));
+    }
+
     /**
-     * Missing jars, entrypoints that did not run, or a Larpest jar outside this run's expected set.
+     * Missing jars, entrypoints that did not run, or a Larpest jar outside this run's expected set. A jar
+     * listed as turned off must be installed with its toggle off, and no other jar may be off.
      * Same contract on both sides: one jar serves both.
      */
     public static List<String> failures() {
@@ -44,13 +57,21 @@ public final class SmokeChecks {
             failures.add("stationapi is not installed");
         }
         List<String> modules = Arrays.stream(expected.split(",")).map(String::trim).filter(s -> !s.isEmpty()).toList();
+        Set<String> off = off();
+        for (String modId : off) {
+            if (!modules.contains(modId)) failures.add(OFF_ENV + " lists " + modId + ", which is not part of this run");
+        }
         for (String modId : modules) {
             if (!Features.isLoaded(modId)) {
                 failures.add(modId + " is not installed");
+            } else if (off.contains(modId)) {
+                if (Features.isEnabled(modId)) failures.add(modId + " is expected to be turned off, but its config has it on");
             } else if (!Features.isInitialized(modId)) {
                 failures.add(modId + " is installed but its entrypoint did not run");
             }
         }
+        Set<String> disabled = Features.disabled();
+        if (!disabled.equals(off)) failures.add("turned off by their configs: " + disabled + " (expected " + off + ")");
         Set<String> present = new TreeSet<>();
         FabricLoader.getInstance().getAllMods().stream()
             .map(container -> container.getMetadata().getId())

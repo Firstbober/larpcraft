@@ -1,5 +1,6 @@
 package dev.larpest.creative.mixin.client;
 
+import dev.larpest.creative.CreativeConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.ClientPlayerEntity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -12,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class ClientPlayerChatMixin {
     @Inject(method = "sendChatMessage", at = @At("HEAD"), cancellable = true)
     private void larpest$echoLocalChat(String message, CallbackInfo ci) {
+        if (!CreativeConfig.enabled()) return;
         ClientPlayerEntity player = (ClientPlayerEntity)(Object)this;
         if (!player.world.isRemote && !message.startsWith("/")) {
             Minecraft minecraft = ((ClientPlayerEntityAccessor)(Object)player).larpest$getMinecraft();

@@ -37,7 +37,7 @@ public final class MOBSContentChecks {
 
         checkInfested("infested_stone", Block.STONE, itemIds, failures);
         checkInfested("infested_cobblestone", Block.COBBLESTONE, itemIds, failures);
-        if (Features.isLoaded(BLOCKS_MOD_ID)) {
+        if (Features.isEnabled(BLOCKS_MOD_ID)) {
             checkOptionalInfested("stone_bricks", itemIds, failures);
             checkOptionalInfested("mossy_stone_bricks", itemIds, failures);
             checkOptionalInfested("cracked_stone_bricks", itemIds, failures);

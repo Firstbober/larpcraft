@@ -2,6 +2,7 @@ package dev.larpest.creative.mixin.client;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import dev.larpest.core.GameMode;
+import dev.larpest.creative.CreativeConfig;
 import dev.larpest.creative.GameModes;
 import dev.larpest.creative.client.CreativeInventoryScreen;
 import dev.larpest.creative.client.SingleplayerCommands;
@@ -36,6 +37,7 @@ abstract class CreativeMinecraftMixin {
         index = 0
     )
     private Screen larpest$creativeInventory(Screen screen) {
+        if (!CreativeConfig.enabled()) return screen;
         if (screen instanceof InventoryScreen && this.player != null && GameModes.get(this.player) == GameMode.CREATIVE) {
             return new CreativeInventoryScreen(this.player);
         }
@@ -51,11 +53,13 @@ abstract class CreativeMinecraftMixin {
         )
     )
     private boolean larpest$allowSingleplayerChat(boolean remoteWorld) {
+        if (!CreativeConfig.enabled()) return remoteWorld;
         return remoteWorld || (this.world != null && this.player != null);
     }
 
     @Inject(method = "isCommand", at = @At("HEAD"), cancellable = true)
     private void larpest$dispatchSingleplayerCommand(String message, CallbackInfoReturnable<Boolean> cir) {
+        if (!CreativeConfig.enabled()) return;
         if (message.startsWith("/") && this.world != null && !this.world.isRemote) {
             cir.setReturnValue(SingleplayerCommands.dispatch((Minecraft)(Object)this, message.substring(1)));
         }

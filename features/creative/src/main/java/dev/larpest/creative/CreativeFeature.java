@@ -16,17 +16,27 @@ public final class CreativeFeature {
 
     static {
         // A creative player ignores damage, except in the void below the world, where 26.4.1 lets anyone die.
-        PlayerDamage.guard((player, source, amount) -> player.y < -64.0 || !Abilities.get(player).invulnerable());
+        PlayerDamage.guard((player, source, amount) -> {
+            if (!CreativeConfig.enabled()) return true;
+            return player.y < -64.0 || !Abilities.get(player).invulnerable();
+        });
+    }
+
+    public CreativeFeature() {
+        Features.registerToggle(MOD_ID, CreativeConfig::enabled);
+    }
+
+    /** Packets register after the configs are read in every mod order; InitEvent does not, so commands join here. */
+    @EventListener
+    public static void registerPackets(PacketRegisterEvent event) {
+        if (!CreativeConfig.enabled()) return;
+        CreativePackets.register(event);
         GameModeCommands.register();
     }
 
     @EventListener
-    public static void registerPackets(PacketRegisterEvent event) {
-        CreativePackets.register(event);
-    }
-
-    @EventListener
     public static void init(InitEvent event) {
+        if (!CreativeConfig.enabled()) return;
         Features.markInitialized(MOD_ID);
     }
 }

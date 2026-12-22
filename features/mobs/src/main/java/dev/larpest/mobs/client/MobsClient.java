@@ -1,5 +1,6 @@
 package dev.larpest.mobs.client;
 
+import dev.larpest.mobs.MobsConfig;
 import dev.larpest.mobs.MobsFeature;
 import dev.larpest.mobs.block.InfestedBlock;
 import dev.larpest.mobs.client.render.CaveSpiderEntityRenderer;
@@ -26,8 +27,8 @@ import net.modificationstation.stationapi.api.util.Identifier;
 import java.util.Map;
 
 /**
- * Client side of Larpest Beta 1.8 Mobs: one spawn handler per entity, the renderers and models, the pearl
- * sprite and the infested blocks' sprites.
+ * When this jar's feature toggle is enabled, the client registers one spawn handler per entity, the renderers
+ * and models, the pearl sprite and the infested blocks' sprites.
  *
  * <p>The dispatcher builds its renderer table once, before or after the first texture reload, so the
  * pearl's billboard, which needs the pearl sprite's atlas index, is added as soon as both are known.
@@ -44,6 +45,7 @@ public final class MobsClient {
 
     @EventListener
     public static void registerMobHandlers(MobHandlerRegistryEvent event) {
+        if (!MobsConfig.enabled()) return;
         event.register(MobsFeature.ENDERMAN, EndermanEntity::new);
         event.register(MobsFeature.CAVE_SPIDER, CaveSpiderEntity::new);
         event.register(MobsFeature.SILVERFISH, SilverfishEntity::new);
@@ -51,6 +53,7 @@ public final class MobsClient {
 
     @EventListener
     public static void registerEntityHandlers(EntityHandlerRegistryEvent event) {
+        if (!MobsConfig.enabled()) return;
         event.register(MobsFeature.ENDER_PEARL, (world, x, y, z) -> {
             EnderPearlEntity pearl = new EnderPearlEntity(world);
             pearl.setPosition(x, y, z);
@@ -60,6 +63,7 @@ public final class MobsClient {
 
     @EventListener
     public static void registerRenderers(EntityRendererRegisterEvent event) {
+        if (!MobsConfig.enabled()) return;
         event.register(EndermanEntity.class, new EndermanEntityRenderer());
         event.register(CaveSpiderEntity.class, new CaveSpiderEntityRenderer());
         event.register(SilverfishEntity.class, new SilverfishEntityRenderer());
@@ -70,6 +74,7 @@ public final class MobsClient {
     /** The pearl icon is stitched from {@code stationapi/textures/item/}; infested cubes show their host's sprite. */
     @EventListener
     public static void registerTextures(TextureRegisterEvent event) {
+        if (!MobsConfig.enabled()) return;
         ((StationRendererItem) MobsFeature.enderPearl).setTexture(PEARL_SPRITE);
         for (InfestedBlock infested : MobsFeature.INFESTED) {
             Identifier host = BlockRegistry.INSTANCE.getId(infested.host());

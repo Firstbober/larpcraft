@@ -1,5 +1,6 @@
 package dev.larpest.creative.client;
 
+import dev.larpest.creative.CreativeConfig;
 import dev.larpest.creative.CreativePackets;
 import dev.larpest.creative.mixin.client.ClientPlayerEntityAccessor;
 import net.minecraft.client.Minecraft;
@@ -19,6 +20,7 @@ public final class CreativeClient {
     }
 
     private static void sendToServer(Packet packet) {
+        if (!CreativeConfig.enabled()) return;
         PlayerEntity player = PlayerHelper.getPlayerFromGame();
         if (!(player instanceof ClientPlayerEntity clientPlayer)) return;
 

@@ -8,7 +8,7 @@ import net.minecraft.item.ItemStack;
 import net.modificationstation.stationapi.api.registry.ItemRegistry;
 import net.modificationstation.stationapi.api.util.Identifier;
 
-/** Loot stacks as Beta item stacks; melon seeds are the item {@code larpest-food} registers, when it is loaded. */
+/** Loot stacks as Beta item stacks; melon seeds are the item {@code larpest-food} registers, when it is enabled. */
 final class BetaLoot {
     static final String MELON_SEEDS_ID = "larpest-food:melon_seeds";
 
@@ -16,7 +16,7 @@ final class BetaLoot {
     }
 
     static boolean melonSeeds() {
-        return Features.isLoaded("larpest-food") && ItemRegistry.INSTANCE.get(Identifier.of(MELON_SEEDS_ID)) != null;
+        return Features.isEnabled("larpest-food") && ItemRegistry.INSTANCE.get(Identifier.of(MELON_SEEDS_ID)) != null;
     }
 
     /** The stack, or {@code null} when its item does not exist in this install. */

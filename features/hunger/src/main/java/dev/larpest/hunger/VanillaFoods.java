@@ -11,6 +11,7 @@ public final class VanillaFoods {
     }
 
     public static void register() {
+        if (!HungerConfig.enabled()) return;
         FoodProperties.register(Item.APPLE, new FoodProperties(4, 2.4F, false, false));
         FoodProperties.register(Item.GOLDEN_APPLE, new FoodProperties(4, 9.6F, false, true));
         FoodProperties.register(Item.BREAD, new FoodProperties(5, 6.0F, false, false));

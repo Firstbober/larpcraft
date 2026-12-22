@@ -656,7 +656,7 @@ public final class HungerGameplaySmoke {
     }
 
     private static boolean setupSprintGate(Minecraft client, ClientPlayerEntity player) {
-        if (!Features.isLoaded("larpest-sprint")) return false;
+        if (!Features.isEnabled("larpest-sprint")) return false;
         if (SprintAccess.sprintKeyCode() < 0) {
             fail("the sprint key binding was not registered");
             return false;
@@ -929,7 +929,7 @@ public final class HungerGameplaySmoke {
         } else {
             SmokeChecks.LOGGER.error("LARPEST-HUNGER-SMOKE: FAIL {} metrics={}", FAILURES, METRICS);
         }
-        if (Features.isLoaded("larpest-creative")) {
+        if (Features.isEnabled("larpest-creative")) {
             CreativeGameplaySmoke.start(client, !passed || sprintScenarioFailed);
             return;
         }

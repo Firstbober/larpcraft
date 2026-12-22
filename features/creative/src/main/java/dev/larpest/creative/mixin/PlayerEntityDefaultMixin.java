@@ -1,5 +1,6 @@
 package dev.larpest.creative.mixin;
 
+import dev.larpest.creative.CreativeConfig;
 import dev.larpest.creative.GameModes;
 import net.minecraft.entity.player.PlayerEntity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -15,6 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class PlayerEntityDefaultMixin {
     @Inject(method = "<init>(Lnet/minecraft/world/World;)V", at = @At("RETURN"))
     private void larpest$defaultGameMode(CallbackInfo ci) {
+        if (!CreativeConfig.enabled()) return;
         GameModes.applyDefault((PlayerEntity) (Object) this);
     }
 }

@@ -22,6 +22,7 @@ abstract class GameRendererMixin {
 
     @Inject(method = "getFov", at = @At("RETURN"), cancellable = true)
     private void larpest$sprintFov(float tickDelta, CallbackInfoReturnable<Float> cir) {
+        if (!SprintConfig.enabled()) return;
         LivingEntity camera = client.camera;
         if (!(camera instanceof PlayerEntity player) || camera != client.player) return;
         boolean sprinting = PlayerDataTracker.isSprinting(player);

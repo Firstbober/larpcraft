@@ -26,15 +26,15 @@ public final class Structures {
     private Structures() {
     }
 
-    /** Whether structures generate on this side: the blocks jar is installed and registered its two blocks. */
+    /** Whether this jar is enabled and its enabled blocks sibling registered both required blocks. */
     public static boolean active() {
-        return Features.isLoaded("larpest-blocks") && BetaBlockIds.resolve();
+        return StructuresConfig.enabled() && Features.isEnabled("larpest-blocks") && BetaBlockIds.resolve();
     }
 
     /**
      * The StationAPI chunk decoration listener: {@code x} and {@code z} are block coordinates of the decorated
-     * chunk. Inactive without the blocks jar, and in the Nether and the Skylands, whose generators are not the
-     * overworld's.
+     * chunk. Inactive when this jar or the blocks jar is off, and in the Nether and Skylands, whose generators
+     * are not the overworld's.
      */
     public static void decorate(WorldGenEvent.ChunkDecoration event) {
         if (!active() || !(event.worldSource instanceof OverworldChunkGenerator)) return;

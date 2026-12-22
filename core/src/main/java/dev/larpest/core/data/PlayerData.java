@@ -26,8 +26,7 @@ public final class PlayerData {
     }
 
     /**
-     * Registers a type before any player data is read: core's from {@code LarpestCore}, a feature's from the
-     * static initializer of the class its entrypoint loads.
+     * Registers a type before any player data is read. Features with a toggle register after config load.
      */
     public static void register(AttachmentType<?> type) {
         if (accessed) {
@@ -48,6 +47,11 @@ public final class PlayerData {
             attachments.put(type, value);
         }
         return value;
+    }
+
+    /** Whether the player's value of the type exists; never creates it. */
+    public static boolean has(PlayerEntity player, AttachmentType<?> type) {
+        return holder(player).larpest$attachments().containsKey(type);
     }
 
     /** Core mixin hook: {@code PlayerEntity#readNbt}. */

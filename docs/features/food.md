@@ -78,7 +78,7 @@ The stem texture is grey and is tinted in 26.4.1 (`BlockTintSources#stem`). The 
 This jar sends no packet. Stem metadata travels through Beta's block-metadata path (`World#setBlockMeta` → chunk meta → vanilla block updates), furnace cooking runs on the authority, the zombie drop and the melon drop run under `!world.isRemote`, and StationAPI syncs the item and block registries themselves. Both sides need matching jars (plan §5 rule 6).
 
 ## Config
-None. The jar adds no option: removing it is the only switch, and its values are 26.4.1 constants.
+One entry, the on/off switch `Feature → Enabled` (plan §3). The jar adds no other option: its values are 26.4.1 constants.
 
 ## Assets
 Every binary asset is declared in this module's `assets.provenance.json` as `origin: mojang`, `status: placeholder` with its source path (plan §8.3). All seven icons are direct 26.4.1 files (`models/item/<name>.json` are `item/generated` with `layer0`); the stem has one file for all eight stages because 26.4.1's `melon_stem_stage0..7` models all point at `block/melon_stem` through the `stem_growth` parents.
@@ -121,4 +121,4 @@ Consumes three that exist already: `FoodProperties` (this jar registers six item
 - The stem's growth roll uses 26.4.1's `(int)(25 / speed) + 1`, four times likelier per tick than Beta's wheat (`CropBlock#onTick`, `100 / moisture`), with the same moisture arithmetic; wheat itself is unchanged.
 - The melon link is one-directional: blocks needs no change, and removing this jar returns melons to dropping nothing (blocks acceptance 2).
 - "Inert without hunger" covers eating only; the melon drop, stem, smelting and zombie drop work without `larpest-hunger`. Open for the user: gate any of them on hunger too?
-- Removing the jar from a world that used it leaves unknown items and blocks (plan §11); placed stems become air with their seeds lost.
+- Removing the jar from a world that used it, or turning it off, leaves unknown items and blocks (plan §11); placed stems become air with their seeds lost.

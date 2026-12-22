@@ -346,7 +346,7 @@ public final class BlocksGameplaySmoke {
         METRICS.put("translation", translation);
         if (!translation) fail("the stone bricks name did not translate from this jar's language file: " + translated);
 
-        boolean loaded = Features.isLoaded("larpest-creative");
+        boolean loaded = Features.isEnabled("larpest-creative");
         boolean catalog = true;
         boolean catalogIcons = false;
         boolean picked = false;

@@ -11,8 +11,8 @@
     "GcapiConfigSyncMixin",
     "FlattenedChunkMetaStateMixin"
   ],
-  "server": ["PlayerManagerMixin", "ServerPlayNetworkHandlerMixin", "ServerCommandHandlerMixin"],
-  "client": ["LocalRespawnMixin"],
+  "server": ["PlayerManagerMixin", "ServerPlayNetworkHandlerMixin", "ServerCommandHandlerMixin", "ServerLoginNetworkHandlerMixin"],
+  "client": ["LocalRespawnMixin", "LoginHelloPacketMixin"],
   "injectors": {
     "defaultRequire": 1
   }

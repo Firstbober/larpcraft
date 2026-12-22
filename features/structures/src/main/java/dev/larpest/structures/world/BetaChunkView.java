@@ -128,7 +128,7 @@ final class BetaChunkView implements WorldAccess {
 
     @Override
     public void spawner(int x, int y, int z, String entityId) {
-        if (!inChunk(x, y, z) || !Features.isLoaded("larpest-mobs")) return;
+        if (!inChunk(x, y, z) || !Features.isEnabled("larpest-mobs")) return;
         world.setBlockWithoutNotifyingNeighbors(x, y, z, Block.SPAWNER.id, 0);
         if (overlay != null) overlay.put(index(x, y, z), Block.SPAWNER.id);
         if (world.getBlockEntity(x, y, z) instanceof MobSpawnerBlockEntity spawner) spawner.setSpawnedEntityId(entityId);

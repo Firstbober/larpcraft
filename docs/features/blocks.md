@@ -105,5 +105,5 @@ Consumes core's `MetaBlock` contract, which lives in core because the missing me
 - Stone-brick stairs/slab, brick stairs/slab, iron bars, glass panes, fence gates, vines, melon and mushroom blocks are the Beta 1.8 set; the infested blocks, silverfish, huge mushrooms and strongholds that use them are M2d/M2e.
 - Iron bars and glass panes connect to identical neighbours only, Beta's fence rule; 26.4.1 also connects them to solid blocks. As in 26.4.1, an unconnected bar ends in a capped stub and an unconnected pane is a bare post. Vines do not spread and are not collected differently by shears, because Beta has neither shears nor the spread system.
 - Beta's `SlabBlock` cannot host a new material, so the stone-brick and brick slabs are a new class; double slabs are out of scope.
-- Removing the jar from a world that used it leaves unknown blocks (plan §11).
+- Removing the jar from a world that used it, or turning it off, leaves unknown blocks (plan §11).
 - The melon's 3–7 slice drop needs the melon slice item, which belongs to M2b's food jar; M2a ships the block and M2b wires the drop. No food value is invented here.

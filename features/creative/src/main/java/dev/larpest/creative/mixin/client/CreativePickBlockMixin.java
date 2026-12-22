@@ -1,6 +1,7 @@
 package dev.larpest.creative.mixin.client;
 
 import dev.larpest.core.Abilities;
+import dev.larpest.creative.CreativeConfig;
 import dev.larpest.creative.CreativePackets;
 import dev.larpest.creative.CreativeRules;
 import dev.larpest.creative.PickBlock;
@@ -20,6 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class CreativePickBlockMixin {
     @Inject(method = "handlePickBlock", at = @At("HEAD"), cancellable = true)
     private void larpest$pickBlock(CallbackInfo ci) {
+        if (!CreativeConfig.enabled()) return;
         Minecraft minecraft = (Minecraft)(Object)this;
         ClientPlayerEntity player = minecraft.player;
         HitResult target = minecraft.crosshairTarget;

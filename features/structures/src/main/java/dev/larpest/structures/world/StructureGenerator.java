@@ -7,6 +7,7 @@ import dev.larpest.structures.gen.mineshaft.MineshaftPiece;
 import dev.larpest.structures.gen.village.Village;
 import dev.larpest.structures.gen.village.VillagePiece;
 import dev.larpest.structures.gen.village.VillageWriter;
+import dev.larpest.structures.StructuresConfig;
 import net.minecraft.world.World;
 
 import java.util.List;
@@ -59,6 +60,7 @@ public final class StructureGenerator {
      * decorated later would otherwise carve through cells this chunk already wrote.
      */
     public void decorate(World world, int chunkX, int chunkZ) {
+        if (!StructuresConfig.enabled()) return;
         write(world, chunkX, chunkZ);
         net.minecraft.world.chunk.ChunkSource cache = world.getChunkSource();
         for (int dx = -1; dx <= 1; dx++) {

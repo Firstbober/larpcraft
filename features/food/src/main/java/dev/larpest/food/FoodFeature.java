@@ -28,11 +28,11 @@ import java.util.List;
 
 /**
  * The Beta 1.8 foods, their melon stem and the three links that make them obtainable, registered through
- * StationAPI under this jar's namespace.
+ * StationAPI under this jar's namespace when its {@code Feature → Enabled} toggle is on.
  *
- * <p>The six foods carry {@link FoodProperties} for {@code larpest-hunger} and are inert without it. The
- * melon slice drop, the stem, the furnace recipes and the zombie drop are world behaviour and need no other
- * jar; the melon itself is reached by identifier when {@code larpest-blocks} is installed.
+ * <p>The six foods carry {@link FoodProperties} for {@code larpest-hunger} and are inert unless that jar is
+ * enabled. The melon slice drop, the stem, the furnace recipes and the zombie drop are world behaviour and
+ * need no other jar; the melon itself is reached by identifier when {@code larpest-blocks} is enabled.
  */
 public final class FoodFeature {
     public static final String MOD_ID = "larpest-food";
@@ -63,10 +63,12 @@ public final class FoodFeature {
     public static Block melon;
 
     public FoodFeature() {
+        Features.registerToggle(MOD_ID, FoodConfig::enabled);
     }
 
     @EventListener
     public static void registerBlocks(BlockRegistryEvent event) {
+        if (!FoodConfig.enabled()) return;
         // As Beta's own wheat: instant to break, the crop sound, its own metadata updates (growth reaches
         // clients) and no block statistics.
         MelonStemBlock stem = new MelonStemBlock(Registry.AUTO_ID, 0);
@@ -83,6 +85,7 @@ public final class FoodFeature {
 
     @EventListener
     public static void registerItems(ItemRegistryEvent event) {
+        if (!FoodConfig.enabled()) return;
         rawChicken = food("chicken", RAW_CHICKEN);
         cookedChicken = food("cooked_chicken", COOKED_CHICKEN);
         rawBeef = food("beef", RAW_BEEF);
@@ -98,6 +101,7 @@ public final class FoodFeature {
     /** Food values, the furnace and crafting recipes, and the melon link once every registry is complete. */
     @EventListener
     public static void afterRegister(AfterBlockAndItemRegisterEvent event) {
+        if (!FoodConfig.enabled()) return;
         FoodProperties.register(rawChicken, RAW_CHICKEN);
         FoodProperties.register(cookedChicken, COOKED_CHICKEN);
         FoodProperties.register(rawBeef, RAW_BEEF);
@@ -109,7 +113,7 @@ public final class FoodFeature {
         SmeltingRegistry.addSmeltingRecipe(rawBeef.id, new ItemStack(cookedBeef, 1));
         SmeltingRegistry.addSmeltingRecipe(rawChicken.id, new ItemStack(cookedChicken, 1));
 
-        if (Features.isLoaded(BLOCKS_MOD)) melon = BlockRegistry.INSTANCE.get(Identifier.of(BLOCKS_MOD + ":melon"));
+        if (Features.isEnabled(BLOCKS_MOD)) melon = BlockRegistry.INSTANCE.get(Identifier.of(BLOCKS_MOD + ":melon"));
         // melon.json: nine slices, one melon. It is registered before the seed recipe because Beta's shapeless
         // matching takes the first recipe whose ingredients are all present and ignores extra items.
         ItemStack slice = new ItemStack(melonSlice, 1);
@@ -124,6 +128,7 @@ public final class FoodFeature {
     /** Replaces the melon's own drop with {@code blocks/melon}: a uniform 3..7 slices, each surviving the break's chance. */
     @EventListener
     public static void dropMelonSlices(BlockEvent.BeforeDrop event) {
+        if (!FoodConfig.enabled()) return;
         if (event.block != melon || event.world.isRemote) return;
         event.cancel();
         World world = event.world;
@@ -138,9 +143,10 @@ public final class FoodFeature {
         }
     }
 
-    /** Runs after registration on both sides; until then the smoke treats the jar as present but not up. */
+    /** Runs after registration on both sides when this jar's feature toggle is enabled. */
     @EventListener
     public static void init(InitEvent event) {
+        if (!FoodConfig.enabled()) return;
         Features.markInitialized(MOD_ID);
     }
 

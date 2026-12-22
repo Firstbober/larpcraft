@@ -39,7 +39,7 @@ public final class STRUCTURESMultiplayerServerSmoke {
         metrics.put("seed", world.getSeed());
         if (world.getSeed() != StructureFixture.SEED) {
             failures.add("seed " + world.getSeed() + " is not fixture seed 0 for " + StructureSmoke.MINE);
-        } else if (!Features.isLoaded("larpest-blocks") || !Features.isLoaded("larpest-structures")) {
+        } else if (!Features.isEnabled("larpest-blocks") || !Features.isEnabled("larpest-structures")) {
             failures.addAll(StructureSmoke.checkAbsent(world, metrics));
             metrics.put("active", false);
         } else {

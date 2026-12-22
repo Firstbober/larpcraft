@@ -1,5 +1,6 @@
 package dev.larpest.creative.mixin.client;
 
+import dev.larpest.creative.CreativeConfig;
 import dev.larpest.creative.GameStateListener;
 import dev.larpest.creative.GameModeStateS2CPacket;
 import dev.larpest.creative.InventorySyncS2CPacket;
@@ -13,12 +14,14 @@ import org.spongepowered.asm.mixin.Mixin;
 abstract class ClientNetworkHandlerMixin implements GameStateListener {
     @Override
     public void onGameState(GameModeStateS2CPacket packet) {
+        if (!CreativeConfig.enabled()) return;
         PlayerEntity player = PlayerHelper.getPlayerFromGame();
         if (player != null) packet.applyTo(player);
     }
 
     @Override
     public void onInventory(InventorySyncS2CPacket packet) {
+        if (!CreativeConfig.enabled()) return;
         PlayerEntity player = PlayerHelper.getPlayerFromGame();
         if (player != null) packet.applyTo(player);
     }

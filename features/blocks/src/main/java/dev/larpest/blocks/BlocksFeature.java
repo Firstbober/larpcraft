@@ -16,7 +16,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The Beta 1.8 building blocks, registered through StationAPI under this jar's namespace.
+ * The Beta 1.8 building blocks, registered through StationAPI under this jar's namespace when its
+ * {@code Feature → Enabled} toggle is on.
  *
  * <p>StationAPI gives every registered block a plain {@code BlockItem} under the block's own identifier, so
  * this jar registers no items itself. A slab needs its own item class and supplies it by implementing
@@ -51,10 +52,12 @@ public final class BlocksFeature {
     public static Block mushroomStem;
 
     public BlocksFeature() {
+        Features.registerToggle(MOD_ID, BlocksConfig::enabled);
     }
 
     @EventListener
     public static void registerBlocks(BlockRegistryEvent event) {
+        if (!BlocksConfig.enabled()) return;
         stoneBricks = stoneBricks("stone_bricks");
         mossyStoneBricks = stoneBricks("mossy_stone_bricks");
         crackedStoneBricks = stoneBricks("cracked_stone_bricks");
@@ -85,9 +88,10 @@ public final class BlocksFeature {
             .setHardness(0.2F).setSoundGroup(Block.WOOD_SOUND_GROUP));
     }
 
-    /** Runs after registration on both sides; until then the smoke treats the jar as present but not up. */
+    /** Runs after registration on both sides when this jar's feature toggle is enabled. */
     @EventListener
     public static void init(InitEvent event) {
+        if (!BlocksConfig.enabled()) return;
         Features.markInitialized(MOD_ID);
     }
 

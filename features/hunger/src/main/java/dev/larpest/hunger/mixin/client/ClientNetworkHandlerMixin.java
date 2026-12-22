@@ -1,5 +1,6 @@
 package dev.larpest.hunger.mixin.client;
 
+import dev.larpest.hunger.HungerConfig;
 import dev.larpest.hunger.HungerState;
 import dev.larpest.hunger.HungerStateListener;
 import dev.larpest.hunger.HungerStateS2CPacket;
@@ -13,6 +14,7 @@ import org.spongepowered.asm.mixin.Mixin;
 abstract class ClientNetworkHandlerMixin implements HungerStateListener {
     @Override
     public void onHungerState(HungerStateS2CPacket packet) {
+        if (!HungerConfig.enabled()) return;
         PlayerEntity player = PlayerHelper.getPlayerFromGame();
         if (player == null) return;
 

@@ -1,5 +1,6 @@
 package dev.larpest.food.client;
 
+import dev.larpest.food.FoodConfig;
 import dev.larpest.food.FoodFeature;
 import dev.larpest.food.MelonStem;
 import dev.larpest.food.MelonStemBlock;
@@ -13,8 +14,8 @@ import net.modificationstation.stationapi.api.registry.ItemRegistry;
 import net.modificationstation.stationapi.api.util.Identifier;
 
 /**
- * Binds one GUI-atlas sprite to each of the seven items from {@code stationapi/textures/item/} and the
- * terrain sprite the stem's models draw, then tints the stem per age: 26.4.1 {@code BlockTintSources#stem}
+ * When this jar's feature toggle is enabled, binds one GUI-atlas sprite to each of the seven items from
+ * {@code stationapi/textures/item/} and the terrain sprite the stem's models draw, then tints the stem per age: 26.4.1 {@code BlockTintSources#stem}
  * for ages 0..7 and {@code BlockColors}' constant for the attached stem.
  */
 public final class FoodClient {
@@ -23,6 +24,7 @@ public final class FoodClient {
 
     @EventListener
     public static void registerTextures(TextureRegisterEvent event) {
+        if (!FoodConfig.enabled()) return;
         for (Item item : FoodFeature.ITEMS) {
             String path = ItemRegistry.INSTANCE.getId(item).path;
             ((StationRendererItem) item).setTexture(Identifier.of(FoodFeature.MOD_ID + ":item/" + path));
@@ -33,6 +35,7 @@ public final class FoodClient {
 
     @EventListener
     public static void registerBlockColors(BlockColorsRegisterEvent event) {
+        if (!FoodConfig.enabled()) return;
         event.blockColors.registerColorProvider(
             (state, view, pos, tintIndex) -> MelonStem.tint(state.get(MelonStemBlock.AGE)),
             FoodFeature.melonStem);

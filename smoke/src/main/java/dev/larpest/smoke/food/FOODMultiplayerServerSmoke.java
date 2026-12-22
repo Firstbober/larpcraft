@@ -222,7 +222,7 @@ public final class FOODMultiplayerServerSmoke {
         // Noon: the stem grows only under raw light 9 at the block above it.
         world.setTime(6000L);
         world.setBlock(baseX, RUNWAY_Y - 1, baseZ + 2, Block.FARMLAND.id, 0);
-        melon = Features.isLoaded("larpest-blocks")
+        melon = Features.isEnabled("larpest-blocks")
             ? BlockRegistry.INSTANCE.get(Identifier.of("larpest-blocks:melon")) : null;
         for (int i = 0; i < player.inventory.main.length; i++) player.inventory.main[i] = null;
         for (int i = 0; i < player.inventory.armor.length; i++) player.inventory.armor[i] = null;

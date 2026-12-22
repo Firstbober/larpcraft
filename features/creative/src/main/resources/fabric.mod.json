@@ -7,6 +7,9 @@
   "license": "All Rights Reserved",
   "environment": "*",
   "entrypoints": {
+    "gcapi3": [
+      "dev.larpest.creative.CreativeConfig"
+    ],
     "stationapi:event_bus": [
       "dev.larpest.creative.CreativeFeature",
       "dev.larpest.creative.WorldDefaults",
@@ -27,6 +30,7 @@
     "minecraft": "1.0.0-beta.7.3",
     "java": ">=17",
     "stationapi": "*",
+    "gcapi3": "*",
     "larpest": ">=0.1.0"
   }
 }

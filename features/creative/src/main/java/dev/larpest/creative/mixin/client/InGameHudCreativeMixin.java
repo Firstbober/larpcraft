@@ -1,5 +1,6 @@
 package dev.larpest.creative.mixin.client;
 
+import dev.larpest.creative.CreativeConfig;
 import dev.larpest.creative.client.CreativeHud;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.hud.InGameHud;
@@ -19,6 +20,7 @@ abstract class InGameHudCreativeMixin {
         at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/hud/InGameHud;drawTexture(IIIIII)V")
     )
     private void larpest$hideHeartIcons(Args args) {
+        if (!CreativeConfig.enabled()) return;
         int v = (Integer) args.get(3);
         int width = (Integer) args.get(4);
         if (v == 0 && width == 9 && CreativeHud.hidesHealth(minecraft.player)) {

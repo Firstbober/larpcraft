@@ -201,7 +201,7 @@ public final class GameplaySmoke {
             fail("sprint key is not listed in Controls");
         }
         configureSmokeSettings();
-        if (foodFixtureRequested() && !Features.isLoaded("larpest-hunger") && !FoodState.isInstalled()) {
+        if (foodFixtureRequested() && !Features.isEnabled("larpest-hunger") && !FoodState.isInstalled()) {
             finish(client, List.of("LARPEST_SMOKE_FOOD=true but the food fixture provider was not installed"));
             return;
         }
@@ -524,13 +524,13 @@ public final class GameplaySmoke {
 
     /** Sets the food the sprint gate reads: the real hunger state, or the fixture's stand-in level. */
     private static void setSmokeFood(ClientPlayerEntity player, int value) {
-        if (Features.isLoaded("larpest-hunger")) HungerState.get(player).food = value;
+        if (Features.isEnabled("larpest-hunger")) HungerState.get(player).food = value;
         else food = value;
     }
 
     /** Hunger's Peaceful regeneration would raise food 6 to 7 inside the gate; Easy keeps the set values still. */
     private static void pinGateDifficulty(Minecraft client) {
-        if (Features.isLoaded("larpest-hunger") && client.options.difficulty == 0) {
+        if (Features.isEnabled("larpest-hunger") && client.options.difficulty == 0) {
             gateDifficultyPinned = true;
             client.options.difficulty = 1;
         }
@@ -547,7 +547,7 @@ public final class GameplaySmoke {
 
     private static boolean usesStandInFood() {
         return foodFixtureRequested()
-            && !Features.isLoaded("larpest-hunger")
+            && !Features.isEnabled("larpest-hunger")
             && FoodState.isInstalled();
     }
 
@@ -635,12 +635,12 @@ public final class GameplaySmoke {
         } else {
             SmokeChecks.LOGGER.error("LARPEST-GAMEPLAY-SMOKE: FAIL {} metrics={}", failures, METRICS);
         }
-        if (Features.isLoaded("larpest-hunger")) {
+        if (Features.isEnabled("larpest-hunger")) {
             // The process ends with the hunger scenario; its verdict carries this run's exit status.
             HungerGameplaySmoke.start(client, !failures.isEmpty());
             return;
         }
-        if (Features.isLoaded("larpest-creative")) {
+        if (Features.isEnabled("larpest-creative")) {
             CreativeGameplaySmoke.start(client, !failures.isEmpty());
             return;
         }

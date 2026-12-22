@@ -21,6 +21,7 @@ public final class CreativeDedicated {
     }
 
     private static void send(PlayerEntity player, Packet packet) {
+        if (!CreativeConfig.enabled()) return;
         ((ServerPlayerEntity) player).networkHandler.sendPacket(packet);
     }
 
@@ -30,6 +31,7 @@ public final class CreativeDedicated {
      * read the previous packet's ground state and end flight one packet late.
      */
     private static void onMovement(ServerMovement.Step step) {
+        if (!CreativeConfig.enabled()) return;
         PlayerEntity player = step.player();
         if (Abilities.get(player).flying() && player.onGround) GameModes.tick(player);
     }

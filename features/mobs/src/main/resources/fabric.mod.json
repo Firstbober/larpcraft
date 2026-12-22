@@ -2,11 +2,14 @@
   "schemaVersion": 1,
   "id": "larpest-mobs",
   "version": "${version}",
-  "name": "Larpest Beta 1.8 Mobs",
+  "name": "Larpest Mobs",
   "description": "Backports the enderman, cave spider, silverfish and infested blocks to Beta 1.7.3.",
   "license": "All Rights Reserved",
   "environment": "*",
   "entrypoints": {
+    "gcapi3": [
+      "dev.larpest.mobs.MobsConfig"
+    ],
     "stationapi:event_bus": [
       "dev.larpest.mobs.MobsFeature"
     ],
@@ -25,6 +28,7 @@
     "minecraft": "1.0.0-beta.7.3",
     "java": ">=17",
     "stationapi": "*",
+    "gcapi3": "*",
     "larpest": ">=0.1.0"
   }
 }

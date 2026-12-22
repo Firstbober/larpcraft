@@ -2,6 +2,7 @@ package dev.larpest.creative.mixin.server;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import dev.larpest.core.Abilities;
+import dev.larpest.creative.CreativeConfig;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.server.network.ServerPlayNetworkHandler;
 import org.objectweb.asm.Opcodes;
@@ -19,6 +20,7 @@ abstract class ServerPlayNetworkHandlerCreativeMixin {
         at = @At(value = "FIELD", target = "Lnet/minecraft/server/MinecraftServer;flightEnabled:Z", opcode = Opcodes.GETFIELD)
     )
     private boolean larpest$allowMayFly(boolean flightEnabled) {
+        if (!CreativeConfig.enabled()) return flightEnabled;
         return flightEnabled || Abilities.get(player).mayFly();
     }
 }

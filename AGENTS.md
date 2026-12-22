@@ -20,6 +20,7 @@ Java 17 Babric mods for Beta 1.7.3; Gradle wrapper runs on 21. `gradle/libs.vers
 
 ## Boundaries
 
-- Removing a feature jar is the only switch. Features depend on `:core` via `namedElements`, never on siblings. Support standalone and combined installs; use matching jars on both multiplayer sides.
+- Every feature jar has one restart-only switch, `Feature → Enabled` in its GCAPI config. Off must equal absent: no gameplay registrations, inert listeners and mixins, not counted as initialized. Gate other jars with `Features.isEnabled` during registration and `isInitialized` after. Features depend on `:core` via `namedElements`, never on siblings. Support standalone and combined installs; login requires matching enabled sets before registry sync. Previously used worlds warn and load; don't promise unknown content survives saving.
+- Mod ids are `larpest-<theme>` (`larpest-mobs`, `larpest-structures`), never version-prefixed. A new feature joins the theme jar it belongs to; a large feature gets its own theme jar, and jars may merge later.
 - Prefer StationAPI. One owner per injection point; a second consumer moves the hook/contract to core, not gameplay. `smoke/` is dev-only.
 - Beta has no integrated server. `!world.isRemote` includes local singleplayer and the dedicated server. Keep client/server classes out of opposite-side loading paths. Code naming `ServerPlayerEntity`, `ServerPlayNetworkHandler` or `MinecraftServer` belongs in a `…Dedicated` class behind `stationapi:event_bus_server`: the loader refuses those classes on a client, and a cast or `instanceof` triggers loading.

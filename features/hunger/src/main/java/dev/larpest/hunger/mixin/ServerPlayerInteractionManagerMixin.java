@@ -1,5 +1,6 @@
 package dev.larpest.hunger.mixin;
 
+import dev.larpest.hunger.HungerConfig;
 import dev.larpest.hunger.HungerServer;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.network.ServerPlayerInteractionManager;
@@ -17,6 +18,7 @@ abstract class ServerPlayerInteractionManagerMixin {
 
     @Inject(method = "finishMining", at = @At("RETURN"))
     private void larpest$mineExhaustion(int x, int y, int z, CallbackInfoReturnable<Boolean> cir) {
+        if (!HungerConfig.enabled()) return;
         if (cir.getReturnValue()) HungerServer.addExhaustion(player, 0.005F);
     }
 }

@@ -33,6 +33,7 @@ public final class CancelEatingC2SPacket extends Packet implements ManagedPacket
 
     @Override
     public void apply(NetworkHandler handler) {
+        if (!HungerConfig.enabled()) return;
         PlayerEntity player = PlayerHelper.getPlayerFromPacketHandler(handler);
         if (player != null) Eating.cancel(player);
     }

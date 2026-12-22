@@ -1,5 +1,6 @@
 package dev.larpest.biomes.mixin;
 
+import dev.larpest.biomes.BiomesConfig;
 import dev.larpest.biomes.BiomeOverlay;
 import dev.larpest.biomes.BiomeSourceWorld;
 import net.minecraft.world.World;
@@ -23,6 +24,7 @@ abstract class BiomeSourceMixin implements BiomeSourceWorld {
 
     @Inject(method = "<init>(Lnet/minecraft/world/World;)V", at = @At("RETURN"))
     private void larpest$rememberWorld(World world, CallbackInfo ci) {
+        if (!BiomesConfig.enabled()) return;
         this.larpest$world = world;
     }
 
@@ -36,6 +38,7 @@ abstract class BiomeSourceMixin implements BiomeSourceWorld {
         at = @At("RETURN")
     )
     private void larpest$overlay(Biome[] biomes, int x, int z, int width, int depth, CallbackInfoReturnable<Biome[]> cir) {
+        if (!BiomesConfig.enabled()) return;
         BiomeOverlay.overlay(larpest$world, (BiomeSource) (Object) this, cir.getReturnValue(), x, z, width, depth);
     }
 }

@@ -159,7 +159,7 @@ Proposes none. Registration, spawn lists, tracking and renderer registration are
 - `BeforeBlockRemoved` fires on every replacement, so a piston move or creative instant removal also releases the silverfish, where 26.4.1 moves the block or stays silent.
 - Enderman: Beta's chase has no 64-block follow cap (only the stare range does); the carried block is drawn in item form; no endermite (rule 24) and no stare or teleport sounds. The daylight calm is tested with sky light instead of "bright outside".
 - Tracking ranges follow Beta (160 blocks / 3 ticks for mobs, 64 / 10 for the pearl) instead of 8 and 4 chunks. The pearl is a flat icon, not the 3D model.
-- Removing the jar from a world that used it leaves unknown entities and blocks (plan §11).
+- Removing the jar from a world that used it, or turning it off, leaves unknown entities and blocks (plan §11).
 - Open, needs the user: ship 26.4.1 sounds (`enderman_*`, `silverfish_*`, `ender_pearl_throw`, `player_teleport`) as placeholders, reuse Beta's portal sounds, or stay silent? Beta loads sounds by name through `World#playSound`.
 - Open, needs the user: should the cave spider have any natural spawn when `larpest-structures` is absent? 26.4.1 offers none outside `sulfur_caves`.
 - To confirm in smoke: that `BiomeModificationEvent` has fired for the overworld before the first spawn tick, and that a mod entity texture path resolves through StationAPI's `TextureManagerMixin` without a separate registration.

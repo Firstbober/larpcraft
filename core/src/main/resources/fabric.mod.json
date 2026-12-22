@@ -8,7 +8,8 @@
   "environment": "*",
   "entrypoints": {
     "stationapi:event_bus": [
-      "dev.larpest.core.LarpestCore"
+      "dev.larpest.core.LarpestCore",
+      "dev.larpest.core.FeatureRecord"
     ]
   },
   "mixins": [

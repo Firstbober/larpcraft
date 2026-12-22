@@ -1,5 +1,6 @@
 package dev.larpest.creative.mixin.client;
 
+import dev.larpest.creative.CreativeConfig;
 import dev.larpest.creative.client.CreativeFlight;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.ClientPlayerEntity;
@@ -16,6 +17,7 @@ abstract class LivingEntityFlightMixin {
         at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;travel(FF)V", shift = At.Shift.BEFORE)
     )
     private void larpest$addFlightInput(CallbackInfo ci) {
+        if (!CreativeConfig.enabled()) return;
         if ((Object) this instanceof ClientPlayerEntity player) CreativeFlight.beforeTravel(player);
     }
 
@@ -24,6 +26,7 @@ abstract class LivingEntityFlightMixin {
         at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;travel(FF)V", shift = At.Shift.AFTER)
     )
     private void larpest$dampFlight(CallbackInfo ci) {
+        if (!CreativeConfig.enabled()) return;
         if ((Object) this instanceof ClientPlayerEntity player) CreativeFlight.afterTravel(player);
     }
 }

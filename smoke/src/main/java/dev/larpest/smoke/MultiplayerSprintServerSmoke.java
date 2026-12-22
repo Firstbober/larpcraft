@@ -86,7 +86,7 @@ public final class MultiplayerSprintServerSmoke {
                 // The client asks again; from here every start must be refused.
                 setFood(player, 0);
             }
-            if (Features.isLoaded("larpest-creative") && sprintStopped && !sprinting && ++refusedTicks >= 20) {
+            if (Features.isEnabled("larpest-creative") && sprintStopped && !sprinting && ++refusedTicks >= 20) {
                 finished = true;
                 serverDone = true;
                 SmokeChecks.LOGGER.info(
@@ -119,12 +119,12 @@ public final class MultiplayerSprintServerSmoke {
 
     /** The exhaustion a sprint charged: the hunger state's change over the sprint, or the stand-in provider's record. */
     private static float currentExhaustion(ServerPlayerEntity player) {
-        return Features.isLoaded("larpest-hunger") ? HungerState.get(player).exhaustion : SmokeFeature.serverExhaustion;
+        return Features.isEnabled("larpest-hunger") ? HungerState.get(player).exhaustion : SmokeFeature.serverExhaustion;
     }
 
     /** Food 0 on the authority: the hunger state, or the stand-in provider's fixed level. */
     private static void setFood(ServerPlayerEntity player, int value) {
-        if (Features.isLoaded("larpest-hunger")) HungerState.get(player).food = value;
+        if (Features.isEnabled("larpest-hunger")) HungerState.get(player).food = value;
         else SmokeFeature.serverFood = value;
     }
 

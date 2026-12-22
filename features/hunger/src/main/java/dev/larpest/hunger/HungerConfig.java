@@ -1,5 +1,6 @@
 package dev.larpest.hunger;
 
+import dev.larpest.core.FeatureToggle;
 import net.glasslauncher.mods.gcapi3.api.ConfigCategory;
 import net.glasslauncher.mods.gcapi3.api.ConfigEntry;
 import net.glasslauncher.mods.gcapi3.api.ConfigRoot;
@@ -7,19 +8,32 @@ import net.glasslauncher.mods.gcapi3.api.ConfigRoot;
 /**
  * Larpest Hunger's config: one GCAPI root in {@code config/larpest-hunger/config.yml}.
  *
- * <p>There is no on/off entry; removing the jar is the only switch. Every default is the 26.4.1 value and
- * every entry is server-synced, so a server's values apply to everyone on it. GCAPI constructs this class
- * for the {@code gcapi3} entrypoint and loads the file into it, which is when {@link #INSTANCE} is set.
+ * <p>The Feature category controls whether this jar is active; disabling it takes effect after a restart.
+ * Every gameplay setting is server-synced, so a server's values apply to everyone on it. GCAPI constructs
+ * this class for the {@code gcapi3} entrypoint and loads the file into it, which is when {@link #INSTANCE}
+ * is set.
  */
-public final class HungerConfig {
+public final class HungerConfig implements FeatureToggle {
     /** The loaded config; non-null once GCAPI has run its pre-launch load. */
     public static HungerConfig INSTANCE;
+
+    private static boolean startupEnabled = true;
 
     @ConfigRoot(value = "config", visibleName = "Larpest Hunger", index = 0)
     public final Root root = new Root();
 
     public HungerConfig() {
         INSTANCE = this;
+    }
+
+    @Override
+    public void captureStartupToggle() {
+        startupEnabled = root.feature.enabled;
+    }
+
+    /** Whether this jar's feature is active; the config is treated as enabled before GCAPI loads it. */
+    public static boolean enabled() {
+        return startupEnabled;
     }
 
     /** The settings in range: a valid number outside its documented range uses the nearest bound. */
@@ -48,6 +62,9 @@ public final class HungerConfig {
     }
 
     public static final class Root {
+        @ConfigCategory(name = "Feature")
+        public final Feature feature = new Feature();
+
         @ConfigCategory(name = "Drain", multiplayerSynced = true)
         public final Drain drain = new Drain();
 
@@ -59,6 +76,12 @@ public final class HungerConfig {
 
         @ConfigCategory(name = "Eating", multiplayerSynced = true)
         public final Eating eating = new Eating();
+    }
+
+    public static final class Feature {
+        @ConfigEntry(name = "Enabled", requiresRestart = true,
+            comment = "Off: the jar stays installed but adds nothing. Back up worlds before disabling. Applies after a restart.")
+        public Boolean enabled = Boolean.TRUE;
     }
 
     public static final class Drain {

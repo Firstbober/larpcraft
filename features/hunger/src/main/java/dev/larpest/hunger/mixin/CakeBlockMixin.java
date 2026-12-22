@@ -1,5 +1,6 @@
 package dev.larpest.hunger.mixin;
 
+import dev.larpest.hunger.HungerConfig;
 import dev.larpest.hunger.HungerRules;
 import dev.larpest.hunger.HungerState;
 import dev.larpest.hunger.VanillaFoods;
@@ -16,6 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class CakeBlockMixin {
     @Inject(method = "tryEat", at = @At("HEAD"), cancellable = true)
     private void larpest$eatSlice(World world, int x, int y, int z, PlayerEntity player, CallbackInfo ci) {
+        if (!HungerConfig.enabled()) return;
         ci.cancel();
         if (world.isRemote) return;
 

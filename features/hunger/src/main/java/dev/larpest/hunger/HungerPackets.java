@@ -19,12 +19,14 @@ public final class HungerPackets {
     }
 
     public static void register(PacketRegisterEvent event) {
+        if (!HungerConfig.enabled()) return;
         event.register(Identifier.of("larpest-hunger:cancel_eating"), CancelEatingC2SPacket.TYPE);
         event.register(Identifier.of("larpest-hunger:state"), HungerStateS2CPacket.TYPE);
     }
 
     /** Sends only changed display state; exhaustion and timers remain on the authority. */
     public static void sync(PlayerEntity player) {
+        if (!HungerConfig.enabled()) return;
         HungerState state = HungerState.get(player);
         if (state.food == state.syncedFood
             && Float.compare(state.saturation, state.syncedSaturation) == 0

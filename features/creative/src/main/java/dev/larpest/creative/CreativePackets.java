@@ -36,6 +36,7 @@ public final class CreativePackets {
     }
 
     public static void register(PacketRegisterEvent event) {
+        if (!CreativeConfig.enabled()) return;
         event.register(Identifier.of("larpest-creative:state"), GameModeStateS2CPacket.TYPE);
         event.register(Identifier.of("larpest-creative:inventory_sync"), InventorySyncS2CPacket.TYPE);
         event.register(Identifier.of("larpest-creative:flight"), FlightToggleC2SPacket.TYPE);
@@ -45,21 +46,25 @@ public final class CreativePackets {
 
     /** Authority: tells the owner's client its mode and abilities. */
     public static void sync(PlayerEntity player) {
+        if (!CreativeConfig.enabled()) return;
         sender.accept(player, GameModeStateS2CPacket.of(player));
     }
 
     /** Client: asks the authority to toggle flight. */
     public static void sendFlightToggle() {
+        if (!CreativeConfig.enabled()) return;
         client.accept(new FlightToggleC2SPacket());
     }
 
     /** Client: pushes the whole local inventory to the authority, which accepts it only in creative. */
     public static void sendInventory(PlayerInventory inventory) {
+        if (!CreativeConfig.enabled()) return;
         client.accept(new CreativeInventoryC2SPacket(inventory));
     }
 
     /** Client: asks the authority to pick the block at a position. */
     public static void sendPickBlock(int x, int y, int z) {
+        if (!CreativeConfig.enabled()) return;
         client.accept(new PickBlockC2SPacket(x, y, z));
     }
 
@@ -86,6 +91,7 @@ public final class CreativePackets {
 
         @Override
         public void apply(NetworkHandler handler) {
+            if (!CreativeConfig.enabled()) return;
             PlayerEntity player = PlayerHelper.getPlayerFromPacketHandler(handler);
             if (player != null) GameModes.toggleFlight(player);
         }
@@ -132,6 +138,7 @@ public final class CreativePackets {
 
         @Override
         public void apply(NetworkHandler handler) {
+            if (!CreativeConfig.enabled()) return;
             PlayerEntity player = PlayerHelper.getPlayerFromPacketHandler(handler);
             if (player == null) return;
             if (!Abilities.get(player).instabuild()) {
@@ -200,6 +207,7 @@ public final class CreativePackets {
 
         @Override
         public void apply(NetworkHandler handler) {
+            if (!CreativeConfig.enabled()) return;
             PlayerEntity player = PlayerHelper.getPlayerFromPacketHandler(handler);
             if (player == null || player.world.getBlockId(x, y, z) == 0) return;
             boolean creative = Abilities.get(player).instabuild();

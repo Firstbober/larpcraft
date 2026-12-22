@@ -1,5 +1,6 @@
 package dev.larpest.core.mixin;
 
+import dev.larpest.core.FeatureToggle;
 import net.fabricmc.loader.api.ModContainer;
 import net.glasslauncher.mods.gcapi3.impl.GCCore;
 import net.glasslauncher.mods.gcapi3.impl.GlassYamlFile;
@@ -26,6 +27,16 @@ import java.lang.reflect.Field;
  */
 @Mixin(value = GCCore.class, remap = false)
 abstract class GcapiConfigSyncMixin {
+    /** Registry participation is fixed before startup; later config reloads must not change it. */
+    @Inject(method = "onPreLaunch", at = @At("RETURN"))
+    private void larpest$captureFeatureToggles(CallbackInfo ci) {
+        for (var entry : GCCore.MOD_CONFIGS.values()) {
+            if (entry.configObject() instanceof FeatureToggle toggle) {
+                toggle.captureStartupToggle();
+            }
+        }
+    }
+
     @ModifyArgs(method = "loadServerConfig", at = @At(value = "INVOKE",
         target = "loadModConfig(Ljava/lang/Object;Lnet/fabricmc/loader/api/ModContainer;Ljava/lang/reflect/Field;Ljava/lang/String;Lnet/glasslauncher/mods/gcapi3/impl/GlassYamlFile;)V"))
     private static void larpest$loadTheConfigObject(Args args) {

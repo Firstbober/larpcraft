@@ -35,6 +35,7 @@ public final class SprintClient {
 
     @EventListener
     public static void registerKeys(KeyBindingRegisterEvent event) {
+        if (!SprintConfig.enabled()) return;
         sprintKey = new KeyBinding(SPRINT_KEY_NAME, SPRINT_KEY_DEFAULT);
         event.register(sprintKey);
     }

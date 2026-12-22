@@ -1,5 +1,6 @@
 package dev.larpest.hunger.mixin.client;
 
+import dev.larpest.hunger.HungerConfig;
 import dev.larpest.hunger.client.HungerClient;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.ClientPlayerEntity;
@@ -20,6 +21,7 @@ abstract class LocalEatingMixin {
 
     @Inject(method = "tickMovement", at = @At("TAIL"))
     private void larpest$tickEating(CallbackInfo ci) {
+        if (!HungerConfig.enabled()) return;
         HungerClient.tick(this.minecraft);
     }
 }

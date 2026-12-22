@@ -1,5 +1,6 @@
 package dev.larpest.blocks.mixin;
 
+import dev.larpest.blocks.BlocksConfig;
 import dev.larpest.blocks.Climbable;
 import net.minecraft.block.Block;
 import net.minecraft.entity.LivingEntity;
@@ -13,6 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class LivingEntityClimbMixin {
     @Inject(method = "isOnLadder()Z", at = @At("RETURN"), cancellable = true)
     private void larpest$climbClimbables(CallbackInfoReturnable<Boolean> cir) {
+        if (!BlocksConfig.enabled()) return;
         if (cir.getReturnValueZ()) return;
         LivingEntity self = (LivingEntity) (Object) this;
         Block block = Block.BLOCKS[self.world.getBlockId(

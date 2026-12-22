@@ -236,7 +236,7 @@ public final class MultiplayerSprintSmoke {
             fail(client, "join/config-sync/start/stop assertions were incomplete");
             return;
         }
-        if (Features.isLoaded("larpest-creative")) {
+        if (Features.isEnabled("larpest-creative")) {
             phase = Phase.DONE;
             reportSuccess(localMinFoodToSprint);
             int port = Integer.parseInt(System.getenv("LARPEST_SMOKE_MULTIPLAYER"));

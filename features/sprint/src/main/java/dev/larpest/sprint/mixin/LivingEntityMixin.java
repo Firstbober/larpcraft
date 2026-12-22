@@ -2,6 +2,7 @@ package dev.larpest.sprint.mixin;
 
 import dev.larpest.core.Abilities;
 import dev.larpest.core.PlayerDataTracker;
+import dev.larpest.sprint.SprintConfig;
 import dev.larpest.sprint.SprintRules;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.ClientPlayerEntity;
@@ -26,6 +27,7 @@ abstract class LivingEntityMixin {
         require = 3
     )
     private float larpest$sprintSpeed(float speed) {
+        if (!SprintConfig.enabled()) return speed;
         if ((Object) this instanceof ClientPlayerEntity player && PlayerDataTracker.isSprinting(player)) {
             return speed * (Abilities.get(player).flying() ? 2 : SprintRules.SPEED_MULTIPLIER);
         }

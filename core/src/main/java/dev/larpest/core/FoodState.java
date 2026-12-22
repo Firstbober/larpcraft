@@ -5,9 +5,10 @@ import net.minecraft.entity.player.PlayerEntity;
 /**
  * The player's food state as far as other features need it: read the food level, charge exhaustion.
  *
- * <p>{@code larpest-hunger} installs the provider. Without that jar there is no food state: the level reads
- * as {@link #NO_FOOD} and {@link #addExhaustion} is a no-op. Callers must be on the authoritative side
- * ({@code !world.isRemote}): in singleplayer that is the client's own world, on a dedicated server the server.
+ * <p>{@code larpest-hunger} installs the provider. Without that jar, or with it turned off, there is no food
+ * state: the level reads as {@link #NO_FOOD} and {@link #addExhaustion} is a no-op. Callers must be on the
+ * authoritative side ({@code !world.isRemote}): in singleplayer that is the client's own world, on a dedicated
+ * server the server.
  */
 public final class FoodState {
     /** Food level reported when no hunger system is installed. */

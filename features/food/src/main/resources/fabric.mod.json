@@ -2,11 +2,14 @@
   "schemaVersion": 1,
   "id": "larpest-food",
   "version": "${version}",
-  "name": "Larpest Beta 1.8 Food",
+  "name": "Larpest Food",
   "description": "Backports the Beta 1.8 foods to Beta 1.7.3.",
   "license": "All Rights Reserved",
   "environment": "*",
   "entrypoints": {
+    "gcapi3": [
+      "dev.larpest.food.FoodConfig"
+    ],
     "stationapi:event_bus": [
       "dev.larpest.food.FoodFeature"
     ],
@@ -22,6 +25,7 @@
     "minecraft": "1.0.0-beta.7.3",
     "java": ">=17",
     "stationapi": "*",
+    "gcapi3": "*",
     "larpest": ">=0.1.0"
   }
 }

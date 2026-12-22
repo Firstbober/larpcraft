@@ -1,5 +1,6 @@
 package dev.larpest.hunger.mixin.client;
 
+import dev.larpest.hunger.HungerConfig;
 import dev.larpest.core.PlayerDataTracker;
 import net.minecraft.client.model.ModelPart;
 import net.minecraft.client.render.entity.PlayerEntityRenderer;
@@ -35,6 +36,7 @@ abstract class PlayerEntityRendererMixin {
 
     @Inject(method = "render(Lnet/minecraft/entity/player/PlayerEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/LivingEntityRenderer;render(Lnet/minecraft/entity/LivingEntity;DDDFF)V"))
     private void larpest$startEatingPose(PlayerEntity player, double x, double y, double z, float yaw, float tickDelta, CallbackInfo ci) {
+        if (!HungerConfig.enabled()) return;
         this.larpest$eatingPose = PlayerDataTracker.getUseTicks(player) > 0;
         if (!this.larpest$eatingPose) return;
         this.bipedModel.rightArmPose = true;
@@ -45,6 +47,7 @@ abstract class PlayerEntityRendererMixin {
 
     @Inject(method = "render(Lnet/minecraft/entity/player/PlayerEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/LivingEntityRenderer;render(Lnet/minecraft/entity/LivingEntity;DDDFF)V", shift = At.Shift.AFTER))
     private void larpest$endEatingPose(PlayerEntity player, double x, double y, double z, float yaw, float tickDelta, CallbackInfo ci) {
+        if (!HungerConfig.enabled()) return;
         if (this.larpest$eatingPose) {
             this.larpest$rollHeads(-larpest$EAT_HEAD_ROLL);
             this.larpest$eatingPose = false;

@@ -1,5 +1,6 @@
 package dev.larpest.biomes.client;
 
+import dev.larpest.biomes.BiomesConfig;
 import dev.larpest.biomes.BiomesFeature;
 import dev.larpest.biomes.MyceliumBlock;
 import net.mine_diver.unsafeevents.listener.EventListener;
@@ -18,6 +19,7 @@ public final class BiomesClient {
 
     @EventListener
     public static void registerTextures(TextureRegisterEvent event) {
+        if (!BiomesConfig.enabled()) return;
         var terrain = Atlases.getTerrain();
         ((MyceliumBlock) BiomesFeature.mycelium).setTextures(
             terrain.addTexture(Identifier.of(BiomesFeature.MOD_ID + ":block/mycelium_side")).index,

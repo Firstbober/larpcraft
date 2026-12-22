@@ -1,6 +1,7 @@
 package dev.larpest.creative.mixin;
 
 import dev.larpest.creative.CreativeBreak;
+import dev.larpest.creative.CreativeConfig;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.world.World;
@@ -19,6 +20,7 @@ abstract class BlockCreativeBreakMixin {
     )
     private void larpest$skipCreativeDrops(World world, PlayerEntity player, int x, int y, int z, int meta,
                                            CallbackInfo ci) {
+        if (!CreativeConfig.enabled()) return;
         if (CreativeBreak.canBreakInstantly(player)) ci.cancel();
     }
 }

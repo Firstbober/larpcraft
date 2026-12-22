@@ -9,8 +9,8 @@ import net.minecraft.world.World;
 
 /**
  * One of the six Beta 1.8 foods. Beta's instant heal is 0 and the stack limit 64; the item is inert unless
- * {@code larpest-hunger} is installed, whose {@code FoodItem#use} hook owns the timed bite and the
- * consumption. Without it nothing happens on use, so no food value, health or stack ever changes.
+ * {@code larpest-hunger} is installed and enabled. That jar's {@code FoodItem#use} hook owns the timed bite
+ * and consumption. Without it nothing happens on use, so no food value, health or stack ever changes.
  */
 public class ModernFoodItem extends StackableFoodItem {
     private final FoodProperties properties;
@@ -27,7 +27,7 @@ public class ModernFoodItem extends StackableFoodItem {
 
     @Override
     public ItemStack use(ItemStack stack, World world, PlayerEntity user) {
-        if (!Features.isLoaded("larpest-hunger")) return stack;
+        if (!Features.isEnabled("larpest-hunger")) return stack;
         return super.use(stack, world, user);
     }
 }

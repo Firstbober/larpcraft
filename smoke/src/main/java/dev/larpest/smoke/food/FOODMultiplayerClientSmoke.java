@@ -104,7 +104,7 @@ public final class FOODMultiplayerClientSmoke {
             baseX = spawnX + 32;
             baseZ = spawnZ;
             positioned = true;
-            melon = Features.isLoaded("larpest-blocks")
+            melon = Features.isEnabled("larpest-blocks")
                 ? BlockRegistry.INSTANCE.get(Identifier.of("larpest-blocks:melon")) : null;
             if (client.world.getBlockId(baseX, RUNWAY_Y - 1, baseZ + 2) != Block.FARMLAND.id) return;
             phase(Phase.PLANT);

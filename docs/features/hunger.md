@@ -62,7 +62,7 @@ All target identifiers below are BIN names verified with `javap -p` against the 
 - The config entries below are server-synced GCAPI entries, delivered at login; the client reads `eatTicks` for its prediction.
 
 ## Config
-One GCAPI root owned by this jar. There is no `enabled` entry: removing the jar is the only switch (plan §3). Every entry is gameplay, so every entry is server-synced (`multiplayerSynced = true`): on a server the server's values apply, in singleplayer the local ones. Defaults reproduce 26.4.1 exactly; server-smoke checks run at defaults, and the entries are verified by unit tests on the tick function.
+One GCAPI root owned by this jar. The restart-only switch `Feature → Enabled` is local. Every other entry is server-synced (`multiplayerSynced = true`): on a server the server's values apply, in singleplayer the local ones. Defaults match 26.4.1. Turning hunger off leaves vanilla food behavior and does not limit sprinting by hunger.
 
 | category | entry | type | default | range | meaning |
 |---|---|---|---:|---|---|

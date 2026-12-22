@@ -12,16 +12,19 @@ import net.mine_diver.unsafeevents.listener.EventListener;
  */
 public final class StructuresFeature {
     public StructuresFeature() {
+        Features.registerToggle(Structures.MOD_ID, StructuresConfig::enabled);
     }
 
     @EventListener
     public static void init(InitEvent event) {
+        if (!StructuresConfig.enabled()) return;
         Features.markInitialized(Structures.MOD_ID);
     }
 
     /** The only injection point: one event per decorated chunk on the singleplayer client and the dedicated server. */
     @EventListener
     public static void decorate(WorldGenEvent.ChunkDecoration event) {
+        if (!StructuresConfig.enabled()) return;
         Structures.decorate(event);
     }
 }

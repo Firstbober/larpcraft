@@ -24,7 +24,7 @@ public final class ScenarioChain {
     public static void next(Minecraft client, String after, boolean priorScenarioFailed) {
         for (int i = ORDER.indexOf(after) + 1; i < ORDER.size(); i++) {
             String feature = ORDER.get(i);
-            if (Features.isLoaded(feature)) {
+            if (Features.isEnabled(feature)) {
                 start(feature, client, priorScenarioFailed);
                 return;
             }

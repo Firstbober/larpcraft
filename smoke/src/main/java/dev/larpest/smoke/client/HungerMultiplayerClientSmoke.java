@@ -47,7 +47,7 @@ public final class HungerMultiplayerClientSmoke {
         expectedFood = 0;
         usePackets = 0;
         // Read before connecting: the server's synced value replaces the local one for the duration.
-        localSprintThreshold = Features.isLoaded("larpest-sprint") ? MultiplayerSprintSmoke.localFoodThreshold() : -1;
+        localSprintThreshold = Features.isEnabled("larpest-sprint") ? MultiplayerSprintSmoke.localFoodThreshold() : -1;
         deadline = System.currentTimeMillis() + TIMEOUT_MS;
         phase = Phase.WAIT_FOR_JOIN;
         client.setScreen(new ConnectScreen(client, HOST, port));
@@ -119,9 +119,9 @@ public final class HungerMultiplayerClientSmoke {
         METRICS.put("heldAppleConsumed", held == null || held.count <= 0);
         phase = Phase.DONE;
         SmokeChecks.LOGGER.info("LARPEST-HUNGER-SMOKE: CLIENT OK {}", METRICS);
-        if (Features.isLoaded("larpest-sprint")) {
+        if (Features.isEnabled("larpest-sprint")) {
             MultiplayerSprintSmoke.resume(localSprintThreshold);
-        } else if (Features.isLoaded("larpest-creative")) {
+        } else if (Features.isEnabled("larpest-creative")) {
             CreativeMultiplayerClientSmoke.start(client, multiplayerPort);
         } else {
             System.exit(0);

@@ -1,5 +1,6 @@
 package dev.larpest.hunger.mixin.client;
 
+import dev.larpest.hunger.HungerConfig;
 import dev.larpest.hunger.HungerState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.DrawContext;
@@ -20,6 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class DeathScreenMixin {
     @Inject(method = "render(IIF)V", at = @At("TAIL"))
     private void larpest$renderStarvation(int mouseX, int mouseY, float delta, CallbackInfo ci) {
+        if (!HungerConfig.enabled()) return;
         Minecraft minecraft = ((ScreenAccessor) (Object) this).getMinecraft();
         if (minecraft.player == null || !HungerState.get(minecraft.player).starved) return;
 

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "larpest-biomes",
   "version": "${version}",
-  "name": "Larpest Beta 1.8 Biomes",
+  "name": "Larpest Biomes",
   "description": "Lays the Beta 1.8 biome set, with ravines, over Beta 1.7.3 terrain.",
   "license": "All Rights Reserved",
   "environment": "*",
@@ -12,6 +12,9 @@
     ],
     "stationapi:event_bus_client": [
       "dev.larpest.biomes.client.BiomesClient"
+    ],
+    "gcapi3": [
+      "dev.larpest.biomes.BiomesConfig"
     ]
   },
   "mixins": [
@@ -22,6 +25,7 @@
     "minecraft": "1.0.0-beta.7.3",
     "java": ">=17",
     "stationapi": "*",
-    "larpest": ">=0.1.0"
+    "larpest": ">=0.1.0",
+    "gcapi3": "*"
   }
 }

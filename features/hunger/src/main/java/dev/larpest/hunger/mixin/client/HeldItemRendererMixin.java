@@ -1,5 +1,6 @@
 package dev.larpest.hunger.mixin.client;
 
+import dev.larpest.hunger.HungerConfig;
 import dev.larpest.hunger.client.HungerClient;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.render.item.HeldItemRenderer;
@@ -25,6 +26,7 @@ abstract class HeldItemRendererMixin {
 
     @Inject(method = "render(F)V", at = @At("HEAD"))
     private void larpest$moveItemToMouth(float tickDelta, CallbackInfo ci) {
+        if (!HungerConfig.enabled()) return;
         this.larpest$matrixPushed = false;
         if (HungerClient.isLocalPlayerEating(this.minecraft.player)) {
             GL11.glPushMatrix();
@@ -35,6 +37,7 @@ abstract class HeldItemRendererMixin {
 
     @Inject(method = "render(F)V", at = @At("TAIL"))
     private void larpest$restoreMatrix(float tickDelta, CallbackInfo ci) {
+        if (!HungerConfig.enabled()) return;
         if (this.larpest$matrixPushed) {
             GL11.glPopMatrix();
             this.larpest$matrixPushed = false;

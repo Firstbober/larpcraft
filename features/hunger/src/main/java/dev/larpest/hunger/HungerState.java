@@ -38,8 +38,9 @@ public final class HungerState {
     public float syncedSaturation = -1.0F;
     public boolean syncedStarved;
 
-    /** The player's state, a fresh one on first access. */
+    /** The player's state, a fresh one on first access; disabled callers get an unattached default. */
     public static HungerState get(PlayerEntity player) {
+        if (!HungerConfig.enabled()) return new HungerState();
         return PlayerData.get(player, TYPE);
     }
 
