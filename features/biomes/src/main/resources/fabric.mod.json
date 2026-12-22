@@ -1,31 +1,31 @@
 {
   "schemaVersion": 1,
-  "id": "larpest-biomes",
+  "id": "larpcraft-biomes",
   "version": "${version}",
-  "name": "Larpest Biomes",
+  "name": "Larpcraft Biomes",
   "description": "Lays the Beta 1.8 biome set, with ravines, over Beta 1.7.3 terrain.",
-  "license": "All Rights Reserved",
+  "license": "GPL-3.0-only",
   "environment": "*",
   "entrypoints": {
     "stationapi:event_bus": [
-      "dev.larpest.biomes.BiomesFeature"
+      "com.firstbober.larpcraft.biomes.BiomesFeature"
     ],
     "stationapi:event_bus_client": [
-      "dev.larpest.biomes.client.BiomesClient"
+      "com.firstbober.larpcraft.biomes.client.BiomesClient"
     ],
     "gcapi3": [
-      "dev.larpest.biomes.BiomesConfig"
+      "com.firstbober.larpcraft.biomes.BiomesConfig"
     ]
   },
   "mixins": [
-    "larpest-biomes.mixins.json"
+    "larpcraft-biomes.mixins.json"
   ],
   "depends": {
     "fabricloader": "*",
     "minecraft": "1.0.0-beta.7.3",
     "java": ">=17",
     "stationapi": "*",
-    "larpest": ">=0.1.0",
+    "larpcraft": ">=0.1.0",
     "gcapi3": "*"
   }
 }

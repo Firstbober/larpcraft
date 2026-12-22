@@ -15,7 +15,7 @@ plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
-rootProject.name = "larpest-backport-in-history"
+rootProject.name = "larpcraft"
 
 include("core")
 include("features:sprint")

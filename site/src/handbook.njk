@@ -1,0 +1,10 @@
+---
+pagination:
+  data: handbookData.handbook
+  size: 1
+  alias: doc
+permalink: "handbook/{{ doc.slug }}/index.html"
+layout: base.njk
+pageClass: handbook-page
+---
+{% include "handbook-page.njk" %}

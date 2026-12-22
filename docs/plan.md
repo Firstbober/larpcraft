@@ -1,7 +1,9 @@
-# Larpest Backport — Plan
+# Larpcraft Backport — Plan
 
 Backport modern Minecraft features to **Beta 1.7.3** on **Babric**.
 One jar per feature, one thin shared framework jar, one assembled pack.
+
+**0.1.0 release candidate:** eight feature jars under the Larpcraft IDs; wood and horses are deferred. The Prism instance builds, all eight singleplayer scenarios pass, and the structures loopback agrees on the client and server. The README and Pages handbook cover the same feature set. A launcher import and public deployment have not been verified.
 
 Status: **M2 content done** (2026-12-22), after M2a blocks (2026-12-21) and M1 player systems (2026-12-20). The five content jars — blocks, food, biomes, mobs and structures — each pass their unit tests, the standalone server, the singleplayer content chain and a dedicated loopback pair, and all 38 jar subsets boot (core alone, each jar, each pair, all together; `smokeMatrix` runs through `tools/lp`). Decisions taken during integration: structure cells are re-asserted in populated neighbours because Beta's lake feature reaches eight blocks past its chunk; the structures loopback compares structure cells by identifier, since StationAPI numbers blocks in entrypoint order and Beta's lake terrain depends on decoration order; living mobs use StationAPI's `MobSpawnDataProvider`. Remaining manual checks: a second client observing mode, flight and sprint state, and a Prism playtest of `:pack:assembleInstance` (now with the content jars).
 
@@ -10,7 +12,7 @@ Status: **M2 content done** (2026-12-22), after M2a blocks (2026-12-21) and M1 p
 - Target: Minecraft b1.7.3 singleplayer and dedicated multiplayer, Babric loader, StationAPI. Singleplayer runs a local world on the client, not an integrated server.
 - Reference: Minecraft **26.4.1** (latest release, 2026-12-17) — first fully un-obfuscated era.
 - Reference is **behavioural**: match 26.4.1 mechanics and constants; structure is ours.
-- Output: `larpest-core.jar` + `larpest-<feature>.jar` per feature, assembled into a Prism/MultiMC instance.
+- Output: `larpcraft-core.jar` + `larpcraft-<feature>.jar` per feature, assembled into a Prism/MultiMC instance.
 
 ## 2. Ground truth (verified 2026-12-19)
 
@@ -32,7 +34,7 @@ Status: **M2 content done** (2026-12-22), after M2a blocks (2026-12-21) and M1 p
 | GCAPI 3.2.5 (`gcapi3`): annotation-driven YAML configs — `@ConfigRoot`, `@ConfigCategory`, `@ConfigEntry` with `multiplayerSynced`, `minValue`/`maxValue`, `requiresRestart`; load/save/modify listeners; server sync through its own packets and join mixins; ships a config screen and registers a ModMenu `ConfigScreenFactory` (`custom.modmenu:api`) | `javap` on `GlassConfigAPI-3.2.5.jar`, its `fabric.mod.json` |
 | 26.4.1 charges sprint distance at `ServerPlayer#checkMovementStatistics` (on-ground branch, inline `0.1F`) and sprint jumps at `#jumpFromGround` (inline `0.2F`); `FoodConstants#EXHAUSTION_SPRINT` / `#EXHAUSTION_SPRINT_JUMP` are declared but unused; `Player#causeFoodExhaustion` does nothing while `invulnerable` | `tools/reference/26.4.1/`, read 2026-12-19 |
 | Prism instance: `babric/prism-instance` release `ebff13d` (loader 0.19.5, LWJGL `2.9.4+legacyfabric.17`) | `mmc-pack.json`, `patches/*.json` |
-| Local: JDK 17/21/25 toolchains; Xvfb + Mesa llvmpipe (GL 4.6) runs the dev client | `smokeClient -Plarpest.display=:99` |
+| Local: JDK 17/21/25 toolchains; Xvfb + Mesa llvmpipe (GL 4.6) runs the dev client | `smokeClient -Plarpcraft.display=:99` |
 | Kotlin files cannot be mixins (no official plugin) — moot, Java chosen | Fabric wiki "Using Kotlin with Fabric" |
 
 ## 3. Decisions (locked)
@@ -43,26 +45,26 @@ Status: **M2 content done** (2026-12-22), after M2a blocks (2026-12-21) and M1 p
 | Reference version | **26.4.1** for every feature. Older versions only to explain *why* a mechanic exists, never as spec. |
 | Assets | Mojang-derived textures/sounds ship as **placeholders**, each tracked in `assets.provenance.json` for the artist to repaint. Code is always original. |
 | First scope | Scaffold + `sprint` + `hunger` + `creative` |
-| Config | **One on/off entry per jar, `Feature → Enabled`**: off behaves as if the jar were absent, after a restart. Larpest warns instead of blocking a world that used the feature. Back up the world before changing its enabled content. Other entries: 26.4.1's own options, plus hunger and sprint hunger-cost values. No presets or per-world settings. |
-| Naming | mod id `larpest` (core), `larpest-<theme>` such as `larpest-mobs` or `larpest-structures`, never a version prefix (decided 2026-12-22): a new feature joins the theme jar it belongs to, or gets its own theme jar when it is large enough, and jars may merge later. Namespace = mod id; maven group `dev.larpest`; packages `dev.larpest.<module>` |
+| Config | **One on/off entry per jar, `Feature → Enabled`**: off behaves as if the jar were absent, after a restart. Larpcraft warns instead of blocking a world that used the feature. Back up the world before changing its enabled content. Other entries: 26.4.1's own options, plus hunger and sprint hunger-cost values. No presets or per-world settings. |
+| Naming | Project/root and core mod id `larpcraft`; feature mod ids `larpcraft-<theme>` (for example `larpcraft-mobs` and `larpcraft-structures`), never version-prefixed. Asset namespaces match mod ids. Maven group and Gradle convention plugin namespace: `com.firstbober.larpcraft`; Java/Kotlin packages: `com.firstbober.larpcraft.<module>`. |
 | Versions | b1.7.3 only. Core stays version-agnostic where it costs nothing. |
-| License | "All Rights Reserved" in every `fabric.mod.json` until you choose one. |
+| License | First-party mod code is licensed `GPL-3.0-only`. Mod jars carry the license and asset provenance; Mojang-derived placeholders are not covered by the code license. |
 
 ## 4. Repository layout
 
 ```
-larpest-backport-in-history/
+larpcraft/
 ├── settings.gradle.kts, gradle.properties, gradle/libs.versions.toml   # single version catalog
 ├── gradle/gradle-daemon-jvm.properties                                  # Gradle runs on 21
 ├── build-logic/                  # precompiled convention plugins (Kotlin DSL)
-│   ├── dev.larpest.mod           #   every Babric module: Loom, Java 17 toolchain, deps, provenance check
-│   ├── dev.larpest.smoke         #   + smokeServer / smokeClient run configurations
-│   ├── dev.larpest.pack          #   assemblePack, zipInstance
-│   ├── dev.larpest.tools         #   reference (download + Vineflower), assetWorklist
-│   └── dev.larpest.repositories  #   shared repository list
-├── core/                         # → larpest-0.1.0.jar (mod id "larpest")
-├── features/{sprint,hunger,creative}/   # → larpest-<feature>-0.1.0.jar
-├── smoke/                        # dev-only: LARPEST-SMOKE assertions + run configs (never shipped)
+│   ├── com.firstbober.larpcraft.mod           #   every Babric module: Loom, Java 17 toolchain, deps, provenance check
+│   ├── com.firstbober.larpcraft.smoke         #   + smokeServer / smokeClient run configurations
+│   ├── com.firstbober.larpcraft.pack          #   assemblePack, zipInstance
+│   ├── com.firstbober.larpcraft.tools         #   reference (download + Vineflower), assetWorklist
+│   └── com.firstbober.larpcraft.repositories  #   shared repository list
+├── core/                         # → larpcraft-0.1.0.jar (mod id "larpcraft")
+├── features/{sprint,hunger,creative}/   # → larpcraft-<feature>-0.1.0.jar
+├── smoke/                        # dev-only: LARPCRAFT-SMOKE assertions + run configs (never shipped)
 ├── pack/                         # build/pack: mods/ + Prism instance; build/distributions/*.zip
 ├── tools/                        # reference/26.4.1 (gitignored Mojang code), asset worklist
 └── docs/
@@ -71,21 +73,21 @@ larpest-backport-in-history/
     └── features/<name>.md        # one spec per feature
 ```
 
-Module anatomy: `build.gradle.kts` (plugin + `larpestMod { modId }` + project deps), `assets.provenance.json`,
+Module anatomy: `build.gradle.kts` (plugin + `larpcraftMod { modId }` + project deps), `assets.provenance.json`,
 `src/main/java`, `src/main/resources/{fabric.mod.json, <modId>.mixins.json, assets/<modId>/…, data/<modId>/…}`.
 
 ## 5. Layering and rules
 
 ```
 L0  Babric loader, StationAPI, GCAPI, ModMenu        (external)
-L1  larpest-core                                     (library: contracts, hooks, helpers)
+L1  larpcraft-core                                     (library: contracts, hooks, helpers)
 L2  system features: sprint, hunger, creative        (hard-depend on core)
 L3  content features: blocks, items, mobs, biomes    (later; hard-depend on core only)
 ```
 
 1. **Core is a library, not a game system.** Share data contracts, NBT attachments and hooks only when features need them. Use StationAPI typed packets and per-feature GCAPI roots directly.
 2. **A contract lives where both sides can see it.** When jar X must feed system Y, the registry goes in core: X registers, Y consumes. If Y is absent, vanilla b1.7.3 behaviour applies. Content jars never hard-depend on system jars.
-3. **Systems that are features stay features.** `GameMode`/`Abilities` *state* is a core contract; creative *behaviour* lives in `larpest-creative`.
+3. **Systems that are features stay features.** `GameMode`/`Abilities` *state* is a core contract; creative *behaviour* lives in `larpcraft-creative`.
 4. **StationAPI before core, core before mixin.** Inject into vanilla only for behaviour private to one feature.
 5. **One jar owns one injection point.** The second jar needing it turns it into a core event.
 6. **Both sides.** One jar serves client and server; every feature jar must be present on both.
@@ -97,13 +99,13 @@ Build rules:
 - **Use `implementation(project(path = ":core", configuration = "namedElements"))` for sibling modules.** Loom's default variant points at the intermediary production jar, which cannot run on the named dev classpath. Pack assembly uses `remapJar` outputs.
 - **StationAPI event listeners are `public static`** unless the class registers a privileged `MethodHandles.lookup()`.
 - **`InitEvent` order is not dependency order** (features ran before core in the smoke run): core contracts must be safe as static initializers, never initialized in core's own `InitEvent`.
-- **Attachment types belong to the jar that owns the data.** Register them before reading any player data, but after config load for optional features. `LarpestCore` registers only core's own (`Abilities`).
+- **Attachment types belong to the jar that owns the data.** Register them before reading any player data, but after config load for optional features. `LarpcraftCore` registers only core's own (`Abilities`).
 - **Core mixins own shared injection points** and dispatch to listeners: `ServerMovement` (accepted movement packets on a dedicated server), `PlayerAttack` (melee hits around the target's damage call), `PlayerDamage` (a player's damage, with a veto). Features listen through core rather than adding another mixin at the same point.
 - **Commands are core `Commands` roots.** b1.7.3 has no registry, so core's hook in `ServerCommandHandler#executeCommand` offers each line to the registered roots first; a singleplayer chat line reaches the same roots through a local context.
 - **Dedicated-server-only classes load only on the server.** Fabric Loader refuses `ServerPlayerEntity`, `ServerPlayNetworkHandler` and `MinecraftServer` on a client (`Cannot load class … in environment type CLIENT`), and the verifier loads them for a cast, an `instanceof` or an assignability check. Code that names them lives in a class that only the `stationapi:event_bus_server` entrypoint loads (`SprintDedicated`, `HungerDedicated`), and common code reaches it through a hook field.
 - **Feature mixins preserve the vanilla path.** Prefer `@Inject`; use an argument modifier when the call needs to remain intact. Avoid `@Overwrite` or `@Redirect`.
-- **Non-cube blocks use StationAPI baked JSON models, never a hand-written renderer.** Beta's `BlockRenderManager` is a closed 18-type dispatch whose renderers compute UVs from the fixed `terrain.png` grid, which StationAPI's stitched atlas replaces; a custom renderer would bake in that assumption. A content jar ships original `blockstates/` + `models/block/` JSON under `assets/<id>/stationapi/` (StationAPI's finders keep the identifier's namespace and prefix `stationapi/`) and references the shared parents as `minecraft:block/...`: a parent that cannot be loaded is silently replaced by a vanilla marker. Blocks whose metadata carries properties implement core `MetaBlock`; the bridge is one core injection at `FlattenedChunk#getBlockState`, because every chunk is a `FlattenedChunk` and its override wins over `Chunk`'s. `BooleanProperty` defaults to `true`, so a block declares its real default state. First used by `larpest-blocks`.
-- Convention plugins that add Loom runs must apply before the module script body runs (`dev.larpest.smoke`), because Loom materializes runs in its afterEvaluate.
+- **Non-cube blocks use StationAPI baked JSON models, never a hand-written renderer.** Beta's `BlockRenderManager` is a closed 18-type dispatch whose renderers compute UVs from the fixed `terrain.png` grid, which StationAPI's stitched atlas replaces; a custom renderer would bake in that assumption. A content jar ships original `blockstates/` + `models/block/` JSON under `assets/<id>/stationapi/` (StationAPI's finders keep the identifier's namespace and prefix `stationapi/`) and references the shared parents as `minecraft:block/...`: a parent that cannot be loaded is silently replaced by a vanilla marker. Blocks whose metadata carries properties implement core `MetaBlock`; the bridge is one core injection at `FlattenedChunk#getBlockState`, because every chunk is a `FlattenedChunk` and its override wins over `Chunk`'s. `BooleanProperty` defaults to `true`, so a block declares its real default state. First used by `larpcraft-blocks`.
+- Convention plugins that add Loom runs must apply before the module script body runs (`com.firstbober.larpcraft.smoke`), because Loom materializes runs in its afterEvaluate.
 - **GCAPI 3.2.5's server config sync is repaired in core** (`GcapiConfigSyncMixin`). `GCCore.loadServerConfig` hands the `@ConfigRoot` annotation where `loadModConfig` expects the config object, and no reload copies the handlers' values into the config object's fields. Core therefore depends on `gcapi3`; feature jars keep reading their config fields.
 
 ## 6. Core contract surface (v0, grows only on demand)
@@ -119,7 +121,7 @@ Build rules:
 | `PlayerDamage` — a player's damage, with a veto before and the outcome after | hunger (cost), creative (invulnerability) | core (done) |
 | `ServerMovement` — one event per accepted movement packet on a dedicated server | sprint, hunger | core (done) |
 | `PlayerAttack` — a player's melee hit, with the target's velocity around the damage call | sprint, hunger | core (done) |
-| `Commands` — root commands offered to Larpest before b1.7.3's fixed chain; a local context serves singleplayer chat | creative (`/gamemode`, `/defaultgamemode`) | core (done) |
+| `Commands` — root commands offered to Larpcraft before b1.7.3's fixed chain; a local context serves singleplayer chat | creative (`/gamemode`, `/defaultgamemode`) | core (done) |
 | `MetaBlock` — a block's metadata as `BlockState` properties (`appendProperties`, `stateFromMeta`, `metaFromState`); one core hook makes every world lookup return the state the metadata names, so baked models vary by metadata | blocks (fence gate, panes) | core (done) |
 | HUD rows: each jar picks its own injection point in `InGameHud#render` (hunger draws after the air row, creative blanks the heart icons) | hunger, creative | per-feature mixins |
 | Typed packets on StationAPI `PacketRegisterEvent` | all | StationAPI directly |
@@ -132,11 +134,11 @@ Feature specs in `docs/features/` name the contracts they need; a contract enter
 
 `docs/features/<name>.md` is the source for implementation (§8.1). Each is drafted against 26.4.1 with javap-verified b1.7.3 hooks; `blocks` consumes core `MetaBlock` (§6), the others nothing beyond §6.
 
-- **sprint** (`docs/features/sprint.md`) — Left Control by default, hold or toggle, 7-tick forward double-tap; 1.30× movement acceleration and 1.15× FOV. Config in `config/larpest-sprint/config.yml` or ModMenu. With a hunger provider, default food gate is > 6, ground distance costs 0.1/m and a sprint jump costs 0.2. Without one there is no gate or cost.
+- **sprint** (`docs/features/sprint.md`) — Left Control by default, hold or toggle, 7-tick forward double-tap; 1.30× movement acceleration and 1.15× FOV. Config in `config/larpcraft-sprint/config.yml` or ModMenu. With a hunger provider, default food gate is > 6, ground distance costs 0.1/m and a sprint jump costs 0.2. Without one there is no gate or cost.
 - **hunger** (`docs/features/hunger.md`) — food 20 / saturation 5 start; `eatTicks` (32) eating that vanilla's use packets drive on a server, with one cancel packet; exhaustion step when > 4 and one multiplier for every source; fast regeneration (10 ticks) and ordinary regeneration (80 ticks, food ≥ 18); starvation cadence per difficulty; Peaceful regeneration replaces vanilla's; a state packet carries food, saturation and starvation death; every b1.7.3 food valued from 26.4.1. Golden apple effects and hunger-tinted sprites are deferred to an effects feature. Config: 11 server-synced entries in drain / regeneration / starvation / eating, all defaulting to 26.4.1.
 - **creative** (`docs/features/creative.md`) — SURVIVAL and CREATIVE only (adventure/spectator rejected); flight toggle on double-jump within 7 ticks; invulnerable, no fall damage, instant break without drops, instabuild; reach 5.0 via StationAPI `PlayerEvent.Reach`; own creative `Screen` (no Always More Items dependency); server-resolved pick block; `/gamemode` + `/defaultgamemode` through core Commands; world default through `WorldPropertiesEvent`.
 - **blocks** (`docs/features/blocks.md`) — the Beta 1.8 building blocks: stone bricks ×4, stone-brick and brick stairs/slabs, iron bars, glass panes, oak fence gate, vine, melon, red/brown mushroom block and stem, each with its item. Cubes, bars, panes and the gate are baked JSON models; stairs, slabs and the vine keep Beta's renderers; the gate and panes carry their metadata as block-state properties through core `MetaBlock`. Caps drop 0/1/2 small mushrooms at 7/9, 1/9, 1/9; the stem and the pane drop nothing; the melon's slice drop waits for M2b. No config, packet or gameplay system.
-- **food** (`docs/features/food.md`) — raw/cooked chicken and beef, melon slice, melon seeds with their stem, rotten flesh: 26.4.1 values through core `FoodProperties`; furnace recipes; the melon's 3–7 slice drop and the zombie's drop wired at runtime. Inert without `larpest-hunger` except for eating.
+- **food** (`docs/features/food.md`) — raw/cooked chicken and beef, melon slice, melon seeds with their stem, rotten flesh: 26.4.1 values through core `FoodProperties`; furnace recipes; the melon's 3–7 slice drop and the zombie's drop wired at runtime. Inert without `larpcraft-hunger` except for eating.
 - **biomes** (`docs/features/biomes.md`) — ocean, river, swamp, extreme hills, mushroom island and the frozen labels over Beta's terrain, with carved rivers, mushroom domes, puddles, mycelium and ravines.
 - **mobs** (`docs/features/mobs.md`) — enderman with ender pearl, cave spider, silverfish and the infested blocks; models re-created; 26.4.1 sounds and textures as placeholders.
 - **structures** (`docs/features/structures.md`) — abandoned mineshafts and villages from M2a blocks, placed by 26.4.1's region rules and written through StationAPI's decoration event.
@@ -154,10 +156,10 @@ Each module has `assets.provenance.json`:
 
 ```json
 { "schema": 1, "assets": [
-  { "path": "assets/larpest-hunger/textures/gui/hunger/full.png",
+  { "path": "assets/larpcraft-hunger/textures/gui/hunger/full.png",
     "origin": "mojang", "source": "26.4.1:assets/minecraft/textures/gui/sprites/hud/food_full_hunger.png",
     "status": "placeholder" },
-  { "path": "assets/larpest-creative/icon.png", "origin": "original", "status": "final" }
+  { "path": "assets/larpcraft-creative/icon.png", "origin": "original", "status": "final" }
 ] }
 ```
 
@@ -167,7 +169,7 @@ Each module has `assets.provenance.json`:
 - A placeholder is the reference version's own file wherever one exists (byte-identical, verified against the reference jar), so the mod can be compared in game before repainting; a derived placeholder, where 26.4.1 has no file, records in `source` how it was derived.
 
 ### 8.4 Commands
-Run from the repo root. `tools/lp` requires Python 3.11+ and uses the wrapper; client smokes also need `xvfb-run`. See `.agents/skills/larpest-port/SKILL.md` for targeted lookup examples and `.agents/skills/larpest-verify/SKILL.md` for check selection and diagnostics.
+Run from the repo root. `tools/lp` requires Python 3.11+ and uses the wrapper; client smokes also need `xvfb-run`. See `.agents/skills/larpcraft-port/SKILL.md` for targeted lookup examples and `.agents/skills/larpcraft-verify/SKILL.md` for check selection and diagnostics.
 
 | Command | Effect |
 |---|---|
@@ -191,7 +193,7 @@ Run from the repo root. `tools/lp` requires Python 3.11+ and uses the wrapper; c
 
 ### 8.5 Config
 - **One GCAPI root per jar** (`@ConfigRoot`, YAML), reachable from ModMenu. Core has no configuration screen.
-- **One on/off entry per jar: `Feature → Enabled`.** The switch applies only at startup. A disabled jar adds no gameplay content or behavior. Multiplayer requires the same enabled set; Larpest rejects mismatches at login before StationAPI syncs registries.
+- **One on/off entry per jar: `Feature → Enabled`.** The switch applies only at startup. A disabled jar adds no gameplay content or behavior. Multiplayer requires the same enabled set; Larpcraft rejects mismatches at login before StationAPI syncs registries.
 - **Login carries the enabled set.** The client sends its eight feature flags in the login hello packet's dimension byte (`FeatureSync`, fixed append-only bit order: sprint, hunger, creative, blocks, food, biomes, mobs, structures). The server compares before StationAPI's registry sync and disconnects with both sides' differences; a client that sends none counts as having none.
 - **Defaults are 26.4.1.** Every entry names the reference member it mirrors; acceptance checks run at defaults.
 - **Gameplay entries are server-synced** (`multiplayerSynced = true`): GCAPI delivers the server's values at login, so client-side prediction matches server decisions; local values apply in singleplayer and again after leaving a server. Client-only entries are not synced.
@@ -199,33 +201,33 @@ Run from the repo root. `tools/lp` requires Python 3.11+ and uses the wrapper; c
 - **Numeric limits.** GCAPI rejects malformed values. Sprint clamps valid numeric input to the documented effective ranges at use, without rewriting the player's file.
 - **Rule functions are pure and unit-tested** with defaults and at least one non-default value per entry; knob wiring needs no server boot.
 - **No presets, no per-world settings.**
-- **Scope.** 26.4.1's own options plus the hunger and sprint hunger-cost values. Everything else 26.4.1 holds constant stays constant in Larpest.
+- **Scope.** 26.4.1's own options plus the hunger and sprint hunger-cost values. Everything else 26.4.1 holds constant stays constant in Larpcraft.
 
 ## 9. Verification (per change, cheapest first)
 
 0. `gradle test` — unit tests on pure rule functions (gates, hunger tick, config entries) at default and non-default settings. No server boot.
 1. `gradle build` — compile, mixin remap, provenance.
-2. `gradle smokeServer` — prints `LARPEST-SMOKE: OK modules=[…]` and exits 0, or `LARPEST-SMOKE: FAIL […]` and fails the build (verified). ~35 s cold, ~12 s warm.
-3. `./gradlew smokeMatrix` — one dedicated-server boot for core alone, each single jar, each pair of jars and all jars together (38 boots for eight jars), derived from `larpest.allFeatures`; each asserts the selected jars and no others. A pair is the smallest combination in which two jars can meet at one hook.
-4. `gradle smokeClient -Plarpest.display=:99` under `Xvfb :99` — `LARPEST-CLIENT-SMOKE: OK … screenshot=…`, or FAIL/TIMEOUT with non-zero exit; screenshot inspected for HUD/GUI changes.
-5. Multiplayer smoke (§8.4) — server and client each print `LARPEST-MULTIPLAYER-SMOKE: … OK`: the server saw the accepted start, charged its cost and refused the start at food 0; the client read the server's `minFoodToSprint` after joining and its own after leaving.
+2. `gradle smokeServer` — prints `LARPCRAFT-SMOKE: OK modules=[…]` and exits 0, or `LARPCRAFT-SMOKE: FAIL […]` and fails the build (verified). ~35 s cold, ~12 s warm.
+3. `./gradlew smokeMatrix` — one dedicated-server boot for core alone, each single jar, each pair of jars and all jars together (38 boots for eight jars), derived from `larpcraft.allFeatures`; each asserts the selected jars and no others. A pair is the smallest combination in which two jars can meet at one hook.
+4. `gradle smokeClient -Plarpcraft.display=:99` under `Xvfb :99` — `LARPCRAFT-CLIENT-SMOKE: OK … screenshot=…`, or FAIL/TIMEOUT with non-zero exit; screenshot inspected for HUD/GUI changes.
+5. Multiplayer smoke (§8.4) — server and client each print `LARPCRAFT-MULTIPLAYER-SMOKE: … OK`: the server saw the accepted start, charged its cost and refused the start at food 0; the client read the server's `minFoodToSprint` after joining and its own after leaving.
 6. `gradle assembleInstance`, then play in Prism — final acceptance per feature.
 
 ## 10. Roadmap
 
 | Milestone | Deliverable | Exit criteria |
 |---|---|---|
-| **M0 Skeleton — done** | settings, catalog, five convention plugins, `core`, three feature modules, `smoke`, `pack`, `tools`, specs | `gradle build` green · `smokeServer` OK · `smokeClient` OK with title-screen screenshot · `assembleInstance` yields instance + zip with StationAPI, GCAPI, ModMenu and 4 Larpest jars · 26.4.1 decompiled |
+| **M0 Skeleton — done** | settings, catalog, five convention plugins, `core`, three feature modules, `smoke`, `pack`, `tools`, specs | `gradle build` green · `smokeServer` OK · `smokeClient` OK with title-screen screenshot · `assembleInstance` yields instance + zip with StationAPI, GCAPI, ModMenu and 4 Larpcraft jars · 26.4.1 decompiled |
 | **M1a sprint — done** | core state and food contracts, sprint gameplay, GCAPI settings with working server sync, gameplay and multiplayer smokes, subset smoke matrix | sprint works standalone and on a dedicated server; the smoke-only food provider covers the gate and the costs; all eight subsets boot |
 | **M1b hunger — done** | hunger end to end, vanilla food values, hunger config, gameplay and multiplayer smokes | all b1.7.3 foods eatable with duration; regen/starve/peaceful; HUD; multiplayer sync; knob unit tests (13) |
 | **M1c creative — done** | gamemode, flight, instabuild, creative inventory, `/gamemode` | survival↔creative switch in singleplayer and on a dedicated server; world default persisted (gameplay, loopback and toggle smokes pass) |
-| **M2a blocks — done** | `larpest-blocks`: the Beta 1.8 building blocks (stone bricks ×3 + chiseled, stone-brick and brick stairs/slabs, iron bars, glass panes, fence gates, vines, melon and mushroom blocks) with their items | spec against 26.4.1; every block and item registered through StationAPI `Registry.register`; 13 placeholder textures declared in `assets.provenance.json`; baked models plus core's metadata bridge; `tools/lp smoke client blocks`, `creative,blocks` and `multiplayer blocks` pass, and the eight dedicated-server subsets containing the jar boot |
-| **M2b food — done** | `larpest-food`: raw/cooked chicken and beef, melon slice and seeds, rotten flesh; values feed core `FoodProperties`, so the jar needs `larpest-hunger` to do anything but exist | food values match 26.4.1 with hunger installed; inert without it (7 unit tests; gameplay and loopback smokes) |
-| **M2c biomes — done** | `larpest-biomes`: ocean, river, swamp, extreme hills, mushroom island; ravines | new chunks use the biome set; old chunks unchanged (19 unit tests; seed-1 sites, reload and loopback smokes) |
-| **M2d mobs — done** | `larpest-mobs`: enderman, cave spider, silverfish | spawn, AI, drops; silverfish needs M2a's infested block (6 unit tests; gameplay and loopback smokes: infested stone by hand in 24 ticks, three mobs and a pearl tracked to a client) |
-| **M2e structures — done** | `larpest-structures`: abandoned mineshafts and villages (no villagers; strongholds dropped with the End on 2026-12-21) | generates from M2a blocks only; absent without that jar (unit tests; seed-0 presence and absence smokes; loopback structure digest equal on both sides) |
-| **M2.1 toggles and naming — done** | content jars renamed to theme ids (`larpest-blocks`, `larpest-food`, `larpest-biomes`, `larpest-mobs`, `larpest-structures`); every jar has a restart-only `Feature → Enabled`, captured after the config load; core's world feature record warns and loads; the client's eight feature flags travel in the login hello packet and the server rejects a differing set before registry sync | 91 unit tests; `tools/lp smoke toggles` passes (eight single-jar-off boots; the trio off on both sides with a live config flip ignored; clients with structures and with blocks+creative off rejected before admission, both sides named; one saved world reloaded with sprint disabled, missing and restored, each warning checked); food loopback three times, blocks loopback, the sprint/hunger/creative chain, the stand-in and the blocks+food content chain pass |
-| M4 Later content | redstone components, wood types, horses, … | per-feature specs |
+| **M2a blocks — done** | `larpcraft-blocks`: the Beta 1.8 building blocks (stone bricks ×3 + chiseled, stone-brick and brick stairs/slabs, iron bars, glass panes, fence gates, vines, melon and mushroom blocks) with their items | spec against 26.4.1; every block and item registered through StationAPI `Registry.register`; 13 placeholder textures declared in `assets.provenance.json`; baked models plus core's metadata bridge; `tools/lp smoke client blocks`, `creative,blocks` and `multiplayer blocks` pass, and the eight dedicated-server subsets containing the jar boot |
+| **M2b food — done** | `larpcraft-food`: raw/cooked chicken and beef, melon slice and seeds, rotten flesh; values feed core `FoodProperties`, so the jar needs `larpcraft-hunger` to do anything but exist | food values match 26.4.1 with hunger installed; inert without it (7 unit tests; gameplay and loopback smokes) |
+| **M2c biomes — done** | `larpcraft-biomes`: ocean, river, swamp, extreme hills, mushroom island; ravines | new chunks use the biome set; old chunks unchanged (19 unit tests; seed-1 sites, reload and loopback smokes) |
+| **M2d mobs — done** | `larpcraft-mobs`: enderman, cave spider, silverfish | spawn, AI, drops; silverfish needs M2a's infested block (6 unit tests; gameplay and loopback smokes: infested stone by hand in 24 ticks, three mobs and a pearl tracked to a client) |
+| **M2e structures — done** | `larpcraft-structures`: abandoned mineshafts and villages (no villagers; strongholds dropped with the End on 2026-12-21) | generates from M2a blocks only; absent without that jar (unit tests; seed-0 presence and absence smokes; loopback structure digest equal on both sides) |
+| **M2.1 toggles and naming — done** | content jars renamed to theme ids (`larpcraft-blocks`, `larpcraft-food`, `larpcraft-biomes`, `larpcraft-mobs`, `larpcraft-structures`); every jar has a restart-only `Feature → Enabled`, captured after the config load; core's world feature record warns and loads; the client's eight feature flags travel in the login hello packet and the server rejects a differing set before registry sync | 91 unit tests; `tools/lp smoke toggles` passes (eight single-jar-off boots; the trio off on both sides with a live config flip ignored; clients with structures and with blocks+creative off rejected before admission, both sides named; one saved world reloaded with sprint disabled, missing and restored, each warning checked); food loopback three times, blocks loopback, the sprint/hunger/creative chain, the stand-in and the blocks+food content chain pass |
+| M4 — deferred | wood types and horses | Deferred; redstone components are parked. |
 
 ## 11. Risks and open items
 
@@ -234,17 +236,17 @@ Run from the repo root. `tools/lp` requires Python 3.11+ and uses the wrapper; c
 | StationAPI is `2.0.0-alpha` — API churn | pin exact version; isolate StationAPI touches behind core where cheap; bump deliberately |
 | Future content jars may make saves depend on the pack | use the subset matrix for boot compatibility; test affected saves before removing a content jar |
 | Mixin conflicts between our jars and other Babric mods | rules 4–5; smoke-run with the full pack, not single jars |
-| Flattening changes world format | Larpest remembers which features a world was saved with and warns if one is now disabled or missing. It does not block the load or guarantee that unknown content survives saving. |
+| Flattening changes world format | Larpcraft remembers which features a world was saved with and warns if one is now disabled or missing. It does not block the load or guarantee that unknown content survives saving. |
 | Legal: Mojang code/content in jars | code original; assets tracked as placeholders; `tools/reference/` gitignored; mod requires owning the game |
-| StationAPI numbers its managed packets in registration order, and that order differed between runs and between the dev client and the dev server (ids 7–17); the client may print `Bad packet id` for StationAPI packets that arrive while it is leaving a server | `larpest-sprint:sprint` sat at id 6 on both sides and decoded in every run; every new Larpest packet joins the multiplayer smoke before it ships |
+| StationAPI numbers its managed packets in registration order, and that order differed between runs and between the dev client and the dev server (ids 7–17); the client may print `Bad packet id` for StationAPI packets that arrive while it is leaving a server | `larpcraft-sprint:sprint` sat at id 6 on both sides and decoded in every run; every new Larpcraft packet joins the multiplayer smoke before it ships |
 | Vanilla's hurt window ignores an equal or smaller damage within 10 ticks of the previous one; Beta health is whole-numbered | gameplay rules assume real intervals; smoke scenarios shorten intervals but read damage after the window, and fractional regeneration goes through a saved carry |
-| A client and server with different features may disagree about registered content or gameplay | Use matching Larpest versions and enabled features. Login rejects a mismatch before registry sync; gameplay settings still follow the server after joining. |
+| A client and server with different features may disagree about registered content or gameplay | Use matching Larpcraft versions and enabled features. Login rejects a mismatch before registry sync; gameplay settings still follow the server after joining. |
 | Eating animation / item-use state has no b1.7.3 equivalent | solved in core `PlayerDataTracker` entry 30 (item-use ticks), shared by observers |
 | Prism instance import not exercised (no Prism Launcher on the dev box) | `assembleInstance` mirrors the official `babric/prism-instance` zip plus `minecraft/mods/`; first import is part of M1 manual acceptance |
 | M2a is the first jar with binary assets; every existing module's `assets.provenance.json` is empty, so the manifest path, `source` format and ModMenu/creative icon lookup are untested with real textures | exercised 2026-12-21: the catalog check asserts a stitched icon sprite for every block and captures the catalog's last rows, and `check` covers the manifest; the textures themselves are placeholders awaiting the artist (`gradle assetWorklist`) |
 | A content jar removed or turned off may leave unknown blocks, items or entities in saves | Back up the world before changing the enabled set; do not rely on re-enabling a jar to recover content from a save made while it was off. |
 | Playing requires a Microsoft account owning Java Edition | build and headless smoke do not |
-| License undecided | every `fabric.mod.json` says "All Rights Reserved" until chosen |
+| Placeholder asset rights | Mojang-derived textures and sounds remain tracked for testing and comparison, are not covered by the code license and are listed for replacement in `assets.provenance.json`. |
 
 ## Sources
 

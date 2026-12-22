@@ -51,7 +51,7 @@ class WorkflowEdgeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             log = Path(root) / 'run.log'
             for marker in ('src/BadMixin.java:17: error: invalid target',
-                           'LARPEST-SMOKE: FAIL'):
+                           'LARPCRAFT-SMOKE: FAIL'):
                 with self.subTest(marker=marker):
                     log.write_text(f'Gradle task failed\n{marker}\n* What went wrong: build failed\nBUILD FAILED\n')
                     result = lp_smoke.diagnostic(log)
@@ -64,8 +64,8 @@ class WorkflowEdgeTests(unittest.TestCase):
             reader.feed_data(
                 b'[main/WARN] recoverable NoClassDefFoundError mention\n'
                 b'[main/ERROR] Log4j Queue is full\n'
-                b'[Render thread] java.lang.NoClassDefFoundError: dev/larpest/creative/client/CreativeInventoryScreen\n'
-                b'\tat knot//net.minecraft.client.Minecraft.handler$zze000$larpest-smoke$larpest$keepSmokeWorldRunning(Minecraft.java:2666)\n')
+                b'[Render thread] java.lang.NoClassDefFoundError: com/firstbober/larpcraft/creative/client/CreativeInventoryScreen\n'
+                b'\tat knot//net.minecraft.client.Minecraft.handler$zze000$larpcraft-smoke$larpcraft$keepSmokeWorldRunning(Minecraft.java:2666)\n')
             process = SimpleNamespace(pid=123456, returncode=None, stdout=reader)
 
             async def wait():
@@ -79,7 +79,7 @@ class WorkflowEdgeTests(unittest.TestCase):
 
             with patch('lp_smoke.asyncio.create_subprocess_exec', new=create_process), \
                     patch('lp_smoke.os.killpg', side_effect=ProcessLookupError):
-                with self.assertRaisesRegex(RuntimeError, 'dev/larpest/creative/client/CreativeInventoryScreen') as raised:
+                with self.assertRaisesRegex(RuntimeError, 'com/firstbober/larpcraft/creative/client/CreativeInventoryScreen') as raised:
                     await asyncio.wait_for(
                         lp_smoke.drive(['game'], {}, Path(root) / 'client.log', set(), asyncio.Event()), timeout=2)
                 self.assertIn('Minecraft.java:2666', str(raised.exception))

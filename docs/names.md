@@ -32,8 +32,8 @@ Add rows as features touch new classes; verify before adding.
 | Player | `net.minecraft.world.entity.player.Player` | `net.minecraft.entity.player.PlayerEntity`: `tick`, `inventory`, `currentScreenHandler`, `playerScreenHandler`, `swingHand`, `attack(Entity)`, `damage(Entity,int)`, `canHarvest`, `getBlockBreakingSpeed`, `updateMovementStats(double,double,double)`, `readNbt(NbtCompound)`, `writeNbt(NbtCompound)`, `openFurnaceScreen`, `openChestScreen`, `openCraftingScreen`, `dropItem`, `respawn`, `setSpawnPos`, `score` | |
 | Client / server player | `client.player.LocalPlayer` (`canStartSprinting`, `shouldStopRunSprinting`, `isSlowDueToUsingItem`), `server.level.ServerPlayer` (`tickRegeneration`, `causeFoodExhaustion`, `checkMovementStatistics`) | `net.minecraft.entity.player.ClientPlayerEntity`: `tickMovement`, `updateKey(int,boolean)`; `net.minecraft.entity.player.ServerPlayerEntity`: `playerTick(boolean)`, `heal(int)`, `onKilledBy(Entity)` | |
 | Inventory | `net.minecraft.world.entity.player.Inventory` | `net.minecraft.entity.player.PlayerInventory`: `writeNbt`, `setHeldItem` | |
-| Abilities | `net.minecraft.world.entity.player.Abilities` (`invulnerable`, `flying`, `mayfly`, `instabuild`, `mayBuild`) | none | Larpest core contract `Abilities` |
-| Game mode | `net.minecraft.world.level.GameType` (SURVIVAL, CREATIVE, ADVENTURE, SPECTATOR) | none | Larpest core contract `GameMode` |
+| Abilities | `net.minecraft.world.entity.player.Abilities` (`invulnerable`, `flying`, `mayfly`, `instabuild`, `mayBuild`) | none | Larpcraft core contract `Abilities` |
+| Game mode | `net.minecraft.world.level.GameType` (SURVIVAL, CREATIVE, ADVENTURE, SPECTATOR) | none | Larpcraft core contract `GameMode` |
 | Attributes | `net.minecraft.world.entity.ai.attributes.Attributes`, `AttributeInstance` | none | Port numbers, not the subsystem (plan §5.7) |
 | Input | `client.player.KeyboardInput`, `world.entity.player.Input` | `net.minecraft.client.input.Input`: `reset()`, `update(class_54)`, `updateKey(int, boolean)` | |
 | Key mappings | `net.minecraft.client.KeyMapping` (`keySprint`, `toggleSprint`, `sprintWindow`), `client.Options` | `net.minecraft.client.option.KeyBinding` (`translationKey`, `code`), `net.minecraft.client.option.GameOptions` (`forwardKey`, `backKey`, `leftKey`, `rightKey`, `jumpKey`, `dropKey`, `chatKey`, `fogKey`, `allKeys`, `difficulty`, `DIFFICULTY_KEYS`, `fancyGraphics`, `ao`, …) | New keys through StationAPI `KeyBindingRegisterEvent` |
@@ -45,8 +45,8 @@ Add rows as features touch new classes; verify before adding.
 
 | Area | 26.4.1 (Mojang) | b1.7.3 (BIN) | Notes |
 |---|---|---|---|
-| Hunger state | `net.minecraft.world.food.FoodData` (`foodLevel`, `saturationLevel`, `exhaustionLevel`, `tickTimer`) | none | `larpest-hunger` + core `PlayerData` |
-| Food definition | `world.food.FoodProperties`, `FoodConstants`, `Foods`; `world.item.component.Consumable`, `Consumables#DEFAULT_FOOD` (32 ticks) | `net.minecraft.item.FoodItem` (`healthRestored`, `meat`, `use(ItemStack,World,PlayerEntity)`), `MushroomStewItem#use`, `StackableFoodItem(int,int,boolean,int)`: instant heal, no duration | Larpest core `FoodProperties` registry |
+| Hunger state | `net.minecraft.world.food.FoodData` (`foodLevel`, `saturationLevel`, `exhaustionLevel`, `tickTimer`) | none | `larpcraft-hunger` + core `PlayerData` |
+| Food definition | `world.food.FoodProperties`, `FoodConstants`, `Foods`; `world.item.component.Consumable`, `Consumables#DEFAULT_FOOD` (32 ticks) | `net.minecraft.item.FoodItem` (`healthRestored`, `meat`, `use(ItemStack,World,PlayerEntity)`), `MushroomStewItem#use`, `StackableFoodItem(int,int,boolean,int)`: instant heal, no duration | Larpcraft core `FoodProperties` registry |
 | Food items | `Foods#APPLE`, `GOLDEN_APPLE`, `BREAD`, `PORKCHOP`, `COOKED_PORKCHOP`, `COD`, `COOKED_COD`, `MUSHROOM_STEW`, `COOKIE` | `net.minecraft.item.Item#APPLE`, `GOLDEN_APPLE`, `BREAD`, `RAW_PORKCHOP`, `COOKED_PORKCHOP`, `RAW_FISH`, `COOKED_FISH`, `MUSHROOM_STEW`, `COOKIE`, `CAKE` | |
 | Item use | `ItemStack#use`, `LivingEntity#startUsingItem` / `updateUsingItem` / `releaseUsingItem` | `net.minecraft.item.ItemStack#use(World,PlayerEntity)`; no use timer on players | Core `PlayerDataTracker` carries using-item flag + ticks |
 | Cake | `world.level.block.CakeBlock#eat` | `net.minecraft.block.CakeBlock#onUse(World,int,int,int,PlayerEntity)`, `#tryEat(...)` | Immediate slice |
@@ -62,7 +62,7 @@ Add rows as features touch new classes; verify before adding.
 | Area | 26.4.1 (Mojang) | b1.7.3 (BIN) | Notes |
 |---|---|---|---|
 | Level data | `PrimaryLevelData` (`getGameType`, `setGameType`), `WorldOptions`, `LevelSettings` | `net.minecraft.world.WorldProperties`: `asNbt()`; `World#saveWorldData()`; `net.minecraft.world.storage.WorldSaveInfo`, `WorldStorage`, `WorldStorageSource` | World default game mode rides on StationAPI `WorldPropertiesEvent.Load` / `Save` |
-| Commands | `net.minecraft.commands.Commands`, `CommandSourceStack`, `GameModeCommand`, `DefaultGameModeCommands` | `net.minecraft.server.command.ServerCommandHandler#executeCommand(Command)` | Larpest core command API |
+| Commands | `net.minecraft.commands.Commands`, `CommandSourceStack`, `GameModeCommand`, `DefaultGameModeCommands` | `net.minecraft.server.command.ServerCommandHandler#executeCommand(Command)` | Larpcraft core command API |
 | Packet base | `net.minecraft.network.protocol.Packet` | `net.minecraft.network.packet.Packet`; registrations through StationAPI `PacketRegisterEvent`, `PacketType`, `ManagedPacket` | |
 | Container packets | `ServerboundContainerClickPacket`, `ClientboundContainerSetSlotPacket`, `ClientboundSetHeldSlotPacket` | `ClickSlotC2SPacket`, `ScreenHandlerSlotUpdateS2CPacket`, `OpenScreenS2CPacket`, `CloseScreenS2CPacket` (`net.minecraft.network.packet.*.play`) | |
 | Entity tracking | `ClientboundSetEntityDataPacket` | `net.minecraft.network.packet.s2c.play.EntityTrackerUpdateS2CPacket#trackedValues` | Carries `DataTracker` entries |

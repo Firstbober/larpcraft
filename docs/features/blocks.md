@@ -1,5 +1,5 @@
 # blocks — spec
-Target: b1.7.3 on Babric/StationAPI, `larpest-blocks` plus Larpest core. No other Larpest jar is required; `larpest-creative` shows the blocks in its catalog, `larpest-hunger` is unrelated. Reference: 26.4.1.
+Target: b1.7.3 on Babric/StationAPI, `larpcraft-blocks` plus Larpcraft core. No other Larpcraft jar is required; `larpcraft-creative` shows the blocks in its catalog, `larpcraft-hunger` is unrelated. Reference: 26.4.1.
 
 Scope: the Beta 1.8 building blocks. Food, biomes, mobs and structures are separate jars (plan §10 M2b–M2e). This jar registers blocks and their items only; it adds no game system and needs no config, packet or core contract.
 
@@ -43,7 +43,7 @@ All constants above are read from the 26.4.1 source and loot tables. Vines climb
 | 6 | `LivingEntity#isOnLadder()Z` | mixin | Beta's climb check is `blockId == Block.LADDER.id`, so a `Climbable` marker plus one `@Inject` at RETURN lets vines be climbed: the only common-code injection in this jar |
 | 6 | `LadderBlock#onPlaced`, `#canPlaceAt`, `#neighborUpdate` as the model | new `Block` subclass | vines have **no collision** (26.4.1 `VineBlock` overrides only `getShape`), so they are not a `LadderBlock` subclass; they borrow its facing metadata (2 = +z, 3 = −z, 4 = +x, 5 = −x) and support check, draw as a one-pixel box on the supported face, and do not spread in this jar |
 | 7 | `Block#getDroppedItemId(int, Random)`, `#getDroppedItemCount(Random)` | vanilla drop overrides | mushroom caps use the clamped −6..2 draw onto Beta's small mushrooms; the stem and the glass pane drop nothing without Silk Touch, which Beta lacks |
-| 7 | none in this jar | `larpest-food` (M2b) registers the melon slice and sets the melon's drop | the melon is a block here but has nothing to drop until the item exists |
+| 7 | none in this jar | `larpcraft-food` (M2b) registers the melon slice and sets the melon's drop | the melon is a block here but has nothing to drop until the item exists |
 
 Verified in Beta's named sources: stairs, slab, fence, glass, ladder and trapdoor classes and the `Block` property setters and hooks above exist with these signatures.
 
@@ -62,9 +62,9 @@ A pane that reused type 0 would be a full invisible-textured cube; a gate that r
 
 **Decision: data-driven models plus a metadata bridge in core.** StationAPI 2.0 ships the modern baked-model pipeline (`BakedModelManager`, `JsonUnbakedModel`, `ModelLoader`), so a block whose shape is not a plain cube gets a blockstate and models. No renderer mixin and no hand-written UV math.
 
-**Platform limit, verified in the pinned StationAPI 2.0.0-alpha.6.5:** block properties are not connected to Beta metadata. Every chunk is a `FlattenedChunk`, whose `getBlockState` returns the block's default state whatever the metadata, and `setBlock` writes only `block.id` plus a separate meta int. Two StationAPI details matter here: `BooleanProperty` lists `true` first, so an undeclared default state is "open" and "connected everywhere" (the gate and panes declare closed and unconnected), and a model whose parent cannot be loaded is silently replaced by a vanilla marker, so the shared parents must be spelled `minecraft:block/cube_all`, `minecraft:block/cube_column` and `minecraft:block/block` (StationAPI ships them under `assets/minecraft/stationapi/models`). Core closes the metadata gap with the `MetaBlock` contract (`dev.larpest.core.block`): a block declares the properties its metadata holds (`appendProperties`, `stateFromMeta`, `metaFromState`), and core's single injection `FlattenedChunkMetaStateMixin` at `FlattenedChunk#getBlockState` makes every world, chunk-cache and client lookup return the state the metadata names. Baked models therefore vary by open bit and connection bits. This is option (b) of the former open question; (a) and (c) are dropped.
+**Platform limit, verified in the pinned StationAPI 2.0.0-alpha.6.5:** block properties are not connected to Beta metadata. Every chunk is a `FlattenedChunk`, whose `getBlockState` returns the block's default state whatever the metadata, and `setBlock` writes only `block.id` plus a separate meta int. Two StationAPI details matter here: `BooleanProperty` lists `true` first, so an undeclared default state is "open" and "connected everywhere" (the gate and panes declare closed and unconnected), and a model whose parent cannot be loaded is silently replaced by a vanilla marker, so the shared parents must be spelled `minecraft:block/cube_all`, `minecraft:block/cube_column` and `minecraft:block/block` (StationAPI ships them under `assets/minecraft/stationapi/models`). Core closes the metadata gap with the `MetaBlock` contract (`com.firstbober.larpcraft.core.block`): a block declares the properties its metadata holds (`appendProperties`, `stateFromMeta`, `metaFromState`), and core's single injection `FlattenedChunkMetaStateMixin` at `FlattenedChunk#getBlockState` makes every world, chunk-cache and client lookup return the state the metadata names. Baked models therefore vary by open bit and connection bits. This is option (b) of the former open question; (a) and (c) are dropped.
 
-**Resource layout, verified against StationAPI's own jar and `ResourceFinder`:** `ResourceFinder#toResourcePath` prefixes the identifier's path with the finder's directory and keeps its namespace, so the file for model `larpest-blocks:block/stone_bricks` is `assets/larpest-blocks/stationapi/models/block/stone_bricks.json`: the mod's namespace directory first, then `stationapi/`. The same holds for `stationapi/blockstates/`, for `stationapi/textures/block/` (the stock atlas `directory` source stitches every file there automatically) and for `stationapi/lang/en_US.lang` (`LanguageManager` reads Java properties, not JSON).
+**Resource layout, verified against StationAPI's own jar and `ResourceFinder`:** `ResourceFinder#toResourcePath` prefixes the identifier's path with the finder's directory and keeps its namespace, so the file for model `larpcraft-blocks:block/stone_bricks` is `assets/larpcraft-blocks/stationapi/models/block/stone_bricks.json`: the mod's namespace directory first, then `stationapi/`. The same holds for `stationapi/blockstates/`, for `stationapi/textures/block/` (the stock atlas `directory` source stitches every file there automatically) and for `stationapi/lang/en_US.lang` (`LanguageManager` reads Java properties, not JSON).
 
 | Block | Drawn by | Models |
 |---|---|---|
@@ -85,7 +85,7 @@ Every binary asset is declared in this module's `assets.provenance.json` (plan �
 | Item is a base texture | glass pane | 26.4.1's pane item model is the plain `block/glass` texture, so the item icon is Beta's own glass sprite; the world model's narrow edges are 26.4.1's `glass_pane_top.png` (shipped) and its faces Beta's glass sprite |
 | No standalone file | oak fence gate | 26.4.1 has no gate texture and shows the 3D planks model as its icon; the jar ships a 2D placeholder drawn from `oak_planks.png` pixels in the closed gate's silhouette, and its world model uses Beta's oak planks sprite |
 
-Stairs and slabs need no file: Beta's renderers take the base block's sprite. Each 16×16 source lives under `assets/larpest-blocks/stationapi/textures/block/`, where StationAPI's stock atlas `directory` source stitches it as `larpest-blocks:block/<name>`; the client only writes that sprite's atlas index into `Block#textureId`, which the vine renderer and the item icons read. Nothing is pasted into Mojang's atlas.
+Stairs and slabs need no file: Beta's renderers take the base block's sprite. Each 16×16 source lives under `assets/larpcraft-blocks/stationapi/textures/block/`, where StationAPI's stock atlas `directory` source stitches it as `larpcraft-blocks:block/<name>`; the client only writes that sprite's atlas index into `Block#textureId`, which the vine renderer and the item icons read. Nothing is pasted into Mojang's atlas.
 
 Where 26.4.1 has a file, the shipped texture is that file byte for byte, so the mod can be judged in game next to Beta's own blocks before anything is repainted; only the gate icon is derived. Every shipped texture is `origin: mojang, status: placeholder` in `assets.provenance.json` with its source path, and `gradle assetWorklist` lists them for the artist.
 
@@ -93,10 +93,10 @@ Where 26.4.1 has a file, the shipped texture is that file byte for byte, so the 
 Consumes core's `MetaBlock` contract, which lives in core because the missing metadata bridge is a platform gap rather than gameplay of this jar. Proposes none; registration goes through StationAPI directly.
 
 ## Acceptance checks
-1. [server-smoke] With only `larpest-blocks`, every registered block and item resolves by identifier and has a unique numeric ID beyond vanilla's range.
-2. [gameplay-smoke] Each block places, breaks, and drops itself in survival; the mushroom caps drop one or two small mushrooms at 1/9 each, the glass pane and mushroom stem drop nothing; stone bricks need a pickaxe. The melon drops nothing until `larpest-food` supplies the slice (M2b).
+1. [server-smoke] With only `larpcraft-blocks`, every registered block and item resolves by identifier and has a unique numeric ID beyond vanilla's range.
+2. [gameplay-smoke] Each block places, breaks, and drops itself in survival; the mushroom caps drop one or two small mushrooms at 1/9 each, the glass pane and mushroom stem drop nothing; stone bricks need a pickaxe. The melon drops nothing until `larpcraft-food` supplies the slice (M2b).
 3. [gameplay-smoke] A fence gate toggles open and closed by right-click and lets a player through when open.
-4. [gameplay-smoke] With `larpest-creative`, every new block appears in the catalog and pick-block resolves it.
+4. [gameplay-smoke] With `larpcraft-creative`, every new block appears in the catalog and pick-block resolves it.
 5. [loopback-smoke] Placement and breaking agree between a client and a dedicated server for one block of each class (stairs, pane, gate, melon).
 6. [unit] Drop counts stay within their ranges for fixed seeds, and the cap draw reproduces the 7/9, 1/9, 1/9 split of the reference table.
 

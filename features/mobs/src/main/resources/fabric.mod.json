@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "id": "larpest-mobs",
+  "id": "larpcraft-mobs",
   "version": "${version}",
-  "name": "Larpest Mobs",
+  "name": "Larpcraft Mobs",
   "description": "Backports the enderman, cave spider, silverfish and infested blocks to Beta 1.7.3.",
-  "license": "All Rights Reserved",
+  "license": "GPL-3.0-only",
   "environment": "*",
   "entrypoints": {
     "gcapi3": [
-      "dev.larpest.mobs.MobsConfig"
+      "com.firstbober.larpcraft.mobs.MobsConfig"
     ],
     "stationapi:event_bus": [
-      "dev.larpest.mobs.MobsFeature"
+      "com.firstbober.larpcraft.mobs.MobsFeature"
     ],
     "stationapi:event_bus_client": [
-      "dev.larpest.mobs.client.MobsClient"
+      "com.firstbober.larpcraft.mobs.client.MobsClient"
     ],
     "stationapi:event_bus_server": [
-      "dev.larpest.mobs.PearlDedicated"
+      "com.firstbober.larpcraft.mobs.PearlDedicated"
     ]
   },
   "mixins": [
-    "larpest-mobs.mixins.json"
+    "larpcraft-mobs.mixins.json"
   ],
   "depends": {
     "fabricloader": "*",
@@ -29,6 +29,6 @@
     "java": ">=17",
     "stationapi": "*",
     "gcapi3": "*",
-    "larpest": ">=0.1.0"
+    "larpcraft": ">=0.1.0"
   }
 }

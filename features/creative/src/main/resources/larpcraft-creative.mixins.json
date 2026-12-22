@@ -1,0 +1,32 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.firstbober.larpcraft.creative.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "PlayerEntityDefaultMixin",
+    "PlayerEntityCreativeMixin",
+    "ItemStackCreativeMixin",
+    "BlockCreativeBreakMixin"
+  ],
+  "server": [
+    "server.ServerPlayNetworkHandlerCreativeMixin",
+    "server.ServerPlayerInteractionManagerCreativeMixin"
+  ],
+  "client": [
+    "client.KeyboardInputAccessor",
+    "client.ClientPlayerEntityAccessor",
+    "client.ClientPlayerFlightMixin",
+    "client.LivingEntityFlightMixin",
+    "client.SingleplayerInteractionManagerCreativeMixin",
+    "client.MultiplayerInteractionManagerCreativeMixin",
+    "client.InGameHudCreativeMixin",
+    "client.CreativeMinecraftMixin",
+    "client.CreativePickBlockMixin",
+    "client.ClientPlayerChatMixin",
+    "client.ClientNetworkHandlerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

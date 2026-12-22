@@ -2,43 +2,43 @@
   "schema": 1,
   "assets": [
     {
-      "path": "assets/larpest-mobs/stationapi/textures/entity/enderman/enderman.png",
+      "path": "assets/larpcraft-mobs/stationapi/textures/entity/enderman/enderman.png",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/textures/entity/enderman/enderman.png",
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/textures/entity/enderman/enderman_eyes.png",
+      "path": "assets/larpcraft-mobs/stationapi/textures/entity/enderman/enderman_eyes.png",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/textures/entity/enderman/enderman_eyes.png",
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/textures/entity/cave_spider.png",
+      "path": "assets/larpcraft-mobs/stationapi/textures/entity/cave_spider.png",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/textures/entity/spider/cave_spider.png",
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/textures/entity/spider_eyes.png",
+      "path": "assets/larpcraft-mobs/stationapi/textures/entity/spider_eyes.png",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/textures/entity/spider/spider_eyes.png",
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/textures/entity/silverfish/silverfish.png",
+      "path": "assets/larpcraft-mobs/stationapi/textures/entity/silverfish/silverfish.png",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/textures/entity/silverfish/silverfish.png",
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/textures/item/ender_pearl.png",
+      "path": "assets/larpcraft-mobs/stationapi/textures/item/ender_pearl.png",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/textures/item/ender_pearl.png",
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/enderman_ambient1.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/enderman_ambient1.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/endermen/idle1.ogg (sounds.json entity.enderman.ambient; asset index 36)",
       "sourceSha1": [
@@ -47,7 +47,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/enderman_ambient2.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/enderman_ambient2.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/endermen/idle2.ogg (sounds.json entity.enderman.ambient; asset index 36)",
       "sourceSha1": [
@@ -56,7 +56,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/enderman_ambient3.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/enderman_ambient3.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/endermen/idle3.ogg (sounds.json entity.enderman.ambient; asset index 36)",
       "sourceSha1": [
@@ -65,7 +65,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/enderman_ambient4.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/enderman_ambient4.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/endermen/idle4.ogg (sounds.json entity.enderman.ambient; asset index 36)",
       "sourceSha1": [
@@ -74,7 +74,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/enderman_ambient5.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/enderman_ambient5.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/endermen/idle5.ogg (sounds.json entity.enderman.ambient; asset index 36)",
       "sourceSha1": [
@@ -83,7 +83,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/enderman_hurt1.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/enderman_hurt1.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/endermen/hit1.ogg (sounds.json entity.enderman.hurt; asset index 36)",
       "sourceSha1": [
@@ -92,7 +92,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/enderman_hurt2.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/enderman_hurt2.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/endermen/hit2.ogg (sounds.json entity.enderman.hurt; asset index 36)",
       "sourceSha1": [
@@ -101,7 +101,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/enderman_hurt3.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/enderman_hurt3.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/endermen/hit3.ogg (sounds.json entity.enderman.hurt; asset index 36)",
       "sourceSha1": [
@@ -110,7 +110,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/enderman_hurt4.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/enderman_hurt4.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/endermen/hit4.ogg (sounds.json entity.enderman.hurt; asset index 36)",
       "sourceSha1": [
@@ -119,7 +119,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/enderman_death.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/enderman_death.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/endermen/death.ogg (sounds.json entity.enderman.death; asset index 36)",
       "sourceSha1": [
@@ -128,7 +128,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/enderman_scream1.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/enderman_scream1.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/endermen/scream1.ogg (sounds.json entity.enderman.scream; asset index 36)",
       "sourceSha1": [
@@ -137,7 +137,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/enderman_scream2.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/enderman_scream2.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/endermen/scream2.ogg (sounds.json entity.enderman.scream; asset index 36)",
       "sourceSha1": [
@@ -146,7 +146,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/enderman_scream3.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/enderman_scream3.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/endermen/scream3.ogg (sounds.json entity.enderman.scream; asset index 36)",
       "sourceSha1": [
@@ -155,7 +155,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/enderman_scream4.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/enderman_scream4.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/endermen/scream4.ogg (sounds.json entity.enderman.scream; asset index 36)",
       "sourceSha1": [
@@ -164,7 +164,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/enderman_stare.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/enderman_stare.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/endermen/stare.ogg (sounds.json entity.enderman.stare; asset index 36)",
       "sourceSha1": [
@@ -173,7 +173,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/enderman_teleport1.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/enderman_teleport1.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/endermen/portal.ogg (sounds.json entity.enderman.teleport, entity.player.teleport; asset index 36)",
       "sourceSha1": [
@@ -182,7 +182,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/enderman_teleport2.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/enderman_teleport2.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/endermen/portal2.ogg (sounds.json entity.enderman.teleport, entity.player.teleport; asset index 36)",
       "sourceSha1": [
@@ -191,7 +191,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/silverfish_ambient1.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/silverfish_ambient1.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/silverfish/say1.ogg (sounds.json entity.silverfish.ambient; asset index 36)",
       "sourceSha1": [
@@ -200,7 +200,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/silverfish_ambient2.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/silverfish_ambient2.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/silverfish/say2.ogg (sounds.json entity.silverfish.ambient; asset index 36)",
       "sourceSha1": [
@@ -209,7 +209,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/silverfish_ambient3.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/silverfish_ambient3.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/silverfish/say3.ogg (sounds.json entity.silverfish.ambient; asset index 36)",
       "sourceSha1": [
@@ -218,7 +218,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/silverfish_ambient4.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/silverfish_ambient4.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/silverfish/say4.ogg (sounds.json entity.silverfish.ambient; asset index 36)",
       "sourceSha1": [
@@ -227,7 +227,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/silverfish_hurt1.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/silverfish_hurt1.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/silverfish/hit1.ogg (sounds.json entity.silverfish.hurt; asset index 36)",
       "sourceSha1": [
@@ -236,7 +236,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/silverfish_hurt2.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/silverfish_hurt2.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/silverfish/hit2.ogg (sounds.json entity.silverfish.hurt; asset index 36)",
       "sourceSha1": [
@@ -245,7 +245,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/silverfish_hurt3.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/silverfish_hurt3.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/silverfish/hit3.ogg (sounds.json entity.silverfish.hurt; asset index 36)",
       "sourceSha1": [
@@ -254,7 +254,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/silverfish_death.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/silverfish_death.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/silverfish/kill.ogg (sounds.json entity.silverfish.death; asset index 36)",
       "sourceSha1": [
@@ -263,7 +263,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/silverfish_step1.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/silverfish_step1.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/silverfish/step1.ogg (sounds.json entity.silverfish.step; asset index 36)",
       "sourceSha1": [
@@ -272,7 +272,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/silverfish_step2.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/silverfish_step2.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/silverfish/step2.ogg (sounds.json entity.silverfish.step; asset index 36)",
       "sourceSha1": [
@@ -281,7 +281,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/silverfish_step3.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/silverfish_step3.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/silverfish/step3.ogg (sounds.json entity.silverfish.step; asset index 36)",
       "sourceSha1": [
@@ -290,7 +290,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/silverfish_step4.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/silverfish_step4.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/mob/silverfish/step4.ogg (sounds.json entity.silverfish.step; asset index 36)",
       "sourceSha1": [
@@ -299,7 +299,7 @@
       "status": "placeholder"
     },
     {
-      "path": "assets/larpest-mobs/stationapi/sounds/sound/ender_pearl_throw.ogg",
+      "path": "assets/larpcraft-mobs/stationapi/sounds/sound/ender_pearl_throw.ogg",
       "origin": "mojang",
       "source": "26.4.1:assets/minecraft/sounds/random/bow.ogg (sounds.json entity.ender_pearl.throw; asset index 36)",
       "sourceSha1": [

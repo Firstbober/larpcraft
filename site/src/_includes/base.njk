@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ description or site.description }}">
+  <meta name="theme-color" content="#263126">
+  <title>{% if doc is defined %}{{ doc.title }} | Handbook | {% else %}{{ title or "" }}{% if title %} | {% endif %}{% endif %}Larpcraft</title>
+  <link rel="icon" href="{{ '/assets/favicon.svg' | url }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | url }}">
+  <script defer src="{{ '/assets/js/site.js' | url }}"></script>
+  <script defer src="{{ '/assets/js/search.js' | url }}"></script>
+</head>
+<body class="{{ pageClass or 'site-page' }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="{{ '/' | url }}" aria-label="Larpcraft home">
+        <span class="brand__mark" aria-hidden="true"><span></span></span>
+        <span class="brand__name">Larpcraft</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <button class="menu-toggle" type="button" data-menu-button aria-controls="main-menu" aria-expanded="false" hidden>Menu</button>
+        <ul class="site-nav__links" id="main-menu">
+          <li><a href="{{ '/' | url }}#features">Features</a></li>
+          <li><a href="{{ '/' | url }}#install">Install</a></li>
+          <li><a href="{{ '/handbook/install/' | url }}">Handbook</a></li>
+          <li><a class="nav-download" href="{{ site.releases }}">Releases</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    {{ content | safe }}
+  </main>
+  {% if pageClass == 'handbook-page' %}
+  <footer class="site-footer site-footer--handbook">
+    <div class="site-footer__inner">
+      <p><a href="{{ '/handbook/license/' | url }}">GPL-3.0-only</a> · Placeholder assets are excluded from the code license.</p>
+      <p>Unofficial project; not affiliated with Mojang Studios or Microsoft.</p>
+      <a href="{{ site.github }}">GitHub repository</a>
+    </div>
+  </footer>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cube_bottom_top", "textures": {"bottom": "minecraft:block/dirt", "side": "larpcraft-biomes:block/mycelium_side", "top": "larpcraft-biomes:block/mycelium_top"}}

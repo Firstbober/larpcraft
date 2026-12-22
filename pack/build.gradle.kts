@@ -1,3 +1,3 @@
 plugins {
-    id("dev.larpest.pack")
+    id("com.firstbober.larpcraft.pack")
 }

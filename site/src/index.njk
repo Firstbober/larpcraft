@@ -1,0 +1,110 @@
+---
+layout: base.njk
+title: Modern Minecraft, backported to Beta 1.7.3.
+description: Modern Minecraft behaviour for Beta 1.7.3 on Babric, with a searchable feature handbook.
+pageClass: home-page
+---
+<section class="hero-section" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="hero-overline"><span class="world-dot" aria-hidden="true"></span> Beta 1.7.3 · Babric · Reference 26.4.1</p>
+    <h1 id="hero-title">Modern Minecraft,<br>backported to Beta 1.7.3.</h1>
+    <p class="hero-intro">Eight verified feature jars bring selected modern Minecraft behavior to Beta 1.7.3 on Babric.</p>
+    <div class="hero-actions">
+      <a class="button button--primary" href="{{ site.releases }}">GitHub Releases</a>
+      <a class="button button--quiet" href="{{ '/handbook/install/' | url }}">Read the handbook</a>
+    </div>
+    <p class="hero-note">A Java 17 mod set for Beta 1.7.3 on Babric</p>
+  </div>
+  <figure class="hero-scene">
+    <div class="scene-frame"><img src="{{ '/docs/images/hero.png' | url }}" alt="Generated desert village built from Beta-era blocks" width="1920" height="1080"></div>
+    <figcaption><span class="scene-index">01</span> A generated village in desert terrain</figcaption>
+  </figure>
+  <div class="hero-ground" aria-hidden="true"></div>
+</section>
+
+<section class="section feature-section" id="features" aria-labelledby="features-title">
+  <div class="section-heading">
+    <div><p class="section-eyebrow">Pick your loadout</p><h2 id="features-title">Eight jars, eight jobs</h2></div>
+    <p>Each theme is its own jar. Enable only the features you want, then restart; the handbook calls out their cross-jar links.</p>
+  </div>
+  <div class="feature-grid">
+    {% for feature in handbookData.features %}
+    <article class="feature-card{% if loop.index == 1 or loop.index == 6 %} feature-card--wide{% endif %}">
+      <a class="feature-card__image" href="{{ ('/handbook/' + feature.slug + '/') | url }}">
+        <img src="{{ feature.image | url }}" alt="{{ feature.alt }}" width="1920" height="1080" loading="lazy">
+        <span class="feature-number">0{{ loop.index }}</span>
+      </a>
+      <div class="feature-card__body">
+        <div class="feature-card__title"><h3><a href="{{ ('/handbook/' + feature.slug + '/') | url }}">{{ feature.name }}</a></h3><span class="feature-id">larpcraft-{{ feature.slug }}</span></div>
+        <p>{{ feature.summary }}</p>
+        <p class="feature-fact">{{ feature.fact }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="switch-section" aria-labelledby="switch-title">
+  <div class="switch-copy">
+    <p class="section-eyebrow">Choose at startup</p>
+    <h2 id="switch-title">Every jar is a switch</h2>
+    <p>Each feature has one restart-only <strong>Feature → Enabled</strong> entry. Off behaves like the jar is absent. No presets or per-world settings.</p>
+    <a class="text-link" href="{{ '/handbook/config/' | url }}">See every config entry <span aria-hidden="true">→</span></a>
+  </div>
+  <figure class="switch-shot">
+    <img src="{{ '/docs/images/toggles.png' | url }}" alt="Feature configuration screen showing the Enabled switch" width="1920" height="1080" loading="lazy">
+    <figcaption>One switch per feature jar</figcaption>
+  </figure>
+</section>
+
+<section class="section practical-section" id="install" aria-labelledby="install-title">
+  <div class="practical-intro">
+    <p class="section-eyebrow">Install options</p>
+    <h2 id="install-title">Choose an install route</h2>
+    <p>A Prism Launcher instance zip is the preferred format when a matching build is published. If no bundle is listed on Releases, use the manual jar fallback in the handbook.</p>
+    <a class="button button--primary" href="{{ '/handbook/install/' | url }}">Installation guide</a>
+  </div>
+  <div class="install-steps" aria-label="Installation overview">
+    <div class="install-step"><span class="step-number">01</span><h3>Check Releases</h3><p>Use a matching instance zip if one is published.</p></div>
+    <div class="install-step"><span class="step-number">02</span><h3>Import or install</h3><p>Import the zip in Prism or follow the manual jar instructions.</p></div>
+    <div class="install-step"><span class="step-number">03</span><h3>Match both sides</h3><p>Use the same Larpcraft version and enabled features on client and server.</p></div>
+  </div>
+</section>
+
+<section class="world-section" id="worlds" aria-labelledby="world-title">
+  <div class="world-heading"><p class="section-eyebrow">Worlds and multiplayer</p><h2 id="world-title">Same jars on both sides</h2></div>
+  <div class="world-grid">
+    <article class="world-note"><span class="note-mark" aria-hidden="true">A</span><h3>Matching feature set</h3><p>Client and server must use matching Larpcraft versions and enabled feature sets. Login rejects a mismatch.</p></article>
+    <article class="world-note"><span class="note-mark" aria-hidden="true">B</span><h3>Worlds warn, then load</h3><p>If a world used a feature that is now missing or off, Larpcraft warns and continues. It cannot guarantee that unknown content survives saving without its jar.</p></article>
+    <article class="world-note"><span class="note-mark" aria-hidden="true">C</span><h3>Keep a backup</h3><p>Back up a world before changing its enabled content. Turning a jar back on is not a guarantee of recovering content lost while it was off.</p></article>
+  </div>
+  <a class="text-link" href="{{ '/handbook/multiplayer/' | url }}">Read world and multiplayer notes <span aria-hidden="true">→</span></a>
+</section>
+
+<section class="section faq-section" aria-labelledby="faq-title">
+  <div class="faq-heading"><p class="section-eyebrow">Quick answers</p><h2 id="faq-title">Frequently asked</h2></div>
+  <div class="faq-list">
+    <details><summary>Which Minecraft version does Larpcraft use?</summary><p>Beta 1.7.3 on Babric. Minecraft 26.4.1 is the behavioural reference, not the launched game version.</p></details>
+    <details><summary>Do I need all eight feature jars?</summary><p>No. Each theme is a separate jar with a restart-only switch. Structures requires the blocks jar; some other links are described on their handbook pages.</p></details>
+    <details><summary>Can I join a server with different feature switches?</summary><p>No. The client and server must have the same enabled feature set. A mismatch is rejected during login.</p></details>
+    <details><summary>Does the code license cover every tracked file?</summary><p>No. Mojang-derived textures and sounds are tracked placeholders belonging to Mojang/Microsoft. They are not covered by the code license and are being replaced with original art.</p></details>
+  </div>
+</section>
+
+<section class="roadmap-band" id="roadmap" aria-labelledby="roadmap-title">
+  <div class="roadmap-heading"><div><p class="section-eyebrow">Where the trail leads</p><h2 id="roadmap-title">Roadmap</h2></div><a class="text-link" href="{{ '/handbook/roadmap/' | url }}">Roadmap details <span aria-hidden="true">→</span></a></div>
+  <div class="roadmap-columns">
+    <div class="roadmap-column"><span class="roadmap-state roadmap-state--done">Verified</span><p>Sprint, hunger, creative, blocks, food, biomes, mobs and structures.</p></div>
+    <div class="roadmap-column"><span class="roadmap-state roadmap-state--progress">Paused</span><p>Wood types and horses; no schedule. They are not in the current baseline.</p></div>
+    <div class="roadmap-column"><span class="roadmap-state roadmap-state--planned">Parked</span><p>Redstone components.</p></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <a class="footer-brand" href="{{ '/' | url }}">Larpcraft</a>
+    <p><a href="{{ '/handbook/license/' | url }}">GPL-3.0-only</a> · Mojang-derived placeholder assets are not covered by the code license.</p>
+    <p>Unofficial project; not affiliated with Mojang Studios or Microsoft.</p>
+    <div class="footer-links"><a href="{{ site.github }}">GitHub</a><a href="{{ '/handbook/install/' | url }}">Handbook</a><a href="{{ site.releases }}">Releases</a></div>
+  </div>
+</footer>

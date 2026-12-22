@@ -1,0 +1,14 @@
+{
+  "name": "larpcraft-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static Larpcraft landing page and handbook",
+  "scripts": {
+    "build": "eleventy",
+    "preview": "eleventy --serve",
+    "check:images": "node scripts/check-images.mjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.2"
+  }
+}

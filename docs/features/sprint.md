@@ -1,5 +1,5 @@
 # Sprint — spec
-Target: b1.7.3 on Babric/StationAPI, `larpest-sprint` plus Larpest core. The hunger and creative jars are optional.
+Target: b1.7.3 on Babric/StationAPI, `larpcraft-sprint` plus Larpcraft core. The hunger and creative jars are optional.
 
 ## Behaviour in 26.4.1
 1. Reference: Minecraft 26.4.1. Sprint begins from forward movement plus the sprint key, or a forward double-tap inside the configured window. The key is `key.sprint`, default Left Control; hold mode is default and toggle mode is configurable (`Options#keySprint`, `Options#toggleSprint`, `Options#sprintWindow`). Double-tap window defaults to 7 ticks; 0 disables it (`Options#sprintWindow`).
@@ -47,7 +47,7 @@ Target: b1.7.3 on Babric/StationAPI, `larpest-sprint` plus Larpest core. The hun
 - The `FoodState` provider receives exhaustion in the authoritative world. GCAPI supplies the server's `minFoodToSprint` for prediction when connecting to a matching modded server.
 
 ## Config
-- ModMenu → Larpest Sprint, or `config/larpest-sprint/config.yml`. `Feature → Enabled` is the on/off switch (plan §3): off equals the jar being absent and applies at the next start.
+- ModMenu → Larpcraft Sprint, or `config/larpcraft-sprint/config.yml`. `Feature → Enabled` is the on/off switch (plan §3): off equals the jar being absent and applies at the next start.
 - The numeric ranges below are effective bounds; a valid number outside the range uses the nearest bound.
 
 Client entries — local, changeable live in the config screen, not synced:
@@ -66,7 +66,7 @@ Gameplay entries use the server's values in multiplayer and local values in sing
 | `sprintExhaustion` | float | 0.1 | 0–100 | Exhaustion per metre of on-ground sprint distance (`FoodConstants#EXHAUSTION_SPRINT`); 0 makes sprinting free |
 | `sprintJumpExhaustion` | float | 0.2 | 0–100 | Exhaustion per sprint jump (`FoodConstants#EXHAUSTION_SPRINT_JUMP`) |
 
-`larpest-hunger` multiplies every exhaustion source, including these two, by its own `exhaustionMultiplier`.
+`larpcraft-hunger` multiplies every exhaustion source, including these two, by its own `exhaustionMultiplier`.
 
 ## Assets
 | path | source path in the 26.4.1 client jar | purpose |
@@ -77,7 +77,7 @@ Gameplay entries use the server's values in multiplayer and local values in sing
 `PlayerDataTracker` carries the sprint flag, `Abilities` supplies flying state and its food bypass, and `FoodState` exposes the optional hunger provider. Without a provider, food checks and exhaustion charges are inert. Sprint owns its GCAPI root and its StationAPI packet.
 
 ## Acceptance checks
-Verified 2026-12-20; `[smoke]` is `smokeClient -Plarpest.features=sprint`, with `-Plarpest.smokeFood=true` wherever a food system is needed.
+Verified 2026-12-20; `[smoke]` is `smokeClient -Plarpcraft.features=sprint`, with `-Plarpcraft.smokeFood=true` wherever a food system is needed.
 1. [smoke] `key.sprint` is listed in Controls and defaults to Left Control; the jar's config screen opens from ModMenu; hold mode is the default; toggle mode and the 7-tick double-tap work, and 0 disables it. [manual] Rebinding.
 2. [smoke] Forward + sprint key and a valid double-tap start sprint; releasing forward or the sprint key stops it. [manual] Stationary and backward input cannot start it.
 3. [smoke] Food 7 passes the default gate and food 6 fails it; `mayFly` bypasses the gate; threshold 0 admits food 0. Without a food system there is no gate, whatever the threshold.

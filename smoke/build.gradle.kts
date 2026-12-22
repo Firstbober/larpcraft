@@ -1,13 +1,13 @@
 import org.gradle.api.artifacts.component.ProjectComponentIdentifier
 
 plugins {
-    id("dev.larpest.smoke")
+    id("com.firstbober.larpcraft.smoke")
 }
 
 // Dev-only module: loaded by `gradle smokeServer` / `gradle smokeClient` / `gradle smokeMatrix`. Never shipped.
-// Classpath and run configurations live in the plugin; `-Plarpest.features=sprint,hunger` picks the feature jars.
-larpestMod {
-    modId = "larpest-smoke"
+// Classpath and run configurations live in the plugin; `-Plarpcraft.features=sprint,hunger` picks the feature jars.
+larpcraftMod {
+    modId = "larpcraft-smoke"
 }
 
 // Inspect the exact *named* dependencies used by Loom. No guessing cache hashes, no project jar builds.
@@ -25,7 +25,7 @@ val lookupClasses = tasks.register<Sync>("lookupClasses") {
 
 val decompiler = configurations.detachedConfiguration(dependencies.create(libs.vineflower.get()))
 tasks.register<JavaExec>("lookupSources") {
-    group = "larpest"
+    group = "com.firstbober.larpcraft"
     description = "Prepares local named Beta and mod API sources for tools/lp."
     dependsOn(lookupClasses)
     val classes = layout.buildDirectory.dir("lookup/classes")

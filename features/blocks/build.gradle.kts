@@ -1,9 +1,9 @@
 plugins {
-    id("dev.larpest.mod")
+    id("com.firstbober.larpcraft.mod")
 }
 
-larpestMod {
-    modId = "larpest-blocks"
+larpcraftMod {
+    modId = "larpcraft-blocks"
 }
 
 // A content jar: it registers blocks and items through StationAPI and consumes no core contract yet. The

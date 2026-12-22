@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.firstbober.larpcraft.sprint.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [],
+  "server": [],
+  "client": [
+    "ClientPlayerEntityMixin",
+    "GameRendererMixin",
+    "LivingEntityMixin",
+    "LocalSprintMovementMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

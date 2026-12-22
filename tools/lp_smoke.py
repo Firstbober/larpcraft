@@ -11,18 +11,18 @@ import tempfile
 import lp_mixins
 
 
-SERVER_READY = 'LARPEST-SMOKE: OK'
-CLIENT_READY = 'LARPEST-CLIENT-SMOKE: OK'
+SERVER_READY = 'LARPCRAFT-SMOKE: OK'
+CLIENT_READY = 'LARPCRAFT-CLIENT-SMOKE: OK'
 # One singleplayer verdict per jar, in the order the scenarios chain (MinecraftSmokeMixin).
 GAMEPLAY = {
-    'sprint': 'LARPEST-GAMEPLAY-SMOKE: PASS',
-    'hunger': 'LARPEST-HUNGER-SMOKE: PASS',
-    'creative': 'LARPEST-CREATIVE-SMOKE: PASS',
-    'blocks': 'LARPEST-BLOCKS-SMOKE: PASS',
-    'food': 'LARPEST-FOOD-SMOKE: PASS',
-    'biomes': 'LARPEST-BIOMES-SMOKE: PASS',
-    'mobs': 'LARPEST-MOBS-SMOKE: PASS',
-    'structures': 'LARPEST-STRUCTURES-SMOKE: PASS',
+    'sprint': 'LARPCRAFT-GAMEPLAY-SMOKE: PASS',
+    'hunger': 'LARPCRAFT-HUNGER-SMOKE: PASS',
+    'creative': 'LARPCRAFT-CREATIVE-SMOKE: PASS',
+    'blocks': 'LARPCRAFT-BLOCKS-SMOKE: PASS',
+    'food': 'LARPCRAFT-FOOD-SMOKE: PASS',
+    'biomes': 'LARPCRAFT-BIOMES-SMOKE: PASS',
+    'mobs': 'LARPCRAFT-MOBS-SMOKE: PASS',
+    'structures': 'LARPCRAFT-STRUCTURES-SMOKE: PASS',
 }
 LEGACY_LOOPBACK = ('sprint', 'hunger', 'creative')
 # The other jars' loopback scenarios run one pair each; these are the companion jars each one can use.
@@ -35,22 +35,22 @@ LOOPBACK_COMPANIONS = {
 }
 # A loopback run expects '<prefix>: <SERVER|CLIENT> OK' on each side for every selected jar, in chain order.
 LOOPBACK = {
-    'sprint': 'LARPEST-MULTIPLAYER-SMOKE',
-    'hunger': 'LARPEST-HUNGER-SMOKE',
-    'creative': 'LARPEST-CREATIVE-SMOKE',
-    'blocks': 'LARPEST-BLOCKS-MULTIPLAYER',
-    'food': 'LARPEST-FOOD-MULTIPLAYER',
-    'biomes': 'LARPEST-BIOMES-MULTIPLAYER',
-    'mobs': 'LARPEST-MOBS-MULTIPLAYER',
-    'structures': 'LARPEST-STRUCTURES-MULTIPLAYER',
+    'sprint': 'LARPCRAFT-MULTIPLAYER-SMOKE',
+    'hunger': 'LARPCRAFT-HUNGER-SMOKE',
+    'creative': 'LARPCRAFT-CREATIVE-SMOKE',
+    'blocks': 'LARPCRAFT-BLOCKS-MULTIPLAYER',
+    'food': 'LARPCRAFT-FOOD-MULTIPLAYER',
+    'biomes': 'LARPCRAFT-BIOMES-MULTIPLAYER',
+    'mobs': 'LARPCRAFT-MOBS-MULTIPLAYER',
+    'structures': 'LARPCRAFT-STRUCTURES-MULTIPLAYER',
 }
 # Toggle pairs (smoke/.../ToggleMultiplayerServerSmoke): the legacy trio off on both sides, then a client
-# whose toggle set differs from the server's. Each expects 'LARPEST-TOGGLE: SERVER|CLIENT OK'.
+# whose toggle set differs from the server's. Each expects 'LARPCRAFT-TOGGLE: SERVER|CLIENT OK'.
 TOGGLE_SCENARIOS = ('legacy-off', 'toggle-mismatch')
-VERDICT = re.compile(r'\bLARPEST-[A-Z]+(?:-[A-Z]+)*: (?:(?:SERVER|CLIENT) )?(?:OK|PASS|FAIL|TIMEOUT)\b')
+VERDICT = re.compile(r'\bLARPCRAFT-[A-Z]+(?:-[A-Z]+)*: (?:(?:SERVER|CLIENT) )?(?:OK|PASS|FAIL|TIMEOUT)\b')
 TERMINAL_ERROR = re.compile(r'\b(?:java\.lang\.)?NoClassDefFoundError\b|\bMixinApplyError\b')
 PROJECT_FRAME = re.compile(
-    r'\bat (?:\S+/)?(?:dev\.larpest\.[\w.$]+|[\w.$-]*handler\$[\w$-]*\$larpest(?:-[\w.-]+)?\$[\w$-]+)'
+    r'\bat (?:\S+/)?(?:dev\.larpcraft\.[\w.$]+|[\w.$-]*handler\$[\w$-]*\$larpcraft(?:-[\w.-]+)?\$[\w$-]+)'
     r'\([^)]*\.java:\d+\)'
 )
 
@@ -91,7 +91,7 @@ def run(args):
     if args.mode == 'multiplayer' and features == []:
         raise ValueError('multiplayer needs a jar with a loopback scenario; core alone has none')
     lp_mixins.check(features, preflight=True)
-    parent = Path('smoke/build/lp-smoke')
+    parent = Path('smoke/build/larpcraft-smoke')
     parent.mkdir(parents=True, exist_ok=True)
     root = Path(tempfile.mkdtemp(prefix=args.mode + '-', dir=parent))
     print(f'{root}/ (server.log or client.log; client/screenshots/)', flush=True)
@@ -150,8 +150,8 @@ async def world_toggle_reload(root):
     previous = None
     for name, jars, off, expected in (
         ('enabled', ['sprint'], None, None),
-        ('disabled', ['sprint'], {'server': {'sprint'}}, 'disabled now: [larpest-sprint]'),
-        ('missing', [], None, 'not installed now: [larpest-sprint]'),
+        ('disabled', ['sprint'], {'server': {'sprint'}}, 'disabled now: [larpcraft-sprint]'),
+        ('missing', [], None, 'not installed now: [larpcraft-sprint]'),
         ('restored', ['sprint'], None, None),
     ):
         directory = root / f'world-{name}'
@@ -159,14 +159,14 @@ async def world_toggle_reload(root):
         await run_pair(directory, 'server', jars, None, off=off, saved_world=previous)
         log = directory / 'server.log'
         with log.open(errors='replace') as stream:
-            warnings = [line.strip() for line in stream if 'This world was saved with Larpest features' in line]
+            warnings = [line.strip() for line in stream if 'This world was saved with Larpcraft features' in line]
         if (expected is None and warnings) or (expected is not None and
                                                not any(expected in line for line in warnings)):
             raise RuntimeError(f'{log}: expected saved-world warning {expected!r}, got {warnings}')
         previous = directory / 'server/world'
         if not (previous / 'level.dat').is_file():
             raise RuntimeError(f'{previous}: headless smoke did not save its world')
-        print(f'LARPEST-WORLD: SERVER OK state={name}', flush=True)
+        print(f'LARPCRAFT-WORLD: SERVER OK state={name}', flush=True)
 
 
 async def run_pair(root, mode, features, scenario_name, off=None, saved_world=None):
@@ -175,9 +175,9 @@ async def run_pair(root, mode, features, scenario_name, off=None, saved_world=No
     pair = mode == 'multiplayer'
     toggle_pair = scenario_name in TOGGLE_SCENARIOS
     ready = asyncio.Event()
-    env = {k: v for k, v in os.environ.items() if not k.startswith('LARPEST_SMOKE_')}
+    env = {k: v for k, v in os.environ.items() if not k.startswith('LARPCRAFT_SMOKE_')}
     if scenario_name is not None:
-        env['LARPEST_SMOKE_SCENARIO'] = scenario_name
+        env['LARPCRAFT_SMOKE_SCENARIO'] = scenario_name
     jobs = []
     if mode in ('server', 'multiplayer'):
         # Never boot the user's world or open an offline server on a public interface.
@@ -193,9 +193,9 @@ async def run_pair(root, mode, features, scenario_name, off=None, saved_world=No
         seed = Path('smoke/run/server.properties').read_text()
         (server / 'server.properties').write_text(seed + f'\nserver-ip=127.0.0.1\nserver-port={port}\nlevel-seed={world_seed}\n')
         if pair:
-            env.update(LARPEST_SMOKE_MULTIPLAYER=str(port), LARPEST_SMOKE_EXPECTED_FOOD='13')
+            env.update(LARPCRAFT_SMOKE_MULTIPLAYER=str(port), LARPCRAFT_SMOKE_EXPECTED_FOOD='13')
             for side, threshold in [('server', 13), ('client', 6)]:
-                config = root / side / 'config/larpest-sprint/config.yml'
+                config = root / side / 'config/larpcraft-sprint/config.yml'
                 config.parent.mkdir(parents=True)
                 config.write_text('client:\n  toggleSprint: false\n  doubleTapWindow: 7\n  fovEffectScale: 1.0\n'
                                   f'gameplay:\n  minFoodToSprint: {threshold}\n  sprintExhaustion: 0.1\n  sprintJumpExhaustion: 0.2\n')
@@ -210,25 +210,25 @@ async def run_pair(root, mode, features, scenario_name, off=None, saved_world=No
         directory = root / side
         directory.mkdir(exist_ok=True)
         cmd = ['xvfb-run', '-a'] if client else []
-        cmd += ['./gradlew', '--console=plain', f'-Plarpest.smokeRunDirectory={directory.resolve()}',
-                f'-Plarpest.smokeFood={str(mode == "food").lower()}', f':smoke:runSmoke{side.title()}']
+        cmd += ['./gradlew', '--console=plain', f'-Plarpcraft.smokeRunDirectory={directory.resolve()}',
+                f'-Plarpcraft.smokeFood={str(mode == "food").lower()}', f':smoke:runSmoke{side.title()}']
         if features is not None:
-            cmd.append('-Plarpest.features=' + ','.join(features))
-        if os.environ.get('LARPEST_SMOKE_WIP'):
-            cmd.append('-Plarpest.smokeWip=' + os.environ['LARPEST_SMOKE_WIP'])
+            cmd.append('-Plarpcraft.features=' + ','.join(features))
+        if os.environ.get('LARPCRAFT_SMOKE_WIP'):
+            cmd.append('-Plarpcraft.smokeWip=' + os.environ['LARPCRAFT_SMOKE_WIP'])
         expected = {CLIENT_READY if client else SERVER_READY}
         side_env = dict(env)
         for jar in sorted(off.get(side, ())):
             # GCAPI merges the file over its defaults; the toggle is the only entry the run needs to set.
-            config = directory / f'config/larpest-{jar}/config.yml'
+            config = directory / f'config/larpcraft-{jar}/config.yml'
             config.parent.mkdir(parents=True, exist_ok=True)
             config.write_text((config.read_text() if config.exists() else '') + 'feature:\n  enabled: false\n')
         if off.get(side):
-            side_env['LARPEST_SMOKE_OFF'] = ','.join(sorted('larpest-' + jar for jar in off[side]))
+            side_env['LARPCRAFT_SMOKE_OFF'] = ','.join(sorted('larpcraft-' + jar for jar in off[side]))
         # Every selected jar that has a scenario prints its verdict; no selection means every jar.
         selected = features if features is not None else list(GAMEPLAY)
         if toggle_pair:
-            expected.add(f'LARPEST-TOGGLE: {side.upper()} OK')
+            expected.add(f'LARPCRAFT-TOGGLE: {side.upper()} OK')
         elif pair:
             # A pair plays one scenario: the legacy chain's jars, or the pair's own jar (companions stay silent).
             if scenario_name == 'legacy':
@@ -238,7 +238,7 @@ async def run_pair(root, mode, features, scenario_name, off=None, saved_world=No
         elif client:
             expected.update(GAMEPLAY[feature] for feature in selected if feature in GAMEPLAY)
         if not client and 'structures' in selected:
-            expected.add('LARPEST-STRUCTURES-SERVER: OK')
+            expected.add('LARPCRAFT-STRUCTURES-SERVER: OK')
         await drive(cmd, side_env, root / f'{side}.log', expected, ready)
 
     async with asyncio.timeout(420):

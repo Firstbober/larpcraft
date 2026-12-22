@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
-  "id": "larpest-creative",
+  "id": "larpcraft-creative",
   "version": "${version}",
-  "name": "Larpest Creative",
+  "name": "Larpcraft Creative",
   "description": "Backports the modern creative game mode to Beta 1.7.3.",
-  "license": "All Rights Reserved",
+  "license": "GPL-3.0-only",
   "environment": "*",
   "entrypoints": {
     "gcapi3": [
-      "dev.larpest.creative.CreativeConfig"
+      "com.firstbober.larpcraft.creative.CreativeConfig"
     ],
     "stationapi:event_bus": [
-      "dev.larpest.creative.CreativeFeature",
-      "dev.larpest.creative.WorldDefaults",
-      "dev.larpest.creative.CreativeReach"
+      "com.firstbober.larpcraft.creative.CreativeFeature",
+      "com.firstbober.larpcraft.creative.WorldDefaults",
+      "com.firstbober.larpcraft.creative.CreativeReach"
     ],
     "stationapi:event_bus_client": [
-      "dev.larpest.creative.client.CreativeClient"
+      "com.firstbober.larpcraft.creative.client.CreativeClient"
     ],
     "stationapi:event_bus_server": [
-      "dev.larpest.creative.CreativeDedicated"
+      "com.firstbober.larpcraft.creative.CreativeDedicated"
     ]
   },
   "mixins": [
-    "larpest-creative.mixins.json"
+    "larpcraft-creative.mixins.json"
   ],
   "depends": {
     "fabricloader": "*",
@@ -31,6 +31,6 @@
     "java": ">=17",
     "stationapi": "*",
     "gcapi3": "*",
-    "larpest": ">=0.1.0"
+    "larpcraft": ">=0.1.0"
   }
 }

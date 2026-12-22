@@ -1,0 +1,45 @@
+<div class="handbook-layout">
+  <aside class="handbook-sidebar" aria-label="Handbook navigation">
+    <div class="handbook-sidebar__heading">
+      <span class="sidebar-mark" aria-hidden="true"></span>
+      <div><p class="sidebar-kicker">Larpcraft handbook</p><p class="sidebar-note">Beta 1.7.3 · Babric</p></div>
+    </div>
+    <form class="handbook-search" role="search" data-search-form data-search-index="{{ '/search-index.json' | url }}">
+      <label for="handbook-search-input">Search handbook</label>
+      <div class="search-field">
+        <input id="handbook-search-input" name="q" type="search" placeholder="Search topics" autocomplete="off" aria-controls="handbook-search-results" aria-expanded="false" data-search-input>
+        <span class="search-key" aria-hidden="true">/</span>
+      </div>
+      <ul class="search-results" id="handbook-search-results" data-search-results aria-live="polite" aria-label="Search results" hidden></ul>
+    </form>
+    <nav class="handbook-nav" aria-label="Handbook sections">
+      <p class="handbook-nav__label">Read the handbook</p>
+      <ul>
+        {% for item in handbookData.handbook %}
+        <li><a href="{{ ('/handbook/' + item.slug + '/') | url }}"{% if item.slug == doc.slug %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <a class="sidebar-back" href="{{ '/' | url }}">Back to the landing page</a>
+  </aside>
+  <article class="handbook-article">
+    <div class="article-meta"><span>Handbook</span><span class="meta-rule" aria-hidden="true"></span><span>{{ doc.title }}</span></div>
+    <h1>{{ doc.title }}</h1>
+    <p class="article-lead">{{ doc.summary }}</p>
+    <div class="article-body">{{ doc.body | safe }}</div>
+    <nav class="article-pagination" aria-label="Handbook pages">
+      {% for item in handbookData.handbook %}
+        {% if item.slug == doc.slug %}
+          {% if loop.first %}
+            <span></span>
+          {% else %}
+            <a href="{{ ('/handbook/' + handbookData.handbook[loop.index0 - 1].slug + '/') | url }}"><span>Previous</span>{{ handbookData.handbook[loop.index0 - 1].title }}</a>
+          {% endif %}
+          {% if not loop.last %}
+            <a class="article-pagination__next" href="{{ ('/handbook/' + handbookData.handbook[loop.index0 + 1].slug + '/') | url }}"><span>Next</span>{{ handbookData.handbook[loop.index0 + 1].title }}</a>
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    </nav>
+  </article>
+</div>

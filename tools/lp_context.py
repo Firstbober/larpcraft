@@ -8,7 +8,7 @@ import re
 from lp_api import DATABASE, index, members, resolve
 from lp_mixins import mixins
 
-HANDOFFS = Path('.gradle/larpest/handoffs')
+HANDOFFS = Path('.gradle/larpcraft/handoffs')
 
 
 def checkpoint(args):
@@ -87,7 +87,7 @@ def _render_brief(args):
             print(f'  {start}-{end} {name}')
         for module in (Path('core'), Path('features') / args.feature):
             for tree in ('main', 'test'):
-                base = module / 'src' / tree / 'java/dev/larpest' / module.name
+                base = module / 'src' / tree / 'java/com/firstbober/larpcraft' / module.name
                 files = sorted(str(p.relative_to(base).with_suffix('')) for p in base.rglob('*.java')
                                if 'mixin' not in p.parts)
                 if files:
@@ -128,7 +128,7 @@ def brief(args):
         print(packet, end='')
         return
 
-    path = Path('.gradle/larpest/briefs') / f'{args.feature}.txt'
+    path = Path('.gradle/larpcraft/briefs') / f'{args.feature}.txt'
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(packet)
 

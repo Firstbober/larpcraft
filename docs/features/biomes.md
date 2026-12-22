@@ -4,7 +4,7 @@
 - Frozen ocean and frozen river are added as labels over Beta's ice sheets, with `canSnow()`. Every "five biomes" below therefore reads as seven, and the acceptance checks record coordinates for both frozen labels.
 - Deep and cold oceans stay unlabelled (OCEAN).
 
-Target: b1.7.3 on Babric/StationAPI, `larpest-biomes` plus Larpest core. No other Larpest jar is required. Reference: 26.4.1.
+Target: b1.7.3 on Babric/StationAPI, `larpcraft-biomes` plus Larpcraft core. No other Larpcraft jar is required. Reference: 26.4.1.
 
 Scope: plan §10 M2c — the Beta 1.8 biome set (ocean, river, swamp, extreme hills, mushroom island) laid over Beta 1.7.3's own terrain, plus ravines and the mycelium block. **Out of scope:** the Beta 1.8 terrain generator, the deep / cold / frozen ocean and frozen river variants, per-biome vegetation (swamp oaks, huge mushrooms, lily pads), and every mob including the mooshroom — plan §10 M2d fixes the mob set, so this jar changes no spawn table. Exit criterion (plan §10): new chunks use the biome set; chunks that already exist keep their blocks.
 
@@ -100,7 +100,7 @@ Verified in Beta's named sources: `BiomeSource`, `Biome`, `OverworldChunkGenerat
 | Water colour | no | StationAPI tints water through the static climate resolver `BiomeColors#WATER_COLOR` (`FluidRendererMixin#stationapi_fluid_modColor`, `VanillaBlockColorProviders`); swamp's #617b64 and its water fog are not deliverable without a second resolver |
 | Mycelium | baked model | `stationapi:blockstate` + model with parent `minecraft:block/cube_bottom_top`; the parent must be confirmed to load (an unloadable parent is silently replaced by a vanilla marker). No tint index, as in 26.4.1 |
 
-StationAPI resource layout as in blocks: `assets/larpest-biomes/stationapi/{blockstates, models/block, textures/block, lang/en_US.lang}`.
+StationAPI resource layout as in blocks: `assets/larpcraft-biomes/stationapi/{blockstates, models/block, textures/block, lang/en_US.lang}`.
 
 ## Networking
 None. Biomes are never saved or sent: each side resolves them from the seed its `BiomeSource` already uses for Beta's grass colour, so client and server agree by construction. Mycelium is an ordinary StationAPI-registered block and rides StationAPI's registry and chunk sync.
@@ -123,7 +123,7 @@ StationAPI's `WorldGenEvent.ChunkDecoration` (`biome`, `x`, `z`, `random`, `worl
 1. [unit] `classify` on a fixed seed: repeated calls, and 1×1 versus 16×16 queries, return the same biome for the sample coordinates; each of the five appears at a recorded coordinate; hills and swamp only on land with h ≥ 78 / h ≤ 70; mushroom only inside a dome; a column outside every mask keeps Beta's biome.
 2. [unit] Ravine starts over 100 × 100 source chunks: 100 ± 20 starts (0.01 each), each start's first draws equal a `java.util.Random` seeded by the `#setLargeFeatureSeed` arithmetic with the world seed + 2; carved extents stay within half width 7.5, half height 22.5, 84–111 steps; WATER, ICE and BEDROCK are never replaced.
 3. [unit] Terrain edits on synthetic chunk arrays: a river column ends with water at 63 and a gravel floor at 57–60, ice at 63 when t < 0.5; a dome column ends with mycelium over three dirt; an ocean floor's dirt becomes gravel; a puddle column holds water at 62; no byte outside the masks changes.
-4. [server-smoke] With only `larpest-biomes`, `larpest-biomes:mycelium` and its item resolve by identifier, and the five biomes resolve through `BiomeSource#getBiome` at the recorded coordinates on a dedicated server.
+4. [server-smoke] With only `larpcraft-biomes`, `larpcraft-biomes:mycelium` and its item resolve by identifier, and the five biomes resolve through `BiomeSource#getBiome` at the recorded coordinates on a dedicated server.
 5. [gameplay-smoke] Fresh singleplayer world with the fixture seed: the recorded coordinates show mycelium, gravel under water, stone patches, puddles and a river at sea level; it rains, never snows, in the swamp and on the hills; a ravine is reachable underground within 256 chunks of the fixture.
 6. [loopback-smoke] Client and dedicated server print the same biome at each recorded coordinate.
 7. [gameplay-smoke] A region generated without the jar, saved, reloaded with it: every sampled block is identical; its biome labels may differ.

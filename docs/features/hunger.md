@@ -2,7 +2,7 @@
 Status: **implemented and verified 2026-12-20** (`tools/lp smoke client hunger`, `tools/lp smoke multiplayer`, unit tests). Manual items remain as listed under acceptance checks.
 
 ## Behaviour in 26.4.1
-Reference: Minecraft 26.4.1; target: b1.7.3 BIN on Babric + StationAPI; jar `larpest-hunger`, hard-depends on `larpest` core.
+Reference: Minecraft 26.4.1; target: b1.7.3 BIN on Babric + StationAPI; jar `larpcraft-hunger`, hard-depends on `larpcraft` core.
 
 1. A player starts at food 20, saturation 5, exhaustion 0, and timer 0 (`FoodData#foodLevel`, `#saturationLevel`, `#exhaustionLevel`, `#tickTimer`, `FoodConstants#START_SATURATION`, `FoodData#DEFAULT_EXHAUSTION_LEVEL`, `#DEFAULT_TICK_TIMER`). `FoodData#addAdditionalSaveData` / `#readAdditionalSaveData` persist all four.
 2. Eating adds `FoodProperties#nutrition` to food (clamped to 0–20) and `FoodProperties#saturation` to saturation (clamped to 0–current food); saturation from modifiers is `nutrition × modifier × 2` (`FoodData#add`, `FoodData#eat`, `FoodConstants#saturationByModifier`). Eating does not directly heal. `Player#canEat` blocks ordinary food when full; `FoodProperties#canAlwaysEat` bypasses that gate.
@@ -53,12 +53,12 @@ All target identifiers below are BIN names verified with `javap -p` against the 
 | 3 | `ClientPlayerEntity#tickMovement()` (tail), `HeldItemRenderer#render(float)`, `PlayerEntityRenderer#render(PlayerEntity,double,double,double,float,float)` | client mixins; `PlayerDataTracker` entry 30 | The client watches the use button and cancels on release; the first-person item moves toward the mouth while the local player eats; other players show the raised-arm pose and a head roll while the shared item-use ticks are positive. |
 | 5–7 | `LivingEntity#heal(int)`, `#damage(Entity,int)`, `ServerPlayerEntity#heal(int)`, `#onKilledBy(Entity)` | mixin | Feed regen and starvation through server health; target has no typed starvation damage source, so emit a feature-local starvation death message when this damage kills. |
 | 8 | `InGameHud#render(float,boolean,int,int)`, `DeathScreen#render(int,int,float)` | client mixins | Draw the food row after the air row, hidden while `Abilities#invulnerable`; show "You starved to death" on the death screen while `HungerState#starved` is set. No StationAPI HUD-layer event was found. |
-| 9 | `HealthUpdateS2CPacket#health`, `#read(DataInputStream)`, `#write(DataOutputStream)` | `PacketRegisterEvent` | Existing packet carries health only; never change its vanilla wire format. `larpest-hunger:state` adds food, saturation and the starved flag. |
+| 9 | `HealthUpdateS2CPacket#health`, `#read(DataInputStream)`, `#write(DataOutputStream)` | `PacketRegisterEvent` | Existing packet carries health only; never change its vanilla wire format. `larpcraft-hunger:state` adds food, saturation and the starved flag. |
 
 ## Networking
-- The server is authoritative for hunger, saturation, exhaustion, timers, eating completion, healing, and starvation; singleplayer's authority is the client's own world. Vanilla's own use packets start eating on a dedicated server: each repeat of a held right click reaches `ItemStack#use` there, and `Eating.begin` is idempotent while the same item is in hand. One custom C2S packet, `larpest-hunger:cancel_eating`, reports that the client released the use button. The client predicts only the hand animation and sounds; it never decrements inventory or changes food or health.
+- The server is authoritative for hunger, saturation, exhaustion, timers, eating completion, healing, and starvation; singleplayer's authority is the client's own world. Vanilla's own use packets start eating on a dedicated server: each repeat of a held right click reaches `ItemStack#use` there, and `Eating.begin` is idempotent while the same item is in hand. One custom C2S packet, `larpcraft-hunger:cancel_eating`, reports that the client released the use button. The client predicts only the hand animation and sounds; it never decrements inventory or changes food or health.
 - The server stops eating on its own when the held item changes or the player dies or takes damage. The client stops predicting when the use button is released or a screen opens, and tells the server.
-- `larpest-hunger:state` carries food, saturation and the starved flag to the owning client whenever they change; exhaustion and timers stay on the authority, health uses the vanilla update. `PlayerDataTracker` entry 30 carries the remaining item-use ticks to observers; completion and remainders (stew bowl) arrive through vanilla inventory sync. Both packets are StationAPI managed packets on `PacketRegisterEvent`; the S2C packet is applied through `HungerStateListener`, which a client mixin adds to the network handler.
+- `larpcraft-hunger:state` carries food, saturation and the starved flag to the owning client whenever they change; exhaustion and timers stay on the authority, health uses the vanilla update. `PlayerDataTracker` entry 30 carries the remaining item-use ticks to observers; completion and remainders (stew bowl) arrive through vanilla inventory sync. Both packets are StationAPI managed packets on `PacketRegisterEvent`; the S2C packet is applied through `HungerStateListener`, which a client mixin adds to the network handler.
 - The config entries below are server-synced GCAPI entries, delivered at login; the client reads `eatTicks` for its prediction.
 
 ## Config
@@ -66,7 +66,7 @@ One GCAPI root owned by this jar. The restart-only switch `Feature → Enabled` 
 
 | category | entry | type | default | range | meaning |
 |---|---|---|---:|---|---|
-| drain | `exhaustionMultiplier` | float | 1.0 | 0–100 | Multiplies every exhaustion source once, whatever reported it: sprint and sprint-jump (rates from `larpest-sprint`), jump, swim, mine, attack, damage taken, healing. 0 means activity never drains food |
+| drain | `exhaustionMultiplier` | float | 1.0 | 0–100 | Multiplies every exhaustion source once, whatever reported it: sprint and sprint-jump (rates from `larpcraft-sprint`), jump, swim, mine, attack, damage taken, healing. 0 means activity never drains food |
 | regeneration | `naturalRegeneration` | boolean | true | | Off disables both healing branches; starvation is unaffected, as with `GameRules#NATURAL_HEALTH_REGENERATION` |
 | regeneration | `regenMinFood` | int | 18 | 0–20 | Ordinary branch needs food at or above this (`FoodConstants#HEAL_LEVEL`) |
 | regeneration | `regenTicks` | int | 80 | 1–72000 | Ordinary branch interval (`FoodConstants#HEALTH_TICK_COUNT`) |
@@ -87,11 +87,11 @@ Examples, not presets. Forgiving: `exhaustionMultiplier 0.5`, `regenMinFood 14`,
 ## Assets
 | path | source in 26.4.1 | purpose |
 |---|---|---|
-| `assets/larpest-hunger/textures/gui/hunger/food.png` | `assets/minecraft/textures/gui/sprites/hud/food_full.png`, `food_half.png`, `food_empty.png`, composed into one 256×256 sheet (full, half, empty at u = 0, 9, 18) | Food row; bound through `StationTextureManager` |
-| `assets/larpest-hunger/stationapi/sounds/sound/eat.ogg` | `sounds/random/eat1.ogg` (`entity.generic.eat` in `sounds.json`; asset index 36) | Eat sound, through StationAPI's Audio Loader |
-| `assets/larpest-hunger/stationapi/sounds/sound/burp.ogg` | `sounds/random/burp.ogg` (`entity.player.burp`) | Consume sound |
+| `assets/larpcraft-hunger/textures/gui/hunger/food.png` | `assets/minecraft/textures/gui/sprites/hud/food_full.png`, `food_half.png`, `food_empty.png`, composed into one 256×256 sheet (full, half, empty at u = 0, 9, 18) | Food row; bound through `StationTextureManager` |
+| `assets/larpcraft-hunger/stationapi/sounds/sound/eat.ogg` | `sounds/random/eat1.ogg` (`entity.generic.eat` in `sounds.json`; asset index 36) | Eat sound, through StationAPI's Audio Loader |
+| `assets/larpcraft-hunger/stationapi/sounds/sound/burp.ogg` | `sounds/random/burp.ogg` (`entity.player.burp`) | Consume sound |
 
-`assets/larpest-hunger/stationapi/lang/en_US.lang` holds `larpest-hunger.death.starved`. b1.7.3 has no item-crumb particle, so eating plays sounds only. Hunger-effect-tinted HUD sprites are omitted with status effects.
+`assets/larpcraft-hunger/stationapi/lang/en_US.lang` holds `larpcraft-hunger.death.starved`. b1.7.3 has no item-crumb particle, so eating plays sounds only. Hunger-effect-tinted HUD sprites are omitted with status effects.
 
 ## Core contracts
 Consumes plan §6: `PlayerData` (this jar registers `HungerState` from its entrypoint), `FoodProperties` (this jar seeds vanilla foods), `FoodState` (this jar supplies the provider), `PlayerDataTracker` entry 30, `ServerMovement` and `PlayerAttack` (listeners registered by `HungerDedicated` and `HungerFeature`), `Abilities` (HUD visibility, no exhaustion while invulnerable), and StationAPI managed packets. Config is the jar's own GCAPI root (plan §8.5).
@@ -116,6 +116,6 @@ Consumes plan §6: `PlayerData` (this jar registers `HungerState` from its entry
 - b1.7.3 health is a whole number: saturated regeneration adds `min(saturation, 6) / 6` points to a saved carry and heals each whole point it reaches, where 26.4.1 heals fractions directly.
 - The food row sits one row above the hearts, on the right half of the air row: b1.7.3 draws armour where 26.4.1 draws food, and vanilla air stays where it is.
 - Sounds and the first-person animation play only for the eating player's own client; other players see the pose and hear nothing.
-- Starvation never damages in Peaceful. 26.4.1's condition would damage an above-10-health player there, but its Peaceful food gain keeps food from reaching 0; Larpest states the outcome rather than the accident.
+- Starvation never damages in Peaceful. 26.4.1's condition would damage an above-10-health player there, but its Peaceful food gain keeps food from reaching 0; Larpcraft states the outcome rather than the accident.
 - Loaded saturation is kept even when it exceeds the food level, as in 26.4.1's `readAdditionalSaveData`.
 - A client that releases the use button sends `cancel_eating`; a client that disconnects mid-bite lets the server finish that one item.

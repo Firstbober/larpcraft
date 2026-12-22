@@ -1,7 +1,7 @@
 plugins {
-    id("dev.larpest.mod")
+    id("com.firstbober.larpcraft.mod")
 }
 
-larpestMod {
-    modId = "larpest"
+larpcraftMod {
+    modId = "larpcraft"
 }

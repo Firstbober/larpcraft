@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "id": "larpest",
+  "id": "larpcraft",
   "version": "${version}",
-  "name": "Larpest Core",
-  "description": "Shared contracts and hooks for the Larpest backport features.",
-  "license": "All Rights Reserved",
+  "name": "Larpcraft Core",
+  "description": "Shared contracts and hooks for the Larpcraft backport features.",
+  "license": "GPL-3.0-only",
   "environment": "*",
   "entrypoints": {
     "stationapi:event_bus": [
-      "dev.larpest.core.LarpestCore",
-      "dev.larpest.core.FeatureRecord"
+      "com.firstbober.larpcraft.core.LarpcraftCore",
+      "com.firstbober.larpcraft.core.FeatureRecord"
     ]
   },
   "mixins": [
-    "larpest.mixins.json"
+    "larpcraft.mixins.json"
   ],
   "depends": {
     "fabricloader": "*",

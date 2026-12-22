@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "id": "larpest-sprint",
+  "id": "larpcraft-sprint",
   "version": "${version}",
-  "name": "Larpest Sprint",
+  "name": "Larpcraft Sprint",
   "description": "Backports modern sprinting to Beta 1.7.3.",
-  "license": "All Rights Reserved",
+  "license": "GPL-3.0-only",
   "environment": "*",
   "entrypoints": {
     "gcapi3": [
-      "dev.larpest.sprint.SprintConfig"
+      "com.firstbober.larpcraft.sprint.SprintConfig"
     ],
     "stationapi:event_bus": [
-      "dev.larpest.sprint.SprintFeature"
+      "com.firstbober.larpcraft.sprint.SprintFeature"
     ],
     "stationapi:event_bus_client": [
-      "dev.larpest.sprint.client.SprintClient"
+      "com.firstbober.larpcraft.sprint.client.SprintClient"
     ],
     "stationapi:event_bus_server": [
-      "dev.larpest.sprint.SprintDedicated"
+      "com.firstbober.larpcraft.sprint.SprintDedicated"
     ]
   },
   "mixins": [
-    "larpest-sprint.mixins.json"
+    "larpcraft-sprint.mixins.json"
   ],
   "depends": {
     "fabricloader": "*",
@@ -29,6 +29,6 @@
     "java": ">=17",
     "stationapi": "*",
     "gcapi3": "*",
-    "larpest": ">=0.1.0"
+    "larpcraft": ">=0.1.0"
   }
 }

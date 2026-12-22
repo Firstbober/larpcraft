@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "larpcraft-mobs:block/infested_cobblestone"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.firstbober.larpcraft.smoke.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [],
+  "server": [
+    "MinecraftServerSmokeMixin",
+    "ServerNetworkSmokeMixin",
+    "ServerLoginSmokeMixin"
+  ],
+  "client": [
+    "MinecraftSmokeMixin",
+    "client.DisconnectedScreenAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

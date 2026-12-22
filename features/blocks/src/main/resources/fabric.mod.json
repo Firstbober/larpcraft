@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "id": "larpest-blocks",
+  "id": "larpcraft-blocks",
   "version": "${version}",
-  "name": "Larpest Blocks",
+  "name": "Larpcraft Blocks",
   "description": "Backports the Beta 1.8 building blocks to Beta 1.7.3.",
-  "license": "All Rights Reserved",
+  "license": "GPL-3.0-only",
   "environment": "*",
   "entrypoints": {
     "gcapi3": [
-      "dev.larpest.blocks.BlocksConfig"
+      "com.firstbober.larpcraft.blocks.BlocksConfig"
     ],
     "stationapi:event_bus": [
-      "dev.larpest.blocks.BlocksFeature"
+      "com.firstbober.larpcraft.blocks.BlocksFeature"
     ],
     "stationapi:event_bus_client": [
-      "dev.larpest.blocks.client.BlocksClient"
+      "com.firstbober.larpcraft.blocks.client.BlocksClient"
     ]
   },
   "mixins": [
-    "larpest-blocks.mixins.json"
+    "larpcraft-blocks.mixins.json"
   ],
   "depends": {
     "fabricloader": "*",
@@ -26,6 +26,6 @@
     "java": ">=17",
     "stationapi": "*",
     "gcapi3": "*",
-    "larpest": ">=0.1.0"
+    "larpcraft": ">=0.1.0"
   }
 }

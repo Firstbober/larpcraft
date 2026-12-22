@@ -6,7 +6,7 @@ loader = "0.19.5"
 stationapi = "2.0.0-alpha.6.5"
 gcapi = "3.2.5"
 modmenu = "1.1.1"
-larpestVersion = "0.1.0"
+larpcraftVersion = "0.1.0"
 
 # --- Toolchain ---
 fabricLoom = "1.17.20"

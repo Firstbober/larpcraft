@@ -1,9 +1,9 @@
 plugins {
-    id("dev.larpest.mod")
+    id("com.firstbober.larpcraft.mod")
 }
 
-larpestMod {
-    modId = "larpest-food"
+larpcraftMod {
+    modId = "larpcraft-food"
 }
 
 // A content jar: it builds on core only and reaches sibling jars at runtime through registry lookups.

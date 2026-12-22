@@ -1,9 +1,9 @@
 plugins {
-    id("dev.larpest.mod")
+    id("com.firstbober.larpcraft.mod")
 }
 
-larpestMod {
-    modId = "larpest-hunger"
+larpcraftMod {
+    modId = "larpcraft-hunger"
 }
 
 // Sibling modules are consumed through their `namedElements` configuration: the dev jar with the named

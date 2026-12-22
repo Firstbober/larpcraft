@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "larpcraft-blocks:block/stone_bricks"
+    }
+  }
+}

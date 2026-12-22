@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
-  "id": "larpest-structures",
+  "id": "larpcraft-structures",
   "version": "${version}",
-  "name": "Larpest Structures",
+  "name": "Larpcraft Structures",
   "description": "Generates abandoned mineshafts and villages in Beta 1.7.3.",
-  "license": "All Rights Reserved",
+  "license": "GPL-3.0-only",
   "environment": "*",
   "entrypoints": {
     "stationapi:event_bus": [
-      "dev.larpest.structures.StructuresFeature"
+      "com.firstbober.larpcraft.structures.StructuresFeature"
     ],
     "gcapi3": [
-      "dev.larpest.structures.StructuresConfig"
+      "com.firstbober.larpcraft.structures.StructuresConfig"
     ]
   },
   "mixins": [
-    "larpest-structures.mixins.json"
+    "larpcraft-structures.mixins.json"
   ],
   "depends": {
     "fabricloader": "*",
     "minecraft": "1.0.0-beta.7.3",
     "java": ">=17",
     "stationapi": "*",
-    "larpest": ">=0.1.0",
+    "larpcraft": ">=0.1.0",
     "gcapi3": "*"
   }
 }

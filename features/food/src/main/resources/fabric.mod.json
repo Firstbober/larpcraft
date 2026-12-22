@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "id": "larpest-food",
+  "id": "larpcraft-food",
   "version": "${version}",
-  "name": "Larpest Food",
+  "name": "Larpcraft Food",
   "description": "Backports the Beta 1.8 foods to Beta 1.7.3.",
-  "license": "All Rights Reserved",
+  "license": "GPL-3.0-only",
   "environment": "*",
   "entrypoints": {
     "gcapi3": [
-      "dev.larpest.food.FoodConfig"
+      "com.firstbober.larpcraft.food.FoodConfig"
     ],
     "stationapi:event_bus": [
-      "dev.larpest.food.FoodFeature"
+      "com.firstbober.larpcraft.food.FoodFeature"
     ],
     "stationapi:event_bus_client": [
-      "dev.larpest.food.client.FoodClient"
+      "com.firstbober.larpcraft.food.client.FoodClient"
     ]
   },
   "mixins": [
-    "larpest-food.mixins.json"
+    "larpcraft-food.mixins.json"
   ],
   "depends": {
     "fabricloader": "*",
@@ -26,6 +26,6 @@
     "java": ">=17",
     "stationapi": "*",
     "gcapi3": "*",
-    "larpest": ">=0.1.0"
+    "larpcraft": ">=0.1.0"
   }
 }
