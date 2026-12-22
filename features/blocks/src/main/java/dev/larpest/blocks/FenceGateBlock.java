@@ -1,5 +1,6 @@
 package dev.larpest.blocks;
 
+import dev.larpest.core.block.BlockStates;
 import dev.larpest.core.block.MetaBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -113,7 +114,7 @@ public class FenceGateBlock extends Block implements MetaBlock {
 
     @Override
     public boolean onUse(World world, int x, int y, int z, PlayerEntity player) {
-        world.setBlockMeta(x, y, z, world.getBlockMeta(x, y, z) ^ 4);
+        BlockStates.setMeta(world, x, y, z, this, world.getBlockMeta(x, y, z) ^ 4);
         world.worldEvent(player, 1003, x, y, z, 0);
         return true;
     }
@@ -125,7 +126,7 @@ public class FenceGateBlock extends Block implements MetaBlock {
     @Override
     public void onPlaced(World world, int x, int y, int z, int direction) {
         boolean spanX = direction == 2 || direction == 3;
-        world.setBlockMeta(x, y, z, spanX ? 0 : 1);
+        BlockStates.setMeta(world, x, y, z, this, spanX ? 0 : 1);
     }
 
     @Override

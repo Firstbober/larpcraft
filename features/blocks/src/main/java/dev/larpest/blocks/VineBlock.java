@@ -1,5 +1,7 @@
 package dev.larpest.blocks;
 
+import dev.larpest.core.block.BlockStates;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.util.hit.HitResult;
@@ -73,7 +75,7 @@ public class VineBlock extends Block implements Climbable {
             case 5 -> world.shouldSuffocate(x - 1, y, z) ? 5 : 0;
             default -> 0;
         };
-        world.setBlockMeta(x, y, z, meta);
+        BlockStates.setMeta(world, x, y, z, this, meta);
     }
 
     @Override

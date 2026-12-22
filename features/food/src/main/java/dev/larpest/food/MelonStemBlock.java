@@ -1,5 +1,6 @@
 package dev.larpest.food;
 
+import dev.larpest.core.block.BlockStates;
 import dev.larpest.core.block.MetaBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.CropBlock;
@@ -86,7 +87,7 @@ public class MelonStemBlock extends CropBlock implements MetaBlock {
         if (age >= MelonStem.ATTACHED || world.getLightLevel(x, y + 1, z) < 9) return;
         if (random.nextInt(MelonStem.growthDenominator(growthSpeed(world, x, y, z))) != 0) return;
         if (age < MelonStem.MAX_AGE) {
-            world.setBlockMeta(x, y, z, age + 1);
+            BlockStates.setMeta(world, x, y, z, this, age + 1);
             return;
         }
         int direction = MelonStem.direction(random);
@@ -95,7 +96,7 @@ public class MelonStemBlock extends CropBlock implements MetaBlock {
         Block melon = FoodFeature.melon;
         if (melon == null || !world.isAir(fruitX, y, fruitZ) || !holdsFruit(world.getBlockId(fruitX, y - 1, fruitZ))) return;
         world.setBlock(fruitX, y, fruitZ, melon.id, 0);
-        world.setBlockMeta(x, y, z, MelonStem.ATTACHED);
+        BlockStates.setMeta(world, x, y, z, this, MelonStem.ATTACHED);
     }
 
     /** A fruited stem goes back to age 7 once no melon is horizontal to it: 26.4.1 {@code AttachedStemBlock#updateShape}. */
@@ -104,7 +105,7 @@ public class MelonStemBlock extends CropBlock implements MetaBlock {
         super.neighborUpdate(world, x, y, z, id);
         if (world.getBlockId(x, y, z) == this.id && world.getBlockMeta(x, y, z) == MelonStem.ATTACHED
             && !hasFruit(world, x, y, z)) {
-            world.setBlockMeta(x, y, z, MelonStem.MAX_AGE);
+            BlockStates.setMeta(world, x, y, z, this, MelonStem.MAX_AGE);
         }
     }
 

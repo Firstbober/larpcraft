@@ -1,5 +1,6 @@
 package dev.larpest.blocks;
 
+import dev.larpest.core.block.BlockStates;
 import dev.larpest.core.block.MetaBlock;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -82,14 +83,14 @@ public class PaneBlock extends TranslucentBlock implements MetaBlock {
     /** Refreshes the connection bits on placement and whenever a neighbour changes; server side only. */
     @Override
     public void onPlaced(World world, int x, int y, int z, int direction) {
-        if (!world.isRemote) world.setBlockMeta(x, y, z, connections(world, x, y, z, id));
+        if (!world.isRemote) BlockStates.setMeta(world, x, y, z, this, connections(world, x, y, z, id));
     }
 
     @Override
     public void neighborUpdate(World world, int x, int y, int z, int id) {
         if (!world.isRemote) {
             int connections = connections(world, x, y, z, this.id);
-            if (connections != world.getBlockMeta(x, y, z)) world.setBlockMeta(x, y, z, connections);
+            if (connections != world.getBlockMeta(x, y, z)) BlockStates.setMeta(world, x, y, z, this, connections);
         }
         super.neighborUpdate(world, x, y, z, id);
     }

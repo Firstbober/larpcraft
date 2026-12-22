@@ -1,6 +1,7 @@
 package dev.larpest.core.block;
 
 import net.minecraft.block.Block;
+import net.minecraft.world.World;
 import net.modificationstation.stationapi.api.block.BlockState;
 
 /**
@@ -23,5 +24,17 @@ public final class BlockStates {
     /** The metadata a state stores: the {@link MetaBlock}'s own encoding, else 0. */
     public static int metaFor(BlockState state) {
         return state.getBlock() instanceof MetaBlock metaBlock ? metaBlock.metaFromState(state) : 0;
+    }
+
+    /**
+     * Changes metadata in place and publishes the update. Beta's {@code World#setBlockMeta} decides
+     * whether to publish using the low byte of the block ID, which aliases unrelated blocks after flattening.
+     * Keep the metadata setter's client prediction and rollback instead of replacing the block state.
+     */
+    public static void setMeta(World world, int x, int y, int z, Block block, int meta) {
+        if (world.setBlockMetaWithoutNotifyingNeighbors(x, y, z, meta)) {
+            world.blockUpdateEvent(x, y, z);
+            world.notifyNeighbors(x, y, z, block.id);
+        }
     }
 }
