@@ -594,7 +594,7 @@ public final class CreativeGameplaySmoke {
         } else {
             SmokeChecks.LOGGER.error("LARPEST-CREATIVE-SMOKE: FAIL {} metrics={}", FAILURES, METRICS);
         }
-        if (Features.isLoaded("larpest-b18-blocks")) {
+        if (Features.isLoaded("larpest-blocks")) {
             // The content scenario runs last; its verdict carries this run's exit status.
             BlocksGameplaySmoke.start(client, !passed);
             return;

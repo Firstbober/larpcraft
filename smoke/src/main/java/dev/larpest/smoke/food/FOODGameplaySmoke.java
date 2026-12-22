@@ -1,6 +1,6 @@
 package dev.larpest.smoke.food;
 
-import dev.larpest.b18food.B18Food;
+import dev.larpest.food.FoodFeature;
 import dev.larpest.core.Features;
 import dev.larpest.smoke.SmokeChecks;
 import dev.larpest.smoke.client.SmokeWorld;
@@ -34,7 +34,7 @@ import java.util.Map;
  */
 @Environment(EnvType.CLIENT)
 public final class FOODGameplaySmoke {
-    private static final String MOD_ID = "larpest-b18-food";
+    private static final String MOD_ID = "larpest-food";
     private static final String WORLD_DIR = "larpest-food-smoke";
     private static final long SEED = 20261221L;
     private static final long TIMEOUT_MS = 120_000L;
@@ -84,7 +84,7 @@ public final class FOODGameplaySmoke {
         deadline = System.currentTimeMillis() + TIMEOUT_MS;
         METRICS.put("priorScenarioFailed", precedingScenarioFailed);
         METRICS.put("hungerLoaded", Features.isLoaded("larpest-hunger"));
-        METRICS.put("blocksLoaded", Features.isLoaded("larpest-b18-blocks"));
+        METRICS.put("blocksLoaded", Features.isLoaded("larpest-blocks"));
         started(true);
         // Alone, this scenario opens its own world; after another gameplay scenario it reuses the open one.
         if (client.world == null) SmokeWorld.startSingleplayer(client, WORLD_DIR, "Larpest Food Smoke", SEED);
@@ -133,8 +133,8 @@ public final class FOODGameplaySmoke {
         // Full daylight: a stem grows only under raw light 9 at the block above it.
         world.setTime(6000L);
         for (int i = 0; i < player.inventory.main.length; i++) player.inventory.main[i] = null;
-        melon = Features.isLoaded("larpest-b18-blocks")
-            ? BlockRegistry.INSTANCE.get(Identifier.of("larpest-b18-blocks:melon")) : null;
+        melon = Features.isLoaded("larpest-blocks")
+            ? BlockRegistry.INSTANCE.get(Identifier.of("larpest-blocks:melon")) : null;
         FoodStemChecks.buildSite(world, baseX, baseZ, floorY);
         List<Check> list = new ArrayList<>();
         list.add(new Check("names", NO_SETUP, (client, player2, tick) -> checkNames()));
@@ -155,7 +155,7 @@ public final class FOODGameplaySmoke {
         list.add(new Check("recipes", NO_SETUP, (client, player2, tick) -> FoodCookingChecks.checkRecipes(melon)));
         list.add(new Check("mobDrops", NO_SETUP, (client, player2, tick) -> checkMobDrops(world, baseX, baseZ, floorY)));
         if (Features.isLoaded("larpest-hunger")) {
-            for (Item food : B18Food.FOODS) list.add(FoodEatingChecks.eat(food));
+            for (Item food : FoodFeature.FOODS) list.add(FoodEatingChecks.eat(food));
         } else {
             list.add(new Check("inertFoods", NO_SETUP, (client, player2, tick) -> checkInertFoods(player2)));
         }
@@ -184,10 +184,10 @@ public final class FOODGameplaySmoke {
         int feathers = 0;
         int fleshFromChickens = 0;
         for (int i = 0; i < 12; i++) {
-            int zombieDrops = kill(world, new ZombieEntity(world), baseX + 4, floorY + 1, baseZ + 6, B18Food.rottenFlesh.id, Item.FEATHER.id);
+            int zombieDrops = kill(world, new ZombieEntity(world), baseX + 4, floorY + 1, baseZ + 6, FoodFeature.rottenFlesh.id, Item.FEATHER.id);
             flesh += zombieDrops & 0xFFFF;
             feathersFromZombies += zombieDrops >>> 16;
-            int chickenDrops = kill(world, new ChickenEntity(world), baseX + 6, floorY + 1, baseZ + 6, B18Food.rottenFlesh.id, Item.FEATHER.id);
+            int chickenDrops = kill(world, new ChickenEntity(world), baseX + 6, floorY + 1, baseZ + 6, FoodFeature.rottenFlesh.id, Item.FEATHER.id);
             fleshFromChickens += chickenDrops & 0xFFFF;
             feathers += chickenDrops >>> 16;
         }
@@ -226,7 +226,7 @@ public final class FOODGameplaySmoke {
     /** Without {@code larpest-hunger} every right-click on a food changes nothing. */
     private static boolean checkInertFoods(ClientPlayerEntity player) {
         boolean passed = true;
-        for (Item food : B18Food.FOODS) {
+        for (Item food : FoodFeature.FOODS) {
             ItemStack stack = new ItemStack(food, 3);
             player.inventory.main[player.inventory.selectedSlot] = stack;
             player.health = 10;
@@ -251,7 +251,7 @@ public final class FOODGameplaySmoke {
             return true;
         }
         boolean catalog = true;
-        for (Item item : B18Food.ITEMS) catalog &= catalogContains(item.id);
+        for (Item item : FoodFeature.ITEMS) catalog &= catalogContains(item.id);
         boolean picked = false;
         try {
             Class<?> pickBlock = Class.forName("dev.larpest.creative.PickBlock");
@@ -259,8 +259,8 @@ public final class FOODGameplaySmoke {
             Method pick = pickBlock.getMethod("pick", net.minecraft.entity.player.PlayerEntity.class, int.class, int.class);
             int itemId = (Integer) target.invoke(null, player, world, stem[0], stem[1], stem[2]);
             // The creative scenario leaves the player in survival, where pick block selects a stack already held.
-            player.inventory.main[0] = new net.minecraft.item.ItemStack(B18Food.melonSeeds.id, 1, 0);
-            picked = itemId == B18Food.melonSeeds.id && (Boolean) pick.invoke(null, player, itemId, 0)
+            player.inventory.main[0] = new net.minecraft.item.ItemStack(FoodFeature.melonSeeds.id, 1, 0);
+            picked = itemId == FoodFeature.melonSeeds.id && (Boolean) pick.invoke(null, player, itemId, 0)
                 && player.inventory.selectedSlot == 0
                 && player.inventory.main[0] != null && player.inventory.main[0].itemId == itemId;
         } catch (ReflectiveOperationException exception) {
@@ -326,7 +326,7 @@ public final class FOODGameplaySmoke {
         }
         // The next loaded content scenario runs next (biomes opens a world of its own); the last verdict carries
         // this run's exit status.
-        dev.larpest.smoke.client.ScenarioChain.next(client, "larpest-b18-food", !passed);
+        dev.larpest.smoke.client.ScenarioChain.next(client, "larpest-food", !passed);
     }
 
     interface Setup {

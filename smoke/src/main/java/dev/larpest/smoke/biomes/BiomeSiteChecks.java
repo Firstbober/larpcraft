@@ -1,8 +1,8 @@
 package dev.larpest.smoke.biomes;
 
-import dev.larpest.b18biomes.B18Biomes;
-import dev.larpest.b18biomes.BiomeFixture;
-import dev.larpest.b18biomes.BiomeKind;
+import dev.larpest.biomes.BiomesFeature;
+import dev.larpest.biomes.BiomeFixture;
+import dev.larpest.biomes.BiomeKind;
 import net.minecraft.block.Block;
 import net.minecraft.world.World;
 
@@ -71,7 +71,7 @@ public final class BiomeSiteChecks {
                 }
             }
             case MUSHROOM_FIELDS -> {
-                if (world.getBlockId(x, DOME_CREST, z) != B18Biomes.mycelium.id) {
+                if (world.getBlockId(x, DOME_CREST, z) != BiomesFeature.mycelium.id) {
                     failures.add("the dome crest at " + x + "," + DOME_CREST + "," + z + " is " + name(world, x, DOME_CREST, z));
                 }
                 for (int y = DOME_CREST - 1; y >= DOME_CREST - 3; y--) {
@@ -96,7 +96,7 @@ public final class BiomeSiteChecks {
         if (firstFreeY != expectedFirstFreeY) {
             failures.add("the untouched column's first free y at " + x + "," + z + " is " + firstFreeY + ", not " + expectedFirstFreeY);
         }
-        if (world.getBlockId(x, 64, z) == B18Biomes.mycelium.id) failures.add("the untouched column at " + x + ",64," + z + " grew mycelium");
+        if (world.getBlockId(x, 64, z) == BiomesFeature.mycelium.id) failures.add("the untouched column at " + x + ",64," + z + " grew mycelium");
         return failures;
     }
 
@@ -128,6 +128,6 @@ public final class BiomeSiteChecks {
         int id = world.getBlockId(x, y, z);
         return id == 0 ? "air" : id == Block.WATER.id ? "water" : id == Block.ICE.id ? "ice" : id == Block.GRAVEL.id ? "gravel"
             : id == Block.DIRT.id ? "dirt" : id == Block.STONE.id ? "stone" : id == Block.GRASS_BLOCK.id ? "grass"
-            : id == B18Biomes.mycelium.id ? "mycelium" : "id " + id;
+            : id == BiomesFeature.mycelium.id ? "mycelium" : "id " + id;
     }
 }

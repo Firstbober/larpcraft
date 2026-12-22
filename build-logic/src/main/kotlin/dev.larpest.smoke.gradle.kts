@@ -31,7 +31,7 @@ val features = providers.larpestFeatures()
 val expectedModules = features.map { list -> (listOf("larpest") + list.map { "larpest-$it" }).joinToString(",") }
 // The smoke harness plays a scenario for each of these jars and names their classes even in subsets that leave
 // them off the runtime classpath. A jar with its own smoke scenario joins this list.
-val scenarioJars = setOf("sprint", "hunger", "creative", "b18-blocks", "b18-food", "b18-biomes", "b18-mobs", "b18-structures")
+val scenarioJars = setOf("sprint", "hunger", "creative", "blocks", "food", "biomes", "mobs", "structures")
 val gameplayEnabled = features.map { selected -> selected.any(scenarioJars::contains).toString() }
 val smokeFood = providers.gradleProperty("larpest.smokeFood")
     .map { value ->

@@ -1,10 +1,10 @@
 package dev.larpest.smoke.mobs;
 
-import dev.larpest.b18mobs.B18Mobs;
-import dev.larpest.b18mobs.entity.CaveSpiderEntity;
-import dev.larpest.b18mobs.entity.EnderPearlEntity;
-import dev.larpest.b18mobs.entity.EndermanEntity;
-import dev.larpest.b18mobs.entity.SilverfishEntity;
+import dev.larpest.mobs.MobsFeature;
+import dev.larpest.mobs.entity.CaveSpiderEntity;
+import dev.larpest.mobs.entity.EnderPearlEntity;
+import dev.larpest.mobs.entity.EndermanEntity;
+import dev.larpest.mobs.entity.SilverfishEntity;
 import dev.larpest.smoke.SmokeChecks;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -164,7 +164,7 @@ public final class MOBSMultiplayerServerSmoke {
     }
 
     private static <T extends Entity> T create(MinecraftServer server, World world, String path, Class<T> type, double x, double y, double z) {
-        String identifier = B18Mobs.MOD_ID + ":" + path;
+        String identifier = MobsFeature.MOD_ID + ":" + path;
         Entity entity = EntityRegistry.create(identifier, world);
         if (entity == null || !type.isInstance(entity)) {
             fail(server, "EntityRegistry did not create " + identifier + " as " + type.getSimpleName());

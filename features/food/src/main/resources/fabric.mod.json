@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "larpest-food",
+  "version": "${version}",
+  "name": "Larpest Beta 1.8 Food",
+  "description": "Backports the Beta 1.8 foods to Beta 1.7.3.",
+  "license": "All Rights Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "stationapi:event_bus": [
+      "dev.larpest.food.FoodFeature"
+    ],
+    "stationapi:event_bus_client": [
+      "dev.larpest.food.client.FoodClient"
+    ]
+  },
+  "mixins": [
+    "larpest-food.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "*",
+    "minecraft": "1.0.0-beta.7.3",
+    "java": ">=17",
+    "stationapi": "*",
+    "larpest": ">=0.1.0"
+  }
+}

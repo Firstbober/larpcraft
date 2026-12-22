@@ -1,0 +1,36 @@
+package dev.larpest.blocks.client;
+
+import dev.larpest.blocks.BlocksFeature;
+import dev.larpest.blocks.MelonBlock;
+import net.mine_diver.unsafeevents.listener.EventListener;
+import net.minecraft.block.Block;
+import net.modificationstation.stationapi.api.client.event.texture.TextureRegisterEvent;
+import net.modificationstation.stationapi.api.client.texture.atlas.Atlases;
+import net.modificationstation.stationapi.api.util.Identifier;
+
+/**
+ * Binds one atlas sprite to every block of this jar that owns a texture. The sprites are stitched by
+ * StationAPI's block atlas source from {@code assets/larpest-blocks/stationapi/textures/block/};
+ * {@code Block#textureId} is only that sprite's index in the atlas, so it is written here, while the atlas
+ * is being stitched. Stairs and slabs take their base block's sprite and are not listed.
+ */
+public final class BlocksClient {
+    public BlocksClient() {
+    }
+
+    @EventListener
+    public static void registerTextures(TextureRegisterEvent event) {
+        var terrain = Atlases.getTerrain();
+        BlocksFeature.TEXTURES.forEach((block, path) -> {
+            if (block instanceof MelonBlock melon) {
+                melon.setTextures(
+                    terrain.addTexture(Identifier.of(BlocksFeature.MOD_ID + ":block/melon_side")).index,
+                    terrain.addTexture(Identifier.of(BlocksFeature.MOD_ID + ":block/melon_top")).index);
+            } else {
+                block.textureId = terrain.addTexture(Identifier.of(BlocksFeature.MOD_ID + ":block/" + path)).index;
+            }
+        });
+        // 26.4.1's glass pane item is the glass texture; the pane's world model uses the same sprite.
+        BlocksFeature.glassPane.textureId = Block.GLASS.textureId;
+    }
+}

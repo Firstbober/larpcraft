@@ -1,7 +1,7 @@
 package dev.larpest.smoke.biomes;
 
-import dev.larpest.b18biomes.B18Biomes;
-import dev.larpest.b18biomes.BiomeFixture;
+import dev.larpest.biomes.BiomesFeature;
+import dev.larpest.biomes.BiomeFixture;
 import dev.larpest.smoke.SmokeChecks;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -77,7 +77,7 @@ public final class BIOMESMultiplayerServerSmoke {
                     fail("the fixture at " + coords() + " is too dark to spread: light " + world.getLightLevel(baseX, FIXTURE_Y + 1, baseZ));
                     return;
                 }
-                B18Biomes.mycelium.onTick(world, baseX, FIXTURE_Y, baseZ, SPREAD_RANDOM);
+                BiomesFeature.mycelium.onTick(world, baseX, FIXTURE_Y, baseZ, SPREAD_RANDOM);
                 if (spread(world)) {
                     cover(world);
                     next(Phase.DEATH);
@@ -86,7 +86,7 @@ public final class BIOMESMultiplayerServerSmoke {
                 }
             }
             case DEATH -> {
-                B18Biomes.mycelium.onTick(world, baseX, FIXTURE_Y, baseZ, DEATH_RANDOM);
+                BiomesFeature.mycelium.onTick(world, baseX, FIXTURE_Y, baseZ, DEATH_RANDOM);
                 if (world.getBlockId(baseX, FIXTURE_Y, baseZ) == Block.DIRT.id) {
                     if (!dropsDirt()) {
                         fail("mycelium did not drop dirt at " + coords());
@@ -134,7 +134,7 @@ public final class BIOMESMultiplayerServerSmoke {
                 world.setBlock(baseX + dx, FIXTURE_Y, baseZ + dz, Block.DIRT.id, 0);
             }
         }
-        world.setBlock(baseX, FIXTURE_Y, baseZ, B18Biomes.mycelium.id, 0);
+        world.setBlock(baseX, FIXTURE_Y, baseZ, BiomesFeature.mycelium.id, 0);
         world.setBlock(baseX, FIXTURE_Y + 1, baseZ, Block.TORCH.id, 0);
         refreshFixtureLight(world);
         int light = world.getLightLevel(baseX, FIXTURE_Y + 1, baseZ);
@@ -167,7 +167,7 @@ public final class BIOMESMultiplayerServerSmoke {
     private static boolean spread(World world) {
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
-                if ((dx != 0 || dz != 0) && world.getBlockId(baseX + dx, FIXTURE_Y, baseZ + dz) == B18Biomes.mycelium.id) {
+                if ((dx != 0 || dz != 0) && world.getBlockId(baseX + dx, FIXTURE_Y, baseZ + dz) == BiomesFeature.mycelium.id) {
                     spreadTicks = phaseTicks;
                     return true;
                 }
@@ -190,7 +190,7 @@ public final class BIOMESMultiplayerServerSmoke {
     }
 
     private static boolean dropsDirt() {
-        return B18Biomes.mycelium.getDroppedItemId(0, new Random(7L)) == Block.DIRT.id;
+        return BiomesFeature.mycelium.getDroppedItemId(0, new Random(7L)) == Block.DIRT.id;
     }
 
     private static String coords() {

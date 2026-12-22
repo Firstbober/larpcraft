@@ -57,12 +57,12 @@ abstract class MinecraftServerSmokeMixin {
         List<String> failures = SmokeChecks.failures();
         failures.addAll(ContentChecks.failures());
         // The structures jar proves its own generation here: present with the blocks jar, absent without it.
-        if (Features.isLoaded("larpest-b18-structures")) {
+        if (Features.isLoaded("larpest-structures")) {
             try {
                 failures.addAll(dev.larpest.smoke.structures.STRUCTURESMultiplayerServerSmoke.serverChecks((MinecraftServer) (Object) this));
             } catch (RuntimeException exception) {
                 // A check that throws must fail the run, not leave the runner waiting for a verdict.
-                failures.add("larpest-b18-structures: server checks threw " + exception);
+                failures.add("larpest-structures: server checks threw " + exception);
             }
         }
         if (!failures.isEmpty()) {
@@ -84,10 +84,10 @@ abstract class MinecraftServerSmokeMixin {
         boolean hunger = Features.isInitialized("larpest-hunger");
         boolean sprint = Features.isInitialized("larpest-sprint");
         boolean creative = Features.isLoaded("larpest-creative");
-        boolean blocks = Features.isLoaded("larpest-b18-blocks");
+        boolean blocks = Features.isLoaded("larpest-blocks");
         if (!hunger && !sprint && !creative && !blocks) {
             // Nothing would ever stop the server, so fail now instead of waiting for a client that cannot pass.
-            SmokeChecks.LOGGER.error("LARPEST-MULTIPLAYER-SMOKE: SERVER FAIL no multiplayer scenario is installed: select larpest-sprint, larpest-hunger, larpest-creative, or larpest-b18-blocks");
+            SmokeChecks.LOGGER.error("LARPEST-MULTIPLAYER-SMOKE: SERVER FAIL no multiplayer scenario is installed: select larpest-sprint, larpest-hunger, larpest-creative, or larpest-blocks");
             Runtime.getRuntime().halt(1);
         }
         if (creative) {
@@ -111,11 +111,11 @@ abstract class MinecraftServerSmokeMixin {
     @Unique
     private static void larpest$scenarioTick(String scenario, MinecraftServer server) {
         switch (scenario) {
-            case "b18-blocks" -> BlocksMultiplayerServerSmoke.serverTick(server);
-            case "b18-food" -> dev.larpest.smoke.food.FOODMultiplayerServerSmoke.serverTick(server);
-            case "b18-biomes" -> dev.larpest.smoke.biomes.BIOMESMultiplayerServerSmoke.serverTick(server);
-            case "b18-mobs" -> dev.larpest.smoke.mobs.MOBSMultiplayerServerSmoke.serverTick(server);
-            case "b18-structures" -> dev.larpest.smoke.structures.STRUCTURESMultiplayerServerSmoke.serverTick(server);
+            case "blocks" -> BlocksMultiplayerServerSmoke.serverTick(server);
+            case "food" -> dev.larpest.smoke.food.FOODMultiplayerServerSmoke.serverTick(server);
+            case "biomes" -> dev.larpest.smoke.biomes.BIOMESMultiplayerServerSmoke.serverTick(server);
+            case "mobs" -> dev.larpest.smoke.mobs.MOBSMultiplayerServerSmoke.serverTick(server);
+            case "structures" -> dev.larpest.smoke.structures.STRUCTURESMultiplayerServerSmoke.serverTick(server);
             default -> { }
         }
     }

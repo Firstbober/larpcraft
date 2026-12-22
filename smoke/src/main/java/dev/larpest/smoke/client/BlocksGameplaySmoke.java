@@ -1,8 +1,8 @@
 package dev.larpest.smoke.client;
 
-import dev.larpest.b18blocks.B18Blocks;
-import dev.larpest.b18blocks.FenceGateBlock;
-import dev.larpest.b18blocks.PaneBlock;
+import dev.larpest.blocks.BlocksFeature;
+import dev.larpest.blocks.FenceGateBlock;
+import dev.larpest.blocks.PaneBlock;
 import dev.larpest.core.Features;
 import dev.larpest.core.block.BlockStates;
 import dev.larpest.smoke.SmokeChecks;
@@ -52,7 +52,7 @@ import java.util.Set;
  */
 @Environment(EnvType.CLIENT)
 public final class BlocksGameplaySmoke {
-    private static final String MOD_ID = "larpest-b18-blocks";
+    private static final String MOD_ID = "larpest-blocks";
     private static final String WORLD_DIR = "larpest-blocks-smoke";
     private static final long TIMEOUT_MS = 120_000L;
     private static final int RUNWAY_LENGTH = 16;
@@ -143,7 +143,7 @@ public final class BlocksGameplaySmoke {
         if (System.currentTimeMillis() - rowPlacedAt < FRAME_SETTLE_MS) return;
 
         checkStateBridge(world);
-        int[] gate = PLACED.get(B18Blocks.fenceGate);
+        int[] gate = PLACED.get(BlocksFeature.fenceGate);
         boolean gatePassed = toggleGate(world, player, gate, true);
         // The screenshot shows the pane with two arms and the open gate.
         METRICS.put("blocksScreenshot", SmokeWorld.screenshot(client));
@@ -179,11 +179,11 @@ public final class BlocksGameplaySmoke {
         if (!platformAndTeleport) fail("the stone runway or player teleport did not match the requested position");
 
         Block[] blocks = {
-            B18Blocks.stoneBricks, B18Blocks.mossyStoneBricks, B18Blocks.crackedStoneBricks,
-            B18Blocks.chiseledStoneBricks, B18Blocks.stoneBrickStairs, B18Blocks.brickStairs,
-            B18Blocks.stoneBrickSlab, B18Blocks.brickSlab, B18Blocks.ironBars, B18Blocks.glassPane,
-            B18Blocks.fenceGate, B18Blocks.vine, B18Blocks.melon, B18Blocks.redMushroomBlock,
-            B18Blocks.brownMushroomBlock, B18Blocks.mushroomStem
+            BlocksFeature.stoneBricks, BlocksFeature.mossyStoneBricks, BlocksFeature.crackedStoneBricks,
+            BlocksFeature.chiseledStoneBricks, BlocksFeature.stoneBrickStairs, BlocksFeature.brickStairs,
+            BlocksFeature.stoneBrickSlab, BlocksFeature.brickSlab, BlocksFeature.ironBars, BlocksFeature.glassPane,
+            BlocksFeature.fenceGate, BlocksFeature.vine, BlocksFeature.melon, BlocksFeature.redMushroomBlock,
+            BlocksFeature.brownMushroomBlock, BlocksFeature.mushroomStem
         };
         boolean rowPlaced = true;
         int offset = 0;
@@ -197,12 +197,12 @@ public final class BlocksGameplaySmoke {
             }
             int x = baseX - 8 + offset++;
             // A vine needs a wall: meta 2 hangs on the block at +z, and without one a neighbour change pops it off.
-            int meta = block == B18Blocks.vine ? 2 : 0;
-            if (block == B18Blocks.vine) world.setBlock(x, y, rowZ + 1, Block.STONE.id);
+            int meta = block == BlocksFeature.vine ? 2 : 0;
+            if (block == BlocksFeature.vine) world.setBlock(x, y, rowZ + 1, Block.STONE.id);
             world.setBlock(x, y, rowZ, block.id, meta);
             PLACED.putIfAbsent(block, new int[]{x, y, rowZ});
             rowPlaced &= isAt(world, x, y, rowZ, block, meta);
-            if (block == B18Blocks.stoneBrickSlab || block == B18Blocks.brickSlab) {
+            if (block == BlocksFeature.stoneBrickSlab || block == BlocksFeature.brickSlab) {
                 int topX = baseX - 8 + offset++;
                 world.setBlock(topX, y, rowZ, block.id, 1);
                 rowPlaced &= isAt(world, topX, y, rowZ, block, 1);
@@ -226,9 +226,9 @@ public final class BlocksGameplaySmoke {
                 wrong.add(name(block) + " -> " + state + " id=" + world.getBlockId(pos[0], pos[1], pos[2]) + " meta=" + meta);
             }
         });
-        int[] pane = PLACED.get(B18Blocks.glassPane);
+        int[] pane = PLACED.get(BlocksFeature.glassPane);
         joinedPane = new int[]{pane[0], pane[1], pane[2] - 1};
-        world.setBlock(joinedPane[0], joinedPane[1], joinedPane[2], B18Blocks.glassPane.id, 0);
+        world.setBlock(joinedPane[0], joinedPane[1], joinedPane[2], BlocksFeature.glassPane.id, 0);
         BlockState south = world.getBlockState(pane[0], pane[1], pane[2]);
         BlockState north = world.getBlockState(joinedPane[0], joinedPane[1], joinedPane[2]);
         boolean panePassed = south.get(PaneBlock.NORTH) && !south.get(PaneBlock.EAST) && !south.get(PaneBlock.SOUTH)
@@ -244,7 +244,7 @@ public final class BlocksGameplaySmoke {
 
     /** Toggles the gate onto the {@code open} side and checks metadata, state, model and collision shape. */
     private static boolean toggleGate(World world, ClientPlayerEntity player, int[] pos, boolean open) {
-        if (!(B18Blocks.fenceGate instanceof FenceGateBlock gate)) return false;
+        if (!(BlocksFeature.fenceGate instanceof FenceGateBlock gate)) return false;
         int x = pos[0];
         int y = pos[1];
         int z = pos[2];
@@ -265,8 +265,8 @@ public final class BlocksGameplaySmoke {
         BakedModelManager manager = StationRenderAPI.getBakedModelManager();
         BlockModels models = manager.getBlockModels();
         BakedModel missing = manager.getMissingModel();
-        Set<Block> legacy = Set.of(B18Blocks.stoneBrickStairs, B18Blocks.brickStairs,
-            B18Blocks.stoneBrickSlab, B18Blocks.brickSlab, B18Blocks.vine);
+        Set<Block> legacy = Set.of(BlocksFeature.stoneBrickStairs, BlocksFeature.brickStairs,
+            BlocksFeature.stoneBrickSlab, BlocksFeature.brickSlab, BlocksFeature.vine);
         List<String> wrong = new ArrayList<>();
         Map<String, String> report = new LinkedHashMap<>();
         PLACED.forEach((block, pos) -> {
@@ -289,7 +289,7 @@ public final class BlocksGameplaySmoke {
             }
         });
         SmokeChecks.LOGGER.info("LARPEST-BLOCKS-MODELS: {}", report);
-        int[] pane = PLACED.get(B18Blocks.glassPane);
+        int[] pane = PLACED.get(BlocksFeature.glassPane);
         BlockState connected = world.getBlockState(pane[0], pane[1], pane[2]);
         BakedModel paneModel = models.getModel(connected);
         BlockState alone = connected.with(PaneBlock.NORTH, false);
@@ -313,15 +313,15 @@ public final class BlocksGameplaySmoke {
     }
 
     private static void checkDrops(World world) {
-        int capDrops = B18Blocks.redMushroomBlock.getDroppedItemCount(new Random(81L));
-        int paneDrops = B18Blocks.glassPane.getDroppedItemCount(new Random(82L));
-        int melonDrops = B18Blocks.melon.getDroppedItemCount(new Random(83L));
-        int stemDrops = B18Blocks.mushroomStem.getDroppedItemCount(new Random(84L));
+        int capDrops = BlocksFeature.redMushroomBlock.getDroppedItemCount(new Random(81L));
+        int paneDrops = BlocksFeature.glassPane.getDroppedItemCount(new Random(82L));
+        int melonDrops = BlocksFeature.melon.getDroppedItemCount(new Random(83L));
+        int stemDrops = BlocksFeature.mushroomStem.getDroppedItemCount(new Random(84L));
         int y = floorY + 1;
         int z = baseZ + 2;
-        boolean capBroken = breakAt(world, baseX - 1, y, z, B18Blocks.redMushroomBlock);
-        boolean paneBroken = breakAt(world, baseX, y, z, B18Blocks.glassPane);
-        boolean melonBroken = breakAt(world, baseX + 1, y, z, B18Blocks.melon);
+        boolean capBroken = breakAt(world, baseX - 1, y, z, BlocksFeature.redMushroomBlock);
+        boolean paneBroken = breakAt(world, baseX, y, z, BlocksFeature.glassPane);
+        boolean melonBroken = breakAt(world, baseX + 1, y, z, BlocksFeature.melon);
         boolean passed = capDrops >= 0 && capDrops <= 2 && paneDrops == 0 && melonDrops == 0
             && stemDrops == 0 && capBroken && paneBroken && melonBroken;
         METRICS.put("redCapDropCount", capDrops);
@@ -351,14 +351,14 @@ public final class BlocksGameplaySmoke {
         boolean catalogIcons = false;
         boolean picked = false;
         if (loaded) {
-            for (Block block : B18Blocks.BLOCKS) catalog &= creativeCatalogContains(block.asItem().id);
+            for (Block block : BlocksFeature.BLOCKS) catalog &= creativeCatalogContains(block.asItem().id);
             List<String> missingIcons = missingCreativeCatalogIcons();
             catalogIcons = missingIcons.isEmpty();
             if (!catalogIcons) fail("creative catalog item icons used missing sprites: " + missingIcons);
             // Survival pick selects a stack already in the hotbar, so the item must resolve to that stack.
-            int stoneBricks = B18Blocks.stoneBricks.asItem().id;
+            int stoneBricks = BlocksFeature.stoneBricks.asItem().id;
             player.inventory.main[0] = new ItemStack(stoneBricks, 1, 0);
-            picked = pickBlock(player, PLACED.get(B18Blocks.stoneBricks))
+            picked = pickBlock(player, PLACED.get(BlocksFeature.stoneBricks))
                 && player.inventory.selectedSlot == 0 && player.inventory.main[0].itemId == stoneBricks;
             showCatalogAtEnd(client, player);
         }
@@ -375,7 +375,7 @@ public final class BlocksGameplaySmoke {
         BakedModelRenderer renderer = RendererAccess.INSTANCE.getRenderer().bakedModelRenderer();
         SpriteAtlasTexture atlas = StationRenderAPI.getBakedModelManager().getAtlas(Atlases.GAME_ATLAS_TEXTURE);
         List<String> missing = new ArrayList<>();
-        for (Block block : B18Blocks.BLOCKS) {
+        for (Block block : BlocksFeature.BLOCKS) {
             ItemStack stack = new ItemStack(block.asItem().id, 1, 0);
             BakedModel itemModel = renderer.getItemModels().getModel(stack);
             if (!(itemModel instanceof VanillaBakedModel)) {
@@ -488,6 +488,6 @@ public final class BlocksGameplaySmoke {
             SmokeChecks.LOGGER.error("LARPEST-BLOCKS-SMOKE: FAIL {} metrics={}", FAILURES, METRICS);
         }
         // The next loaded content scenario runs on the open world; the last verdict carries this run's exit status.
-        ScenarioChain.next(client, "larpest-b18-blocks", !passed);
+        ScenarioChain.next(client, "larpest-blocks", !passed);
     }
 }

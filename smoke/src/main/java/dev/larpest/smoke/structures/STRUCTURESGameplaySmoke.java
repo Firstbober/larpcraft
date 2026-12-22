@@ -1,7 +1,7 @@
 package dev.larpest.smoke.structures;
 
-import dev.larpest.b18structures.StructureFixture;
-import dev.larpest.b18structures.Structures;
+import dev.larpest.structures.StructureFixture;
+import dev.larpest.structures.Structures;
 import dev.larpest.smoke.SmokeChecks;
 import dev.larpest.smoke.client.SmokeWorld;
 import net.fabricmc.api.EnvType;
@@ -61,7 +61,7 @@ public final class STRUCTURESGameplaySmoke {
         ClientPlayerEntity player = client.player;
         if (world == null || player == null) return;
         if (!Structures.active()) {
-            FAILURES.add("structures inactive at " + StructureSmoke.MINE + ": include b18-blocks");
+            FAILURES.add("structures inactive at " + StructureSmoke.MINE + ": include blocks");
             finish();
             return;
         }

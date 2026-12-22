@@ -1,0 +1,27 @@
+package dev.larpest.structures;
+
+import dev.larpest.core.Features;
+import net.modificationstation.stationapi.api.event.mod.InitEvent;
+import net.modificationstation.stationapi.api.event.world.gen.WorldGenEvent;
+import net.mine_diver.unsafeevents.listener.EventListener;
+
+/**
+ * Larpest Beta 1.8 Structures: abandoned mineshafts and villages, written after vanilla decoration of a chunk.
+ * The jar registers nothing of its own; every block is resolved at runtime, the two Beta 1.8 ones from
+ * {@code larpest-blocks}, without which the whole feature is absent.
+ */
+public final class StructuresFeature {
+    public StructuresFeature() {
+    }
+
+    @EventListener
+    public static void init(InitEvent event) {
+        Features.markInitialized(Structures.MOD_ID);
+    }
+
+    /** The only injection point: one event per decorated chunk on the singleplayer client and the dedicated server. */
+    @EventListener
+    public static void decorate(WorldGenEvent.ChunkDecoration event) {
+        Structures.decorate(event);
+    }
+}

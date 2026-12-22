@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "larpest-structures",
+  "version": "${version}",
+  "name": "Larpest Beta 1.8 Structures",
+  "description": "Generates abandoned mineshafts and villages in Beta 1.7.3.",
+  "license": "All Rights Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "stationapi:event_bus": [
+      "dev.larpest.structures.StructuresFeature"
+    ]
+  },
+  "mixins": [
+    "larpest-structures.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "*",
+    "minecraft": "1.0.0-beta.7.3",
+    "java": ">=17",
+    "stationapi": "*",
+    "larpest": ">=0.1.0"
+  }
+}

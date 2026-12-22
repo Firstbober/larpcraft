@@ -1,8 +1,8 @@
 package dev.larpest.smoke.food;
 
-import dev.larpest.b18food.B18Food;
-import dev.larpest.b18food.MelonStem;
-import dev.larpest.b18food.MelonStemBlock;
+import dev.larpest.food.FoodFeature;
+import dev.larpest.food.MelonStem;
+import dev.larpest.food.MelonStemBlock;
 import dev.larpest.core.Features;
 import dev.larpest.smoke.SmokeChecks;
 import net.fabricmc.api.EnvType;
@@ -129,7 +129,7 @@ public final class FOODMultiplayerServerSmoke {
             }
             case MELON -> {
                 if (!world.isAir(baseX + 2, RUNWAY_Y, baseZ + 2)) return;
-                slices = count(world, B18Food.melonSlice.id, baseX + 2, baseZ + 2);
+                slices = count(world, FoodFeature.melonSlice.id, baseX + 2, baseZ + 2);
                 melonItems = count(world, melon.asItem().id, baseX + 2, baseZ + 2);
                 if (slices < 3 || slices > 7 || melonItems != 0) {
                     fail("the melon at " + (baseX + 2) + ",100," + (baseZ + 2) + " dropped " + slices + " slices and " + melonItems + " blocks");
@@ -141,7 +141,7 @@ public final class FOODMultiplayerServerSmoke {
                 if (furnace == null) {
                     world.setBlock(baseX + 4, RUNWAY_Y, baseZ + 2, Block.FURNACE.id, 2);
                     furnace = (FurnaceBlockEntity) world.getBlockEntity(baseX + 4, RUNWAY_Y, baseZ + 2);
-                    furnace.setStack(0, new ItemStack(B18Food.rawBeef, 1));
+                    furnace.setStack(0, new ItemStack(FoodFeature.rawBeef, 1));
                     furnace.setStack(1, new ItemStack(Item.COAL, 1));
                 }
                 if (player.currentScreenHandler instanceof FurnaceScreenHandler) next(Phase.FURNACE_COOK);
@@ -156,7 +156,7 @@ public final class FOODMultiplayerServerSmoke {
                 }
                 ItemStack output = furnace.getStack(2);
                 if (output != null) {
-                    if (output.itemId != B18Food.cookedBeef.id || output.count != 1 || furnace.getStack(0) != null) {
+                    if (output.itemId != FoodFeature.cookedBeef.id || output.count != 1 || furnace.getStack(0) != null) {
                         fail("the furnace at " + (baseX + 4) + ",100," + (baseZ + 2) + " cooked " + output.itemId + " x" + output.count);
                         return;
                     }
@@ -173,7 +173,7 @@ public final class FOODMultiplayerServerSmoke {
                 }
             }
             case ZOMBIES -> {
-                int[] drops = kill(world, new ZombieEntity(world), baseX, baseZ + 3, B18Food.rottenFlesh.id, Item.FEATHER.id);
+                int[] drops = kill(world, new ZombieEntity(world), baseX, baseZ + 3, FoodFeature.rottenFlesh.id, Item.FEATHER.id);
                 ZOMBIE_COUNTS.add(drops[0]);
                 zombieFeathers += drops[1];
                 kills++;
@@ -188,7 +188,7 @@ public final class FOODMultiplayerServerSmoke {
                 next(Phase.CHICKENS);
             }
             case CHICKENS -> {
-                int[] drops = kill(world, new ChickenEntity(world), baseX + 3, baseZ + 3, Item.FEATHER.id, B18Food.rottenFlesh.id);
+                int[] drops = kill(world, new ChickenEntity(world), baseX + 3, baseZ + 3, Item.FEATHER.id, FoodFeature.rottenFlesh.id);
                 CHICKEN_COUNTS.add(drops[0]);
                 chickenFlesh += drops[1];
                 kills++;
@@ -222,18 +222,18 @@ public final class FOODMultiplayerServerSmoke {
         // Noon: the stem grows only under raw light 9 at the block above it.
         world.setTime(6000L);
         world.setBlock(baseX, RUNWAY_Y - 1, baseZ + 2, Block.FARMLAND.id, 0);
-        melon = Features.isLoaded("larpest-b18-blocks")
-            ? BlockRegistry.INSTANCE.get(Identifier.of("larpest-b18-blocks:melon")) : null;
+        melon = Features.isLoaded("larpest-blocks")
+            ? BlockRegistry.INSTANCE.get(Identifier.of("larpest-blocks:melon")) : null;
         for (int i = 0; i < player.inventory.main.length; i++) player.inventory.main[i] = null;
         for (int i = 0; i < player.inventory.armor.length; i++) player.inventory.armor[i] = null;
         player.inventory.selectedSlot = 0;
-        player.inventory.main[0] = new ItemStack(B18Food.melonSeeds, 4);
+        player.inventory.main[0] = new ItemStack(FoodFeature.melonSeeds, 4);
         player.networkHandler.teleport(baseX + 0.5, RUNWAY_Y, baseZ + 0.5, 0.0F, 10.0F);
     }
 
     /** Grows the stem through its own random tick until it reaches the age, which must land. */
     private static void grow(World world, int age) {
-        MelonStemBlock stem = B18Food.melonStem;
+        MelonStemBlock stem = FoodFeature.melonStem;
         int ticks = 0;
         while (world.getBlockMeta(baseX, RUNWAY_Y, baseZ + 2) < age && ticks < GROW_TICK_LIMIT) {
             stem.onTick(world, baseX, RUNWAY_Y, baseZ + 2, RANDOM);
@@ -270,7 +270,7 @@ public final class FOODMultiplayerServerSmoke {
     }
 
     private static boolean isStem(World world, int age) {
-        return world.getBlockId(baseX, RUNWAY_Y, baseZ + 2) == B18Food.melonStem.id
+        return world.getBlockId(baseX, RUNWAY_Y, baseZ + 2) == FoodFeature.melonStem.id
             && world.getBlockMeta(baseX, RUNWAY_Y, baseZ + 2) == age;
     }
 

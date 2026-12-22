@@ -1,6 +1,6 @@
 package dev.larpest.smoke.structures;
 
-import dev.larpest.b18structures.StructureFixture;
+import dev.larpest.structures.StructureFixture;
 import dev.larpest.core.Features;
 import dev.larpest.smoke.SmokeChecks;
 import net.fabricmc.api.EnvType;
@@ -39,7 +39,7 @@ public final class STRUCTURESMultiplayerServerSmoke {
         metrics.put("seed", world.getSeed());
         if (world.getSeed() != StructureFixture.SEED) {
             failures.add("seed " + world.getSeed() + " is not fixture seed 0 for " + StructureSmoke.MINE);
-        } else if (!Features.isLoaded("larpest-b18-blocks") || !Features.isLoaded("larpest-b18-structures")) {
+        } else if (!Features.isLoaded("larpest-blocks") || !Features.isLoaded("larpest-structures")) {
             failures.addAll(StructureSmoke.checkAbsent(world, metrics));
             metrics.put("active", false);
         } else {
@@ -89,7 +89,7 @@ public final class STRUCTURESMultiplayerServerSmoke {
         if (world.getSeed() != StructureFixture.SEED) { fail("expected fresh level-seed=0, got " + world.getSeed()); return; }
         if (player == null) return;
         StructureSmoke.loadSite(world, site);
-        if (!StructureSmoke.hasMineSupport(world, site)) { fail("server mineshaft did not decorate; include b18-blocks"); return; }
+        if (!StructureSmoke.hasMineSupport(world, site)) { fail("server mineshaft did not decorate; include blocks"); return; }
         var spawn = world.getSpawnPos();
         if (Math.max(Math.abs(site.centerX() - spawn.x), Math.abs(site.centerZ() - spawn.z)) < 17) {
             fail("fixture too close to spawn " + spawn.x + "," + spawn.z);

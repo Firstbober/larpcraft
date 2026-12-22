@@ -1,8 +1,8 @@
 package dev.larpest.smoke.food;
 
-import dev.larpest.b18food.B18Food;
-import dev.larpest.b18food.MelonStem;
-import dev.larpest.b18food.MelonStemBlock;
+import dev.larpest.food.FoodFeature;
+import dev.larpest.food.MelonStem;
+import dev.larpest.food.MelonStemBlock;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
@@ -46,7 +46,7 @@ final class FoodStemChecks {
     static void buildSite(World world, int baseX, int baseZ, int floorY) {
         int z = rowZ(baseZ);
         int y = floorY + 1;
-        MelonStemBlock stem = B18Food.melonStem;
+        MelonStemBlock stem = FoodFeature.melonStem;
         world.setBlock(baseX, floorY, z, Block.FARMLAND.id, 0);
         world.setBlock(baseX, floorY, z - 1, Block.FARMLAND.id, 0);
         world.setBlock(baseX, floorY, z + 1, Block.DIRT.id, 0);
@@ -79,8 +79,8 @@ final class FoodStemChecks {
     static boolean seeds(PlayerEntity player, World world, int baseX, int baseZ, int floorY) {
         int y = floorY + 1;
         int z = rowZ(baseZ);
-        MelonStemBlock stem = B18Food.melonStem;
-        ItemStack seeds = new ItemStack(B18Food.melonSeeds, 3);
+        MelonStemBlock stem = FoodFeature.melonStem;
+        ItemStack seeds = new ItemStack(FoodFeature.melonSeeds, 3);
         boolean planted = seeds.useOnBlock(player, world, baseX, floorY, z, 1)
             && isStem(world, baseX, y, z, 0) && seeds.count == 2;
         world.setBlock(baseX, y, z, 0);
@@ -109,7 +109,7 @@ final class FoodStemChecks {
     static boolean grow(World world, int baseX, int baseZ, int floorY) {
         int y = floorY + 1;
         int z = rowZ(baseZ);
-        MelonStemBlock stem = B18Food.melonStem;
+        MelonStemBlock stem = FoodFeature.melonStem;
         world.setBlock(baseX, floorY, z, Block.FARMLAND.id, 0);
         world.setBlock(baseX, y, z, stem.id, 0);
         int light = world.getLightLevel(baseX, y + 1, z);
@@ -139,7 +139,7 @@ final class FoodStemChecks {
     static boolean fruit(World world, int baseX, int baseZ, int floorY, Block melon) {
         int y = floorY + 1;
         int z = rowZ(baseZ);
-        MelonStemBlock stem = B18Food.melonStem;
+        MelonStemBlock stem = FoodFeature.melonStem;
         Random random = new Random(11L);
         int x = baseX;
         if (melon == null) {
@@ -149,7 +149,7 @@ final class FoodStemChecks {
             boolean passed = age == MelonStem.MAX_AGE && free;
             FOODGameplaySmoke.metric("stemWithoutMelonAge", age);
             FOODGameplaySmoke.metric("stemWithoutMelonStays7", passed);
-            if (!passed) FOODGameplaySmoke.fail("without larpest-b18-blocks the stem at x=" + x + " y=" + y + " z=" + z + " changed: age=" + age + " neighboursFree=" + free);
+            if (!passed) FOODGameplaySmoke.fail("without larpest-blocks the stem at x=" + x + " y=" + y + " z=" + z + " changed: age=" + age + " neighboursFree=" + free);
             return true;
         }
 
@@ -201,9 +201,9 @@ final class FoodStemChecks {
     static boolean drops(World world, int baseX, int baseZ, int floorY) {
         int y = floorY + 1;
         int z = rowZ(baseZ);
-        MelonStemBlock stem = B18Food.melonStem;
+        MelonStemBlock stem = FoodFeature.melonStem;
         int x = baseX - 8;
-        int seeds = B18Food.melonSeeds.id;
+        int seeds = FoodFeature.melonSeeds.id;
         List<Integer> counts = new ArrayList<>();
         for (int age = 0; age <= MelonStem.ATTACHED; age++) {
             world.setBlock(x, y, z, stem.id, age);
@@ -222,7 +222,7 @@ final class FoodStemChecks {
     static void breakStems(World world, int baseX, int baseZ, int floorY) {
         int y = floorY + 1;
         int z = rowZ(baseZ);
-        world.setBlock(baseX - 4, y, z, B18Food.melonStem.id, 3);
+        world.setBlock(baseX - 4, y, z, FoodFeature.melonStem.id, 3);
     }
 
     /** A stem without farmland breaks on its next tick; a sealed one breaks once the light has settled below 8. */
@@ -231,8 +231,8 @@ final class FoodStemChecks {
         int z = rowZ(baseZ);
         int bareX = baseX - 4;
         int darkX = baseX + 8;
-        int seeds = B18Food.melonSeeds.id;
-        MelonStemBlock stem = B18Food.melonStem;
+        int seeds = FoodFeature.melonSeeds.id;
+        MelonStemBlock stem = FoodFeature.melonStem;
         stem.onTick(world, bareX, y, z, new Random(13L));
         boolean bareBroken = world.isAir(bareX, y, z);
         int bareDrops = FOODGameplaySmoke.countDrops(world, seeds, bareX, y, z);
@@ -263,7 +263,7 @@ final class FoodStemChecks {
 
     static void placePickBlockStem(World world, int baseX, int baseZ, int floorY) {
         int[] stem = pickBlockStem(baseX, baseZ, floorY);
-        world.setBlock(stem[0], stem[1], stem[2], B18Food.melonStem.id, 2);
+        world.setBlock(stem[0], stem[1], stem[2], FoodFeature.melonStem.id, 2);
     }
 
     private static int drive(World world, MelonStemBlock stem, int x, int y, int z, Random random, int ticks) {
@@ -272,7 +272,7 @@ final class FoodStemChecks {
     }
 
     private static boolean isStem(World world, int x, int y, int z, int age) {
-        return world.getBlockId(x, y, z) == B18Food.melonStem.id && world.getBlockMeta(x, y, z) == age;
+        return world.getBlockId(x, y, z) == FoodFeature.melonStem.id && world.getBlockMeta(x, y, z) == age;
     }
 
     private static boolean allAir(World world, int x, int y, int z) {

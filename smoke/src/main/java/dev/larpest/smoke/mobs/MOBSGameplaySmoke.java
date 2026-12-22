@@ -1,12 +1,12 @@
 package dev.larpest.smoke.mobs;
 
-import dev.larpest.b18mobs.B18Mobs;
-import dev.larpest.b18mobs.EndermanRules;
-import dev.larpest.b18mobs.block.InfestedBlock;
-import dev.larpest.b18mobs.entity.CaveSpiderEntity;
-import dev.larpest.b18mobs.entity.EnderPearlEntity;
-import dev.larpest.b18mobs.entity.EndermanEntity;
-import dev.larpest.b18mobs.entity.SilverfishEntity;
+import dev.larpest.mobs.MobsFeature;
+import dev.larpest.mobs.EndermanRules;
+import dev.larpest.mobs.block.InfestedBlock;
+import dev.larpest.mobs.entity.CaveSpiderEntity;
+import dev.larpest.mobs.entity.EnderPearlEntity;
+import dev.larpest.mobs.entity.EndermanEntity;
+import dev.larpest.mobs.entity.SilverfishEntity;
 import dev.larpest.core.Features;
 import dev.larpest.smoke.SmokeChecks;
 import dev.larpest.smoke.client.SmokeWorld;
@@ -32,7 +32,7 @@ import java.util.Map;
 /** Singleplayer checks for registry creation, enderman behaviour, mob drops, infested blocks and pearl use. */
 @Environment(EnvType.CLIENT)
 public final class MOBSGameplaySmoke {
-    private static final String MOD_ID = "larpest-b18-mobs";
+    private static final String MOD_ID = "larpest-mobs";
     private static final String WORLD_DIR = "larpest-mobs-smoke";
     private static final long SEED = 20261221L;
     private static final long TIMEOUT_MS = 120_000L;
@@ -269,10 +269,10 @@ public final class MOBSGameplaySmoke {
 
         enderman.setPosition(baseX + 0.5, floorY + 1.0, baseZ + 12.5);
         enderman.setCarriedBlock(Block.DIRT.id);
-        int pearlDropsBefore = countItems(world, B18Mobs.enderPearl.id, enderman.x, enderman.y, enderman.z, 3.0);
+        int pearlDropsBefore = countItems(world, MobsFeature.enderPearl.id, enderman.x, enderman.y, enderman.z, 3.0);
         int dirtDropsBefore = countItems(world, Block.DIRT.id, enderman.x, enderman.y, enderman.z, 3.0);
         enderman.damage(null, 1000);
-        int pearlDrops = countItems(world, B18Mobs.enderPearl.id, enderman.x, enderman.y, enderman.z, 3.0) - pearlDropsBefore;
+        int pearlDrops = countItems(world, MobsFeature.enderPearl.id, enderman.x, enderman.y, enderman.z, 3.0) - pearlDropsBefore;
         int dirtDrops = countItems(world, Block.DIRT.id, enderman.x, enderman.y, enderman.z, 3.0) - dirtDropsBefore;
         check("enderman dropped " + pearlDrops + " pearls instead of 0-1", pearlDrops >= 0 && pearlDrops <= 1);
         check("enderman did not drop its carried dirt", dirtDrops == 1);
@@ -441,10 +441,10 @@ public final class MOBSGameplaySmoke {
         if (!merged) fail("silverfish merge did not occur within 600 ticks");
         player.setPositionAndAngles(baseX + 0.5, floorY + 1 + player.standingEyeHeight + 0.1, baseZ + 0.5, 0.0F, 0.0F);
         player.health = 1000;
-        ItemStack stack = new ItemStack(B18Mobs.enderPearl, 1);
+        ItemStack stack = new ItemStack(MobsFeature.enderPearl, 1);
         pearlHealthBefore = player.health;
         pearlStartZ = player.z;
-        B18Mobs.enderPearl.use(stack, world, player);
+        MobsFeature.enderPearl.use(stack, world, player);
         check("pearl item did not consume one pearl", stack.count == 0);
         pearl = findPearl(world, player);
         check("pearl item did not spawn a tracked pearl", pearl != null);
@@ -604,6 +604,6 @@ public final class MOBSGameplaySmoke {
             SmokeChecks.LOGGER.error("LARPEST-MOBS-SMOKE: FAIL {} metrics={}", FAILURES, METRICS);
         }
         // The next loaded content scenario runs next; the last verdict carries this run's exit status.
-        dev.larpest.smoke.client.ScenarioChain.next(game, "larpest-b18-mobs", !passed);
+        dev.larpest.smoke.client.ScenarioChain.next(game, "larpest-mobs", !passed);
     }
 }

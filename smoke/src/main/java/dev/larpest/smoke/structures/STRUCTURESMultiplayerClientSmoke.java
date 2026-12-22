@@ -1,6 +1,6 @@
 package dev.larpest.smoke.structures;
 
-import dev.larpest.b18structures.StructureFixture;
+import dev.larpest.structures.StructureFixture;
 import dev.larpest.smoke.SmokeChecks;
 import dev.larpest.smoke.client.SmokeWorld;
 import net.fabricmc.api.EnvType;

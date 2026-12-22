@@ -1,7 +1,0 @@
-{
-  "schema": 1,
-  "assets": [
-    { "path": "assets/larpest-b18-biomes/stationapi/textures/block/mycelium_top.png", "origin": "mojang", "status": "placeholder", "source": "26.4.1:assets/minecraft/textures/block/mycelium_top.png" },
-    { "path": "assets/larpest-b18-biomes/stationapi/textures/block/mycelium_side.png", "origin": "mojang", "status": "placeholder", "source": "26.4.1:assets/minecraft/textures/block/mycelium_side.png" }
-  ]
-}

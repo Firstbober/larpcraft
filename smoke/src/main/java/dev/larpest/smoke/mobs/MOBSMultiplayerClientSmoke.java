@@ -1,10 +1,10 @@
 package dev.larpest.smoke.mobs;
 
-import dev.larpest.b18mobs.B18Mobs;
-import dev.larpest.b18mobs.entity.CaveSpiderEntity;
-import dev.larpest.b18mobs.entity.EnderPearlEntity;
-import dev.larpest.b18mobs.entity.EndermanEntity;
-import dev.larpest.b18mobs.entity.SilverfishEntity;
+import dev.larpest.mobs.MobsFeature;
+import dev.larpest.mobs.entity.CaveSpiderEntity;
+import dev.larpest.mobs.entity.EnderPearlEntity;
+import dev.larpest.mobs.entity.EndermanEntity;
+import dev.larpest.mobs.entity.SilverfishEntity;
 import dev.larpest.smoke.SmokeChecks;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -82,10 +82,10 @@ public final class MOBSMultiplayerClientSmoke {
                 return;
             }
             METRICS.put("clientEntityRegistry", "mobs+pearl=registered");
-            boolean endermanHandler = MobHandlerRegistry.INSTANCE.get(B18Mobs.ENDERMAN) != null;
-            boolean spiderHandler = MobHandlerRegistry.INSTANCE.get(B18Mobs.CAVE_SPIDER) != null;
-            boolean silverfishHandler = MobHandlerRegistry.INSTANCE.get(B18Mobs.SILVERFISH) != null;
-            boolean pearlHandler = EntityHandlerRegistry.INSTANCE.get(B18Mobs.ENDER_PEARL) != null;
+            boolean endermanHandler = MobHandlerRegistry.INSTANCE.get(MobsFeature.ENDERMAN) != null;
+            boolean spiderHandler = MobHandlerRegistry.INSTANCE.get(MobsFeature.CAVE_SPIDER) != null;
+            boolean silverfishHandler = MobHandlerRegistry.INSTANCE.get(MobsFeature.SILVERFISH) != null;
+            boolean pearlHandler = EntityHandlerRegistry.INSTANCE.get(MobsFeature.ENDER_PEARL) != null;
             METRICS.put("clientEntityHandlers", "enderman=" + endermanHandler + ",caveSpider=" + spiderHandler
                 + ",silverfish=" + silverfishHandler + ",pearl=" + pearlHandler);
             if (!endermanHandler || !spiderHandler || !silverfishHandler || !pearlHandler) {
@@ -185,7 +185,7 @@ public final class MOBSMultiplayerClientSmoke {
 
     private static void checkId(String path, Entity entity, String expected) {
         String identifier = EntityRegistry.getId(entity);
-        check("entity type was " + identifier + " instead of " + expected, (B18Mobs.MOD_ID + ":" + expected).equals(identifier));
+        check("entity type was " + identifier + " instead of " + expected, (MobsFeature.MOD_ID + ":" + expected).equals(identifier));
         METRICS.put(path + "RegistryId", identifier);
     }
 

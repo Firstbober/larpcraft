@@ -18,31 +18,31 @@ GAMEPLAY = {
     'sprint': 'LARPEST-GAMEPLAY-SMOKE: PASS',
     'hunger': 'LARPEST-HUNGER-SMOKE: PASS',
     'creative': 'LARPEST-CREATIVE-SMOKE: PASS',
-    'b18-blocks': 'LARPEST-BLOCKS-SMOKE: PASS',
-    'b18-food': 'LARPEST-FOOD-SMOKE: PASS',
-    'b18-biomes': 'LARPEST-BIOMES-SMOKE: PASS',
-    'b18-mobs': 'LARPEST-MOBS-SMOKE: PASS',
-    'b18-structures': 'LARPEST-STRUCTURES-SMOKE: PASS',
+    'blocks': 'LARPEST-BLOCKS-SMOKE: PASS',
+    'food': 'LARPEST-FOOD-SMOKE: PASS',
+    'biomes': 'LARPEST-BIOMES-SMOKE: PASS',
+    'mobs': 'LARPEST-MOBS-SMOKE: PASS',
+    'structures': 'LARPEST-STRUCTURES-SMOKE: PASS',
 }
 LEGACY_LOOPBACK = ('sprint', 'hunger', 'creative')
 # The other jars' loopback scenarios run one pair each; these are the companion jars each one can use.
 LOOPBACK_COMPANIONS = {
-    'b18-food': ['b18-blocks'],
-    'b18-blocks': [],
-    'b18-biomes': [],
-    'b18-mobs': ['b18-blocks'],
-    'b18-structures': ['b18-blocks', 'b18-mobs', 'b18-food'],
+    'food': ['blocks'],
+    'blocks': [],
+    'biomes': [],
+    'mobs': ['blocks'],
+    'structures': ['blocks', 'mobs', 'food'],
 }
 # A loopback run expects '<prefix>: <SERVER|CLIENT> OK' on each side for every selected jar, in chain order.
 LOOPBACK = {
     'sprint': 'LARPEST-MULTIPLAYER-SMOKE',
     'hunger': 'LARPEST-HUNGER-SMOKE',
     'creative': 'LARPEST-CREATIVE-SMOKE',
-    'b18-blocks': 'LARPEST-BLOCKS-MULTIPLAYER',
-    'b18-food': 'LARPEST-FOOD-MULTIPLAYER',
-    'b18-biomes': 'LARPEST-BIOMES-MULTIPLAYER',
-    'b18-mobs': 'LARPEST-MOBS-MULTIPLAYER',
-    'b18-structures': 'LARPEST-STRUCTURES-MULTIPLAYER',
+    'blocks': 'LARPEST-BLOCKS-MULTIPLAYER',
+    'food': 'LARPEST-FOOD-MULTIPLAYER',
+    'biomes': 'LARPEST-BIOMES-MULTIPLAYER',
+    'mobs': 'LARPEST-MOBS-MULTIPLAYER',
+    'structures': 'LARPEST-STRUCTURES-MULTIPLAYER',
 }
 VERDICT = re.compile(r'\bLARPEST-[A-Z]+(?:-[A-Z]+)*: (?:(?:SERVER|CLIENT) )?(?:OK|PASS|FAIL|TIMEOUT)\b')
 TERMINAL_ERROR = re.compile(r'\b(?:java\.lang\.)?NoClassDefFoundError\b|\bMixinApplyError\b')
@@ -136,7 +136,7 @@ async def run_pair(root, mode, features, scenario_name):
         server = root / 'server'
         server.mkdir()
         # The structures fixture is laid out for seed 0; the file's own seed (1) serves every other run.
-        world_seed = 0 if 'b18-structures' in (features if features is not None else GAMEPLAY) else 1
+        world_seed = 0 if 'structures' in (features if features is not None else GAMEPLAY) else 1
         seed = Path('smoke/run/server.properties').read_text()
         (server / 'server.properties').write_text(seed + f'\nserver-ip=127.0.0.1\nserver-port={port}\nlevel-seed={world_seed}\n')
         if pair:
@@ -174,7 +174,7 @@ async def run_pair(root, mode, features, scenario_name):
                 expected.add(f'{LOOPBACK[scenario_name]}: {side.upper()} OK')
         elif client:
             expected.update(GAMEPLAY[feature] for feature in selected if feature in GAMEPLAY)
-        if not client and 'b18-structures' in selected:
+        if not client and 'structures' in selected:
             expected.add('LARPEST-STRUCTURES-SERVER: OK')
         await drive(cmd, env, root / f'{side}.log', expected, ready)
 

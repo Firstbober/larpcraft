@@ -1,6 +1,6 @@
 package dev.larpest.smoke.food;
 
-import dev.larpest.b18food.B18Food;
+import dev.larpest.food.FoodFeature;
 import dev.larpest.core.Features;
 import dev.larpest.smoke.SmokeChecks;
 import net.fabricmc.api.EnvType;
@@ -104,8 +104,8 @@ public final class FOODMultiplayerClientSmoke {
             baseX = spawnX + 32;
             baseZ = spawnZ;
             positioned = true;
-            melon = Features.isLoaded("larpest-b18-blocks")
-                ? BlockRegistry.INSTANCE.get(Identifier.of("larpest-b18-blocks:melon")) : null;
+            melon = Features.isLoaded("larpest-blocks")
+                ? BlockRegistry.INSTANCE.get(Identifier.of("larpest-blocks:melon")) : null;
             if (client.world.getBlockId(baseX, RUNWAY_Y - 1, baseZ + 2) != Block.FARMLAND.id) return;
             phase(Phase.PLANT);
             return;
@@ -143,7 +143,7 @@ public final class FOODMultiplayerClientSmoke {
                 if (furnace != Block.FURNACE.id && furnace != Block.LIT_FURNACE.id) return;
                 if (player.currentScreenHandler instanceof FurnaceScreenHandler handler) {
                     if (furnaceSlot(handler, 0) != null) {
-                        rawSeen = rawSeen || furnaceSlot(handler, 0).itemId == B18Food.rawBeef.id;
+                        rawSeen = rawSeen || furnaceSlot(handler, 0).itemId == FoodFeature.rawBeef.id;
                         phase(Phase.COOK);
                     }
                 } else {
@@ -157,8 +157,8 @@ public final class FOODMultiplayerClientSmoke {
                 }
                 ItemStack input = furnaceSlot(handler, 0);
                 ItemStack output = furnaceSlot(handler, 2);
-                if (input != null && input.itemId == B18Food.rawBeef.id) rawSeen = true;
-                if (input == null && output != null && output.itemId == B18Food.cookedBeef.id && output.count == 1) steakSeen = true;
+                if (input != null && input.itemId == FoodFeature.rawBeef.id) rawSeen = true;
+                if (input == null && output != null && output.itemId == FoodFeature.cookedBeef.id && output.count == 1) steakSeen = true;
                 if (rawSeen && steakSeen) phase(Phase.CLOSE);
             }
             case CLOSE -> {
@@ -179,7 +179,7 @@ public final class FOODMultiplayerClientSmoke {
 
     /** Records the stem's metadata as it changes and every item entity that appears around the three drop sites. */
     private static void observe(World world) {
-        if (at(world, baseX, B18Food.melonStem.id)) {
+        if (at(world, baseX, FoodFeature.melonStem.id)) {
             int age = world.getBlockMeta(baseX, RUNWAY_Y, baseZ + 2);
             if (STEM_AGES.isEmpty() || lastAge() != age) STEM_AGES.add(age);
         }
@@ -187,14 +187,14 @@ public final class FOODMultiplayerClientSmoke {
             if (!(entity instanceof ItemEntity item) || item.dead || item.stack == null) continue;
             int id = item.stack.itemId;
             if (near(item, baseX + 2, baseZ + 2)) {
-                if (id == B18Food.melonSlice.id) SLICES.add(item.id);
+                if (id == FoodFeature.melonSlice.id) SLICES.add(item.id);
                 if (melon != null && id == melon.asItem().id) MELON_BLOCKS.add(item.id);
             } else if (near(item, baseX, baseZ + 3)) {
-                if (id == B18Food.rottenFlesh.id) FLESH.add(item.id);
+                if (id == FoodFeature.rottenFlesh.id) FLESH.add(item.id);
                 if (id == Item.FEATHER.id) ZOMBIE_FEATHERS.add(item.id);
             } else if (near(item, baseX + 3, baseZ + 3)) {
                 if (id == Item.FEATHER.id) CHICKEN_FEATHERS.add(item.id);
-                if (id == B18Food.rottenFlesh.id) CHICKEN_FLESH.add(item.id);
+                if (id == FoodFeature.rottenFlesh.id) CHICKEN_FLESH.add(item.id);
             }
         }
     }
@@ -225,7 +225,7 @@ public final class FOODMultiplayerClientSmoke {
 
     private static boolean holdsSeeds(ClientPlayerEntity player) {
         ItemStack hand = player.getHand();
-        return hand != null && hand.itemId == B18Food.melonSeeds.id && hand.count > 0;
+        return hand != null && hand.itemId == FoodFeature.melonSeeds.id && hand.count > 0;
     }
 
     private static void phase(Phase next) {

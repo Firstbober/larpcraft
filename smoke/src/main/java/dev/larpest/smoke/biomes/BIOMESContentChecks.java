@@ -1,8 +1,8 @@
 package dev.larpest.smoke.biomes;
 
-import dev.larpest.b18biomes.B18Biomes;
-import dev.larpest.b18biomes.BiomeFixture;
-import dev.larpest.b18biomes.BiomeOverlay;
+import dev.larpest.biomes.BiomesFeature;
+import dev.larpest.biomes.BiomeFixture;
+import dev.larpest.biomes.BiomeOverlay;
 import dev.larpest.core.Features;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
@@ -17,13 +17,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Registration and resolution checks for {@code larpest-b18-biomes}: the mycelium block and its item resolve
+ * Registration and resolution checks for {@code larpest-biomes}: the mycelium block and its item resolve
  * by identifier, the seven biomes exist with their precipitation, and the overworld source gives every
  * recorded column its recorded biome.
  */
 public final class BIOMESContentChecks {
-    private static final String MOD = "larpest-b18-biomes";
-    private static final Identifier MYCELIUM = Identifier.of(MOD + ":" + B18Biomes.MYCELIUM_PATH);
+    private static final String MOD = "larpest-biomes";
+    private static final Identifier MYCELIUM = Identifier.of(MOD + ":" + BiomesFeature.MYCELIUM_PATH);
 
     private BIOMESContentChecks() {
     }
@@ -41,13 +41,13 @@ public final class BIOMESContentChecks {
             else if (item.id <= 1023) failures.add(MYCELIUM + " took vanilla item id " + item.id);
             if (block.getHardness() != 0.6F) failures.add(MYCELIUM + " hardness " + block.getHardness() + " is not 0.6");
         }
-        failures.addAll(biomeFailures(B18Biomes.ocean, "ocean", false));
-        failures.addAll(biomeFailures(B18Biomes.frozenOcean, "frozen_ocean", true));
-        failures.addAll(biomeFailures(B18Biomes.river, "river", false));
-        failures.addAll(biomeFailures(B18Biomes.frozenRiver, "frozen_river", true));
-        failures.addAll(biomeFailures(B18Biomes.swamp, "swamp", false));
-        failures.addAll(biomeFailures(B18Biomes.windsweptHills, "windswept_hills", false));
-        failures.addAll(biomeFailures(B18Biomes.mushroomFields, "mushroom_fields", false));
+        failures.addAll(biomeFailures(BiomesFeature.ocean, "ocean", false));
+        failures.addAll(biomeFailures(BiomesFeature.frozenOcean, "frozen_ocean", true));
+        failures.addAll(biomeFailures(BiomesFeature.river, "river", false));
+        failures.addAll(biomeFailures(BiomesFeature.frozenRiver, "frozen_river", true));
+        failures.addAll(biomeFailures(BiomesFeature.swamp, "swamp", false));
+        failures.addAll(biomeFailures(BiomesFeature.windsweptHills, "windswept_hills", false));
+        failures.addAll(biomeFailures(BiomesFeature.mushroomFields, "mushroom_fields", false));
         return failures;
     }
 
@@ -59,9 +59,9 @@ public final class BIOMESContentChecks {
             Biome biome = source.getBiome(site.x(), site.z());
             Biome expected = site.kind() == null ? null : BiomeOverlay.resolve(site.kind());
             if (expected == null) {
-                if (biome == B18Biomes.ocean || biome == B18Biomes.frozenOcean || biome == B18Biomes.river
-                    || biome == B18Biomes.frozenRiver || biome == B18Biomes.swamp || biome == B18Biomes.windsweptHills
-                    || biome == B18Biomes.mushroomFields) {
+                if (biome == BiomesFeature.ocean || biome == BiomesFeature.frozenOcean || biome == BiomesFeature.river
+                    || biome == BiomesFeature.frozenRiver || biome == BiomesFeature.swamp || biome == BiomesFeature.windsweptHills
+                    || biome == BiomesFeature.mushroomFields) {
                     failures.add("vanilla column " + site.x() + "," + site.z() + " took " + biome.name);
                 }
             } else if (biome != expected) {

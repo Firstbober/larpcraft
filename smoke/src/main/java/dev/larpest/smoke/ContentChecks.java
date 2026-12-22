@@ -17,10 +17,10 @@ import java.util.Set;
  * adds one method here; the dispatcher calls it after warm-up, when every registry event has run.
  */
 public final class ContentChecks {
-    private static final String BLOCKS_MOD = "larpest-b18-blocks";
+    private static final String BLOCKS_MOD = "larpest-blocks";
 
-    /** The block paths {@code larpest-b18-blocks} must have registered. */
-    private static final List<String> B18_BLOCKS = List.of(
+    /** The block paths {@code larpest-blocks} must have registered. */
+    private static final List<String> BLOCKS = List.of(
         "stone_bricks", "mossy_stone_bricks", "cracked_stone_bricks", "chiseled_stone_bricks",
         "stone_brick_stairs", "brick_stairs", "stone_brick_slab", "brick_slab",
         "iron_bars", "glass_pane", "oak_fence_gate", "vine",
@@ -41,10 +41,10 @@ public final class ContentChecks {
         List<String> failures = new ArrayList<>();
         if (Features.isInitialized(BLOCKS_MOD)) failures.addAll(blockFailures());
         // Each jar's own checks name its classes, so they are only linked when the jar is on the classpath.
-        if (Features.isLoaded("larpest-b18-food")) failures.addAll(dev.larpest.smoke.food.FOODContentChecks.failures());
-        if (Features.isLoaded("larpest-b18-biomes")) failures.addAll(dev.larpest.smoke.biomes.BIOMESContentChecks.failures());
-        if (Features.isLoaded("larpest-b18-mobs")) failures.addAll(dev.larpest.smoke.mobs.MOBSContentChecks.failures());
-        if (Features.isLoaded("larpest-b18-structures")) failures.addAll(dev.larpest.smoke.structures.STRUCTURESContentChecks.failures());
+        if (Features.isLoaded("larpest-food")) failures.addAll(dev.larpest.smoke.food.FOODContentChecks.failures());
+        if (Features.isLoaded("larpest-biomes")) failures.addAll(dev.larpest.smoke.biomes.BIOMESContentChecks.failures());
+        if (Features.isLoaded("larpest-mobs")) failures.addAll(dev.larpest.smoke.mobs.MOBSContentChecks.failures());
+        if (Features.isLoaded("larpest-structures")) failures.addAll(dev.larpest.smoke.structures.STRUCTURESContentChecks.failures());
         return failures;
     }
 
@@ -52,7 +52,7 @@ public final class ContentChecks {
         List<String> failures = new ArrayList<>();
         Set<Integer> blockIds = new HashSet<>();
         Set<Integer> itemIds = new HashSet<>();
-        for (String path : B18_BLOCKS) {
+        for (String path : BLOCKS) {
             Identifier id = Identifier.of(BLOCKS_MOD + ":" + path);
             Block block = BlockRegistry.INSTANCE.get(id);
             if (block == null) {

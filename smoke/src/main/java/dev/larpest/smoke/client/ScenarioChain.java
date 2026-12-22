@@ -15,7 +15,7 @@ import java.util.List;
 @Environment(EnvType.CLIENT)
 public final class ScenarioChain {
     private static final List<String> ORDER = List.of(
-        "larpest-b18-blocks", "larpest-b18-food", "larpest-b18-biomes", "larpest-b18-mobs", "larpest-b18-structures");
+        "larpest-blocks", "larpest-food", "larpest-biomes", "larpest-mobs", "larpest-structures");
 
     private ScenarioChain() {
     }
@@ -34,10 +34,10 @@ public final class ScenarioChain {
 
     private static void start(String feature, Minecraft client, boolean priorScenarioFailed) {
         switch (feature) {
-            case "larpest-b18-food" -> dev.larpest.smoke.food.FOODGameplaySmoke.start(client, priorScenarioFailed);
-            case "larpest-b18-biomes" -> dev.larpest.smoke.biomes.BIOMESGameplaySmoke.start(client, priorScenarioFailed);
-            case "larpest-b18-mobs" -> dev.larpest.smoke.mobs.MOBSGameplaySmoke.start(client, priorScenarioFailed);
-            case "larpest-b18-structures" -> dev.larpest.smoke.structures.STRUCTURESGameplaySmoke.start(client, priorScenarioFailed);
+            case "larpest-food" -> dev.larpest.smoke.food.FOODGameplaySmoke.start(client, priorScenarioFailed);
+            case "larpest-biomes" -> dev.larpest.smoke.biomes.BIOMESGameplaySmoke.start(client, priorScenarioFailed);
+            case "larpest-mobs" -> dev.larpest.smoke.mobs.MOBSGameplaySmoke.start(client, priorScenarioFailed);
+            case "larpest-structures" -> dev.larpest.smoke.structures.STRUCTURESGameplaySmoke.start(client, priorScenarioFailed);
             default -> throw new IllegalArgumentException(feature);
         }
     }

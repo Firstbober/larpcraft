@@ -1,8 +1,8 @@
 package dev.larpest.smoke;
 
-import dev.larpest.b18blocks.B18Blocks;
-import dev.larpest.b18blocks.FenceGateBlock;
-import dev.larpest.b18blocks.PaneBlock;
+import dev.larpest.blocks.BlocksFeature;
+import dev.larpest.blocks.FenceGateBlock;
+import dev.larpest.blocks.PaneBlock;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.block.Block;
@@ -42,14 +42,14 @@ public final class BlocksMultiplayerServerSmoke {
         if (++phaseTicks > phaseLimit) { fail("timed out in " + phase); return; }
         switch (phase) {
             case STAIRS -> {
-                if (!at(world, B18Blocks.stoneBrickStairs, 0)) return;
+                if (!at(world, BlocksFeature.stoneBrickStairs, 0)) return;
                 stairMeta = world.getBlockMeta(x(0), RUNWAY_Y, baseZ + 2);
                 if (stairMeta < 0 || stairMeta > 7) { fail("invalid stair meta=" + stairMeta); return; }
-                give(player, B18Blocks.glassPane, 2);
+                give(player, BlocksFeature.glassPane, 2);
                 next(Phase.PANES);
             }
             case PANES -> {
-                if (!at(world, B18Blocks.glassPane, 1) || !at(world, B18Blocks.glassPane, 2)) return;
+                if (!at(world, BlocksFeature.glassPane, 1) || !at(world, BlocksFeature.glassPane, 2)) return;
                 paneMeta1 = world.getBlockMeta(x(1), RUNWAY_Y, baseZ + 2);
                 paneMeta2 = world.getBlockMeta(x(2), RUNWAY_Y, baseZ + 2);
                 if (paneMeta1 != 2 || paneMeta2 != 8
@@ -58,11 +58,11 @@ public final class BlocksMultiplayerServerSmoke {
                     fail("pane connection meta mismatch " + paneMeta1 + "," + paneMeta2);
                     return;
                 }
-                give(player, B18Blocks.fenceGate, 1);
+                give(player, BlocksFeature.fenceGate, 1);
                 next(Phase.GATE);
             }
             case GATE -> {
-                if (!at(world, B18Blocks.fenceGate, 3)) return;
+                if (!at(world, BlocksFeature.fenceGate, 3)) return;
                 int meta = world.getBlockMeta(x(3), RUNWAY_Y, baseZ + 2);
                 var axis = FenceGateBlock.alongX(meta) ? net.modificationstation.stationapi.api.util.math.Direction.Axis.X : net.modificationstation.stationapi.api.util.math.Direction.Axis.Z;
                 if (FenceGateBlock.isOpen(meta) || world.getBlockState(x(3), RUNWAY_Y, baseZ + 2).get(FenceGateBlock.AXIS) != axis) {
@@ -73,15 +73,15 @@ public final class BlocksMultiplayerServerSmoke {
                 next(Phase.OPEN);
             }
             case OPEN -> {
-                if (!at(world, B18Blocks.fenceGate, 3)) return;
+                if (!at(world, BlocksFeature.fenceGate, 3)) return;
                 int meta = world.getBlockMeta(x(3), RUNWAY_Y, baseZ + 2);
                 if (!FenceGateBlock.isOpen(meta) || !world.getBlockState(x(3), RUNWAY_Y, baseZ + 2).get(FenceGateBlock.OPEN)) return;
                 gateOpenMeta = meta;
-                give(player, B18Blocks.melon, 1);
+                give(player, BlocksFeature.melon, 1);
                 next(Phase.MELON);
             }
             case MELON -> {
-                if (!at(world, B18Blocks.melon, 4)) return;
+                if (!at(world, BlocksFeature.melon, 4)) return;
                 melonMeta = world.getBlockMeta(x(4), RUNWAY_Y, baseZ + 2);
                 if (melonMeta < 0 || melonMeta > 15) { fail("invalid melon meta=" + melonMeta); return; }
                 give(player, Item.STICK, 1);
@@ -110,7 +110,7 @@ public final class BlocksMultiplayerServerSmoke {
         for (int i = 0; i < player.inventory.main.length; i++) player.inventory.main[i] = null;
         for (int i = 0; i < player.inventory.armor.length; i++) player.inventory.armor[i] = null;
         player.inventory.selectedSlot = 0;
-        give(player, B18Blocks.stoneBrickStairs, 1);
+        give(player, BlocksFeature.stoneBrickStairs, 1);
         player.networkHandler.teleport(baseX + 0.5, RUNWAY_Y, baseZ + 0.5, 0.0F, 0.0F);
     }
 

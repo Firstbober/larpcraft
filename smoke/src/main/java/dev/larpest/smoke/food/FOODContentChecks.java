@@ -15,12 +15,12 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Registration checks for {@code larpest-b18-food}: the seven items and the melon stem resolve by identifier
+ * Registration checks for {@code larpest-food}: the seven items and the melon stem resolve by identifier
  * with unique numeric IDs beyond Beta's ranges, the stem owns no item of its own, and the six foods carry
  * their 26.4.1 values. Registry lookups only, so this class loads without the food jar's classes.
  */
 public final class FOODContentChecks {
-    private static final String MOD = "larpest-b18-food";
+    private static final String MOD = "larpest-food";
     private static final String[] ITEMS = {
         "chicken", "cooked_chicken", "beef", "cooked_beef", "melon_slice", "melon_seeds", "rotten_flesh"};
 

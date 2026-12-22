@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "larpest-blocks:block/stone_bricks"
+    }
+  }
+}

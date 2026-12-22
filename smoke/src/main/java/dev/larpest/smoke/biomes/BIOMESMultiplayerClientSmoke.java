@@ -1,6 +1,6 @@
 package dev.larpest.smoke.biomes;
 
-import dev.larpest.b18biomes.BiomeFixture;
+import dev.larpest.biomes.BiomeFixture;
 import dev.larpest.smoke.SmokeChecks;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "larpest-blocks:block/chiseled_stone_bricks"
+    }
+  }
+}

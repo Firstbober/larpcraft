@@ -1,8 +1,8 @@
 package dev.larpest.smoke.client;
 
-import dev.larpest.b18blocks.B18Blocks;
-import dev.larpest.b18blocks.FenceGateBlock;
-import dev.larpest.b18blocks.PaneBlock;
+import dev.larpest.blocks.BlocksFeature;
+import dev.larpest.blocks.FenceGateBlock;
+import dev.larpest.blocks.PaneBlock;
 import dev.larpest.smoke.SmokeChecks;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -69,34 +69,34 @@ public final class BlocksMultiplayerClientSmoke {
         ItemStack hand = player.getHand();
         switch (phase) {
             case STAIRS -> {
-                if (at(world, B18Blocks.stoneBrickStairs, 0) && holds(hand, B18Blocks.glassPane, 2)) phase(Phase.PANE);
-                else if (holds(hand, B18Blocks.stoneBrickStairs, 1)) retryPlace(client, player, B18Blocks.stoneBrickStairs, 0);
+                if (at(world, BlocksFeature.stoneBrickStairs, 0) && holds(hand, BlocksFeature.glassPane, 2)) phase(Phase.PANE);
+                else if (holds(hand, BlocksFeature.stoneBrickStairs, 1)) retryPlace(client, player, BlocksFeature.stoneBrickStairs, 0);
             }
             case PANE -> {
-                if (at(world, B18Blocks.glassPane, 1)) phase(Phase.SECOND);
-                else if (holds(hand, B18Blocks.glassPane, 2)) retryPlace(client, player, B18Blocks.glassPane, 1);
+                if (at(world, BlocksFeature.glassPane, 1)) phase(Phase.SECOND);
+                else if (holds(hand, BlocksFeature.glassPane, 2)) retryPlace(client, player, BlocksFeature.glassPane, 1);
             }
             case SECOND -> {
                 if (panesConnected(world)) phase(Phase.GATE);
-                else if (at(world, B18Blocks.glassPane, 1) && holds(hand, B18Blocks.glassPane, 1))
-                    retryPlace(client, player, B18Blocks.glassPane, 2);
+                else if (at(world, BlocksFeature.glassPane, 1) && holds(hand, BlocksFeature.glassPane, 1))
+                    retryPlace(client, player, BlocksFeature.glassPane, 2);
             }
             case GATE -> {
-                if (at(world, B18Blocks.fenceGate, 3) && hand != null && hand.itemId == Item.STICK.id) phase(Phase.OPEN);
-                else if (holds(hand, B18Blocks.fenceGate, 1)) retryPlace(client, player, B18Blocks.fenceGate, 3);
+                if (at(world, BlocksFeature.fenceGate, 3) && hand != null && hand.itemId == Item.STICK.id) phase(Phase.OPEN);
+                else if (holds(hand, BlocksFeature.fenceGate, 1)) retryPlace(client, player, BlocksFeature.fenceGate, 3);
             }
             case OPEN -> {
-                if (gateOpen(world) && holds(hand, B18Blocks.melon, 1)) phase(Phase.MELON);
+                if (gateOpen(world) && holds(hand, BlocksFeature.melon, 1)) phase(Phase.MELON);
                 else if (!gateOpen(world) && hand != null && hand.itemId == Item.STICK.id && retryTicks()) {
                     client.interactionManager.interactBlock(player, world, hand, x(3), RUNWAY_Y, baseZ + 2, 1);
                 }
             }
             case MELON -> {
-                if (at(world, B18Blocks.melon, 4) && hand != null && hand.itemId == Item.STICK.id) {
+                if (at(world, BlocksFeature.melon, 4) && hand != null && hand.itemId == Item.STICK.id) {
                     phase(Phase.SETTLE);
                     settleTicks = 0;
                 }
-                else if (holds(hand, B18Blocks.melon, 1)) retryPlace(client, player, B18Blocks.melon, 4);
+                else if (holds(hand, BlocksFeature.melon, 1)) retryPlace(client, player, BlocksFeature.melon, 4);
             }
             case SETTLE -> {
                 if (allPlaced(world) && ++settleTicks >= 8) {
@@ -146,18 +146,18 @@ public final class BlocksMultiplayerClientSmoke {
     private static boolean holds(ItemStack stack, Block block, int count) { return stack != null && stack.itemId == block.asItem().id && stack.count >= count; }
     private static boolean at(World world, Block block, int offset) { return world.getBlockId(x(offset), 100, baseZ + 2) == block.id; }
     private static boolean panesConnected(World world) {
-        return at(world, B18Blocks.glassPane, 1) && at(world, B18Blocks.glassPane, 2)
+        return at(world, BlocksFeature.glassPane, 1) && at(world, BlocksFeature.glassPane, 2)
             && world.getBlockMeta(x(1), 100, baseZ + 2) == 2 && world.getBlockMeta(x(2), 100, baseZ + 2) == 8
             && world.getBlockState(x(1), 100, baseZ + 2).get(PaneBlock.EAST)
             && world.getBlockState(x(2), 100, baseZ + 2).get(PaneBlock.WEST);
     }
     private static boolean gateOpen(World world) {
         int meta = world.getBlockMeta(x(3), 100, baseZ + 2);
-        return at(world, B18Blocks.fenceGate, 3) && FenceGateBlock.isOpen(meta)
+        return at(world, BlocksFeature.fenceGate, 3) && FenceGateBlock.isOpen(meta)
             && world.getBlockState(x(3), 100, baseZ + 2).get(FenceGateBlock.OPEN);
     }
     private static boolean allPlaced(World world) {
-        return at(world, B18Blocks.stoneBrickStairs, 0) && panesConnected(world) && gateOpen(world) && at(world, B18Blocks.melon, 4);
+        return at(world, BlocksFeature.stoneBrickStairs, 0) && panesConnected(world) && gateOpen(world) && at(world, BlocksFeature.melon, 4);
     }
     private static boolean allGone(World world) { for (int i = 0; i < 5; i++) if (world.getBlockId(x(i), 100, baseZ + 2) != 0) return false; return true; }
     private static int x(int offset) { return baseX - 2 + offset; }

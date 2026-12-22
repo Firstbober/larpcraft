@@ -1,6 +1,6 @@
 package dev.larpest.smoke.food;
 
-import dev.larpest.b18food.B18Food;
+import dev.larpest.food.FoodFeature;
 import net.minecraft.block.Block;
 import net.minecraft.block.entity.FurnaceBlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -43,7 +43,7 @@ final class FoodCookingChecks {
         int z = FoodStemChecks.rowZ(baseZ);
         world.setBlock(x, y, z, Block.FURNACE.id, 0);
         FurnaceBlockEntity furnace = (FurnaceBlockEntity) world.getBlockEntity(x, y, z);
-        furnace.setStack(0, new ItemStack(B18Food.rawChicken, 2));
+        furnace.setStack(0, new ItemStack(FoodFeature.rawChicken, 2));
         furnace.setStack(1, new ItemStack(Item.COAL, 1));
         int ticks = 0;
         while (furnace.getStack(2) == null && ticks < TICK_LIMIT) {
@@ -52,7 +52,7 @@ final class FoodCookingChecks {
         }
         chickenTicks = ticks;
         ItemStack output = furnace.getStack(2);
-        chickenOk = output != null && output.itemId == B18Food.cookedChicken.id && output.count == 1
+        chickenOk = output != null && output.itemId == FoodFeature.cookedChicken.id && output.count == 1
             && furnace.getStack(0) != null && furnace.getStack(0).count == 1;
         while ((furnace.getStack(2) == null || furnace.getStack(2).count < 2) && ticks < TICK_LIMIT) {
             furnace.tick();
@@ -60,9 +60,9 @@ final class FoodCookingChecks {
         }
         stackedTicks = ticks - chickenTicks;
         output = furnace.getStack(2);
-        stackedOk = output != null && output.itemId == B18Food.cookedChicken.id && output.count == 2 && furnace.getStack(0) == null;
+        stackedOk = output != null && output.itemId == FoodFeature.cookedChicken.id && output.count == 2 && furnace.getStack(0) == null;
 
-        furnace.setStack(0, new ItemStack(B18Food.rawBeef, 1));
+        furnace.setStack(0, new ItemStack(FoodFeature.rawBeef, 1));
         furnace.setStack(2, null);
         int start = ticks;
         while (furnace.getStack(2) == null && ticks < TICK_LIMIT) {
@@ -71,7 +71,7 @@ final class FoodCookingChecks {
         }
         beefTicks = ticks - start;
         output = furnace.getStack(2);
-        beefOk = output != null && output.itemId == B18Food.cookedBeef.id && output.count == 1 && furnace.getStack(0) == null;
+        beefOk = output != null && output.itemId == FoodFeature.cookedBeef.id && output.count == 1 && furnace.getStack(0) == null;
 
         furnace.setStack(0, new ItemStack(Block.COBBLESTONE, 1));
         furnace.setStack(2, null);
@@ -110,11 +110,11 @@ final class FoodCookingChecks {
         melonZ = FoodStemChecks.rowZ(baseZ);
         world.setBlock(melonX, melonY, melonZ, melon.id, 0);
         FOODGameplaySmoke.clearDrops(world, melonX, melonY, melonZ);
-        int slicesBefore = FOODGameplaySmoke.countDrops(world, B18Food.melonSlice.id, melonX, melonY, melonZ);
+        int slicesBefore = FOODGameplaySmoke.countDrops(world, FoodFeature.melonSlice.id, melonX, melonY, melonZ);
         int melonsBefore = FOODGameplaySmoke.countDrops(world, melon.asItem().id, melonX, melonY, melonZ);
         melon.afterBreak(world, player, melonX, melonY, melonZ, 0);
         world.setBlock(melonX, melonY, melonZ, 0);
-        slices = FOODGameplaySmoke.countDrops(world, B18Food.melonSlice.id, melonX, melonY, melonZ) - slicesBefore;
+        slices = FOODGameplaySmoke.countDrops(world, FoodFeature.melonSlice.id, melonX, melonY, melonZ) - slicesBefore;
         melonItems = FOODGameplaySmoke.countDrops(world, melon.asItem().id, melonX, melonY, melonZ) - melonsBefore;
         FOODGameplaySmoke.clearDrops(world, melonX, melonY, melonZ);
     }
@@ -136,7 +136,7 @@ final class FoodCookingChecks {
         return true;
     }
 
-    /** One slice crafts a seed; nine craft the melon when {@code larpest-b18-blocks} supplies it, otherwise nothing. */
+    /** One slice crafts a seed; nine craft the melon when {@code larpest-blocks} supplies it, otherwise nothing. */
     static boolean checkRecipes(Block melon) {
         CraftingInventory grid = new CraftingInventory(new ScreenHandler() {
             @Override
@@ -144,11 +144,11 @@ final class FoodCookingChecks {
                 return true;
             }
         }, 3, 3);
-        ItemStack slice = new ItemStack(B18Food.melonSlice, 1);
+        ItemStack slice = new ItemStack(FoodFeature.melonSlice, 1);
         ItemStack one = craft(grid, slice, 1);
         ItemStack nine = craft(grid, slice, 9);
         ItemStack none = craft(grid, slice, 0);
-        boolean seedsOk = one != null && one.itemId == B18Food.melonSeeds.id && one.count == 1 && none == null;
+        boolean seedsOk = one != null && one.itemId == FoodFeature.melonSeeds.id && one.count == 1 && none == null;
         boolean melonOk = melon == null ? nine == null
             : nine != null && nine.itemId == melon.asItem().id && nine.count == 1;
         FOODGameplaySmoke.metric("sliceCraftsSeed", seedsOk);

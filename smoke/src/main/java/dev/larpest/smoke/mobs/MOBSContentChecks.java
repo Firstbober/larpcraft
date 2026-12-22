@@ -1,7 +1,7 @@
 package dev.larpest.smoke.mobs;
 
-import dev.larpest.b18mobs.B18Mobs;
-import dev.larpest.b18mobs.block.InfestedBlock;
+import dev.larpest.mobs.MobsFeature;
+import dev.larpest.mobs.block.InfestedBlock;
 import dev.larpest.core.Features;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
@@ -18,8 +18,8 @@ import java.util.Set;
 
 /** Registry and host checks for the entities, pearl item and infested blocks in the mobs jar. */
 public final class MOBSContentChecks {
-    private static final String MOD_ID = "larpest-b18-mobs";
-    private static final String BLOCKS_MOD_ID = "larpest-b18-blocks";
+    private static final String MOD_ID = "larpest-mobs";
+    private static final String BLOCKS_MOD_ID = "larpest-blocks";
     private static final String[] ENTITIES = {"enderman", "cave_spider", "silverfish", "ender_pearl"};
 
     private MOBSContentChecks() {

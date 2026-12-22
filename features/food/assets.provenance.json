@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "assets": [
+    { "path": "assets/larpest-food/stationapi/textures/item/chicken.png", "origin": "mojang", "status": "placeholder", "source": "26.4.1:assets/minecraft/textures/item/chicken.png" },
+    { "path": "assets/larpest-food/stationapi/textures/item/cooked_chicken.png", "origin": "mojang", "status": "placeholder", "source": "26.4.1:assets/minecraft/textures/item/cooked_chicken.png" },
+    { "path": "assets/larpest-food/stationapi/textures/item/beef.png", "origin": "mojang", "status": "placeholder", "source": "26.4.1:assets/minecraft/textures/item/beef.png" },
+    { "path": "assets/larpest-food/stationapi/textures/item/cooked_beef.png", "origin": "mojang", "status": "placeholder", "source": "26.4.1:assets/minecraft/textures/item/cooked_beef.png" },
+    { "path": "assets/larpest-food/stationapi/textures/item/melon_slice.png", "origin": "mojang", "status": "placeholder", "source": "26.4.1:assets/minecraft/textures/item/melon_slice.png" },
+    { "path": "assets/larpest-food/stationapi/textures/item/melon_seeds.png", "origin": "mojang", "status": "placeholder", "source": "26.4.1:assets/minecraft/textures/item/melon_seeds.png" },
+    { "path": "assets/larpest-food/stationapi/textures/item/rotten_flesh.png", "origin": "mojang", "status": "placeholder", "source": "26.4.1:assets/minecraft/textures/item/rotten_flesh.png" },
+    { "path": "assets/larpest-food/stationapi/textures/block/melon_stem.png", "origin": "mojang", "status": "placeholder", "source": "26.4.1:assets/minecraft/textures/block/melon_stem.png" }
+  ]
+}

@@ -1,9 +1,9 @@
 package dev.larpest.smoke.biomes;
 
-import dev.larpest.b18biomes.B18Biomes;
-import dev.larpest.b18biomes.BiomeFixture;
-import dev.larpest.b18biomes.BiomeKind;
-import dev.larpest.b18biomes.BiomeOverlay;
+import dev.larpest.biomes.BiomesFeature;
+import dev.larpest.biomes.BiomeFixture;
+import dev.larpest.biomes.BiomeKind;
+import dev.larpest.biomes.BiomeOverlay;
 import dev.larpest.core.Features;
 import dev.larpest.smoke.SmokeChecks;
 import dev.larpest.smoke.client.SmokeWorld;
@@ -39,7 +39,7 @@ import java.util.Random;
  */
 @Environment(EnvType.CLIENT)
 public final class BIOMESGameplaySmoke {
-    private static final String MOD_ID = "larpest-b18-biomes";
+    private static final String MOD_ID = "larpest-biomes";
     private static final String WORLD_DIR = "larpest-biomes-smoke";
     private static final String WORLD_NAME = "Larpest Biomes Smoke";
     private static final long TIMEOUT_MS = 120_000L;
@@ -194,7 +194,7 @@ public final class BIOMESGameplaySmoke {
         int x = (int) Math.floor(player.x);
         int y = (int) Math.floor(player.y) - 1;
         int z = (int) Math.floor(player.z);
-        world.setBlock(x, y, z, B18Biomes.mycelium.id, 0);
+        world.setBlock(x, y, z, BiomesFeature.mycelium.id, 0);
         BlockState state = world.getBlockState(x, y, z);
         BakedModelManager manager = StationRenderAPI.getBakedModelManager();
         BakedModel model = manager.getBlockModels().getModel(state);
@@ -206,8 +206,8 @@ public final class BIOMESGameplaySmoke {
             stitched &= sprite != null && !MissingSprite.getMissingSpriteId().equals(sprite.getContents().getId());
         }
         world.setBlock(x, y, z, 0, 0);
-        String translation = I18n.getTranslation("tile." + MOD_ID + "." + B18Biomes.MYCELIUM_PATH);
-        boolean untinted = B18Biomes.mycelium.getColorMultiplier(world, x, y, z) == 0xffffff;
+        String translation = I18n.getTranslation("tile." + MOD_ID + "." + BiomesFeature.MYCELIUM_PATH);
+        boolean untinted = BiomesFeature.mycelium.getColorMultiplier(world, x, y, z) == 0xffffff;
         boolean passed = model != manager.getMissingModel() && stitched && untinted && "Mycelium".equals(translation);
         METRICS.put("myceliumQuads", quads.size());
         METRICS.put("model", passed);
@@ -318,6 +318,6 @@ public final class BIOMESGameplaySmoke {
         } else {
             SmokeChecks.LOGGER.error("LARPEST-BIOMES-SMOKE: FAIL {} metrics={}", FAILURES, METRICS);
         }
-        dev.larpest.smoke.client.ScenarioChain.next(client, "larpest-b18-biomes", !passed);
+        dev.larpest.smoke.client.ScenarioChain.next(client, "larpest-biomes", !passed);
     }
 }

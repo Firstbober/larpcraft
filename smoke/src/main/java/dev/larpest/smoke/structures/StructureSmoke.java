@@ -1,14 +1,14 @@
 package dev.larpest.smoke.structures;
 
-import dev.larpest.b18structures.StructureFixture;
-import dev.larpest.b18structures.Structures;
-import dev.larpest.b18structures.gen.Box;
-import dev.larpest.b18structures.gen.Placement;
-import dev.larpest.b18structures.gen.mineshaft.MineshaftCorridor;
-import dev.larpest.b18structures.gen.mineshaft.MineshaftPiece;
-import dev.larpest.b18structures.gen.village.Blacksmith;
-import dev.larpest.b18structures.gen.village.Village;
-import dev.larpest.b18structures.gen.village.Well;
+import dev.larpest.structures.StructureFixture;
+import dev.larpest.structures.Structures;
+import dev.larpest.structures.gen.Box;
+import dev.larpest.structures.gen.Placement;
+import dev.larpest.structures.gen.mineshaft.MineshaftCorridor;
+import dev.larpest.structures.gen.mineshaft.MineshaftPiece;
+import dev.larpest.structures.gen.village.Blacksmith;
+import dev.larpest.structures.gen.village.Village;
+import dev.larpest.structures.gen.village.Well;
 import dev.larpest.core.Features;
 import dev.larpest.smoke.SmokeChecks;
 import net.minecraft.block.Block;
@@ -41,9 +41,9 @@ final class StructureSmoke {
 
     static final Site MINE = new Site(StructureFixture.MINESHAFT_CHUNK_X, StructureFixture.MINESHAFT_CHUNK_Z);
     static final Site VILLAGE = new Site(StructureFixture.VILLAGE_CHUNK_X, StructureFixture.VILLAGE_CHUNK_Z);
-    private static final String BLOCKS = "larpest-b18-blocks";
-    private static final String MOBS = "larpest-b18-mobs";
-    private static final String FOOD = "larpest-b18-food";
+    private static final String BLOCKS = "larpest-blocks";
+    private static final String MOBS = "larpest-mobs";
+    private static final String FOOD = "larpest-food";
 
     private StructureSmoke() { }
 
