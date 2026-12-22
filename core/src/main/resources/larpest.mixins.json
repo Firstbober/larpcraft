@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.larpest.core.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "PlayerEntityMixin",
+    "PlayerEntityTrackerMixin",
+    "PlayerEntityAttackMixin",
+    "PlayerEntityDamageMixin",
+    "GcapiConfigSyncMixin",
+    "FlattenedChunkMetaStateMixin"
+  ],
+  "server": ["PlayerManagerMixin", "ServerPlayNetworkHandlerMixin", "ServerCommandHandlerMixin"],
+  "client": ["LocalRespawnMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

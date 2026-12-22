@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "assets": [
+    {
+      "path": "assets/larpest-hunger/textures/gui/hunger/food.png",
+      "origin": "mojang",
+      "source": "26.4.1:assets/minecraft/textures/gui/sprites/hud/food_full.png + food_half.png + food_empty.png, laid out full/half/empty in one 256x256 sheet",
+      "sourceSha1": [
+        "db663d2a2905931d4dae74b3b822e250f3b1c9bc",
+        "c69b09b7609ef1ec7756e79fd62946b08acb75bb",
+        "bc098e61bd4d49dc50432d68b7d582665c9d0661"
+      ],
+      "status": "placeholder"
+    },
+    {
+      "path": "assets/larpest-hunger/stationapi/sounds/sound/eat.ogg",
+      "origin": "mojang",
+      "source": "26.4.1:assets/minecraft/sounds/random/eat1.ogg (sounds.json entity.generic.eat; asset index 36)",
+      "sourceSha1": [
+        "ebf6fcfa3dd26d6f684fd90388221d4ee4a1af1d"
+      ],
+      "status": "placeholder"
+    },
+    {
+      "path": "assets/larpest-hunger/stationapi/sounds/sound/burp.ogg",
+      "origin": "mojang",
+      "source": "26.4.1:assets/minecraft/sounds/random/burp.ogg (sounds.json entity.player.burp; asset index 36)",
+      "sourceSha1": [
+        "389e837fa8c7f8f09499b43d8710489dfd8c53dd"
+      ],
+      "status": "placeholder"
+    }
+  ]
+}

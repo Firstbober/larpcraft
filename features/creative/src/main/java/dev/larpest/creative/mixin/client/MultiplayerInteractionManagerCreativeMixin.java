@@ -1,0 +1,40 @@
+package dev.larpest.creative.mixin.client;
+
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import dev.larpest.creative.CreativeBreak;
+import net.minecraft.client.MultiplayerInteractionManager;
+import net.minecraft.entity.player.PlayerEntity;
+import net.modificationstation.stationapi.api.entity.player.PlayerHelper;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/**
+ * Breaks the local prediction immediately while vanilla's attackBlock still sends its start packet. The
+ * manager's client field is inherited and cannot be shadowed, so the local player comes from StationAPI's
+ * player helper.
+ */
+@Mixin(MultiplayerInteractionManager.class)
+abstract class MultiplayerInteractionManagerCreativeMixin {
+    @ModifyExpressionValue(
+        method = "attackBlock(IIII)V",
+        at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/block/Block;getHardness(Lnet/minecraft/entity/player/PlayerEntity;)F")
+    )
+    private float larpest$instantBreakHardness(float hardness) {
+        PlayerEntity player = PlayerHelper.getPlayerFromGame();
+        return player != null && CreativeBreak.canBreakInstantly(player) ? 1.0F : hardness;
+    }
+
+    @Inject(method = "processBlockBreakingAction(IIII)V", at = @At("HEAD"), cancellable = true)
+    private void larpest$breakDuringProcessing(int x, int y, int z, int side, CallbackInfo ci) {
+        PlayerEntity player = PlayerHelper.getPlayerFromGame();
+        if (player == null || !CreativeBreak.canBreakInstantly(player)) return;
+
+        if (player.world.getBlockId(x, y, z) != 0) {
+            ((MultiplayerInteractionManager) (Object) this).breakBlock(x, y, z, side);
+        }
+        ci.cancel();
+    }
+}

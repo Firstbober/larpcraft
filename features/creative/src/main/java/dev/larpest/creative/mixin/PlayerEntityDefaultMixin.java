@@ -1,0 +1,20 @@
+package dev.larpest.creative.mixin;
+
+import dev.larpest.creative.GameModes;
+import net.minecraft.entity.player.PlayerEntity;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/**
+ * A player starts in the world's default mode. Saved abilities, when there are any, are read right after
+ * construction and replace it.
+ */
+@Mixin(PlayerEntity.class)
+abstract class PlayerEntityDefaultMixin {
+    @Inject(method = "<init>(Lnet/minecraft/world/World;)V", at = @At("RETURN"))
+    private void larpest$defaultGameMode(CallbackInfo ci) {
+        GameModes.applyDefault((PlayerEntity) (Object) this);
+    }
+}

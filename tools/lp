@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Small, repo-local entry points for porting features. Requires Python 3.11+."""
+
+import argparse
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tomllib
+
+sys.dont_write_bytecode = True
+import lp_api
+import lp_context
+import lp_mixins
+import lp_smoke
+from lp_api import CATALOG, LOOKUP, SNAPSHOT, require_snapshot
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def prepare(args):
+    LOOKUP.mkdir(parents=True, exist_ok=True)
+    log = LOOKUP / 'prepare.log'
+    SNAPSHOT.unlink(missing_ok=True)
+    versions = CATALOG.read_bytes()
+    tasks = [':smoke:lookupSources']
+    if args.reference:
+        tasks.append(':tools:decompileReference')
+    with log.open('w') as stream:
+        result = subprocess.run(['./gradlew', '--console=plain', *tasks], stdout=stream, stderr=subprocess.STDOUT)
+    if result.returncode:
+        raise RuntimeError(f'{log}\n' + '\n'.join(log.read_text(errors='replace').splitlines()[-35:]))
+    for name in ('net.minecraft.entity.player.PlayerEntity', 'net.modificationstation.stationapi.api.event.mod.InitEvent',
+                 'net.glasslauncher.mods.gcapi3.impl.GCCore'):
+        lookup(LOOKUP / 'classes', name, '.class')
+        lookup(LOOKUP / 'sources', name, '.java')
+    SNAPSHOT.write_bytes(versions)
+    print('Indexed:', lp_api.build_index())
+    print(f'Named classes and sources: {LOOKUP} (log: {log})')
+    if args.reference:
+        print(f'Reference: {reference_root()}')
+
+
+def reference_root():
+    return Path('tools/reference') / tomllib.loads(CATALOG.read_text())['versions']['referenceMinecraft']
+
+
+def lookup(root, name, suffix):
+    if not re.fullmatch(r'[\w$]+(?:\.[\w$]+)*', name):
+        raise ValueError(f'Expected a class name, got {name!r}')
+    relative = name.replace('.', '/') + suffix
+    if '.' in name:
+        matches = [root / relative] if (root / relative).is_file() else []
+    else:
+        matches = sorted(root.rglob(relative))
+    if not matches:
+        hint = './gradlew reference' if root == reference_root() else 'tools/lp prepare'
+        raise ValueError(f'{name} not found under {root}. Refresh with {hint} if needed.')
+    if len(matches) > 1:
+        names = [str(p.relative_to(root).with_suffix('')).replace('/', '.') for p in matches]
+        raise ValueError(f'Ambiguous {name}; use one of: {", ".join(names)}')
+    return matches[0]
+
+
+def source(args):
+    if not args.ref:
+        require_snapshot()
+    root = reference_root() if args.ref else LOOKUP / 'sources'
+    for query in args.queries:
+        name, _, literal = query.partition('#')
+        path = lookup(root, name, '.java')
+        print(path)
+        if not literal:
+            continue
+        count = 0
+        for i, line in enumerate(path.read_text().splitlines(), 1):
+            if literal in line:
+                count += 1
+                if count <= 12:
+                    print(f'  {i}: {line.strip()[:220]}')
+        if not count:
+            raise ValueError(f'No literal {literal!r} in {path}')
+        if count > 12:
+            print(f'  ... {count - 12} more matches; narrow the literal')
+
+
+def signature(args):
+    require_snapshot()
+    root = LOOKUP / 'classes'
+    path = lookup(root, args.name, '.class')
+    name = str(path.relative_to(root).with_suffix('')).replace('/', '.')
+    command = ['javap', '-classpath', str(root), '-p', '-s']
+    if args.code:
+        command.append('-c')
+    result = subprocess.run([*command, name], capture_output=True, text=True)
+    if result.returncode:
+        raise RuntimeError(result.stderr.strip())
+    # javap indents declarations two spaces, descriptors and instructions more deeply.
+    header, *members = re.split(r'(?m)^  (?=\S)', result.stdout.rstrip().removesuffix('}'))
+    selected = [header.strip()]
+    missing = set(args.members)
+    for member in members:
+        declaration = member.splitlines()[0]
+        key = declaration.partition('(')[0].rstrip(';').split()[-1]
+        if key == name:
+            key = '<init>'
+        if key in args.members:
+            selected.append('  ' + member.rstrip())
+            missing.discard(key)
+    if missing:
+        raise ValueError(f'Not declared by {name}: {", ".join(sorted(missing))}')
+    output = '\n'.join([*selected, '}'])
+    if len(output) > 4000:
+        dump = LOOKUP / f'{name}.javap'
+        dump.write_text(output + '\n')
+        print(f'{dump} ({len(output.splitlines())} lines; read the relevant range)')
+    else:
+        print(output)
+
+
+def main():
+    os.chdir(ROOT)
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(required=True)
+    lp_context.register(commands)
+    api = commands.add_parser('api', help='query the persistent named JVM member index')
+    api.add_argument('queries', nargs='+', metavar='Class[#memberGlob]')
+    api.add_argument('--parents', action='store_true', help='include declarations on indexed superclasses')
+    api.set_defaults(run=lp_api.api)
+    check = commands.add_parser('check', help='preflight all registered mixin targets and literal selectors')
+    check.set_defaults(run=lambda args: lp_mixins.check())
+    setup = commands.add_parser('prepare', help='build local named class and source snapshots with Gradle')
+    setup.add_argument('--reference', action='store_true', help='also prepare the pinned modern reference')
+    setup.set_defaults(run=prepare)
+    src = commands.add_parser('src', help='locate named sources and optional literal matches')
+    src.add_argument('--ref', action='store_true', help='search the modern reference instead')
+    src.add_argument('queries', nargs='+', metavar='Class[#literal]')
+    src.set_defaults(run=source)
+    sig = commands.add_parser('sig', help='exact declared JVM signatures, including overloads')
+    sig.add_argument('--code', action='store_true', help='also show bytecode for selected members')
+    sig.add_argument('name', metavar='Class')
+    sig.add_argument('members', nargs='+', metavar='member')
+    sig.set_defaults(run=signature)
+    lp_smoke.register(commands)
+    args = parser.parse_args()
+    args.run(args)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, RuntimeError, ValueError) as error:
+        sys.exit(f'lp: {error}')

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "larpest-hunger",
+  "version": "${version}",
+  "name": "Larpest Hunger",
+  "description": "Backports the modern hunger system to Beta 1.7.3.",
+  "license": "All Rights Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "gcapi3": [
+      "dev.larpest.hunger.HungerConfig"
+    ],
+    "stationapi:event_bus": [
+      "dev.larpest.hunger.HungerFeature"
+    ],
+    "stationapi:event_bus_client": [
+      "dev.larpest.hunger.client.HungerClient"
+    ],
+    "stationapi:event_bus_server": [
+      "dev.larpest.hunger.HungerDedicated"
+    ]
+  },
+  "mixins": [
+    "larpest-hunger.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "*",
+    "minecraft": "1.0.0-beta.7.3",
+    "java": ">=17",
+    "stationapi": "*",
+    "gcapi3": "*",
+    "larpest": ">=0.1.0"
+  }
+}

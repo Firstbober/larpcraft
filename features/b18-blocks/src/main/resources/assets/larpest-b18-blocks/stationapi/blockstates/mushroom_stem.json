@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "larpest-b18-blocks:block/mushroom_stem"
+    }
+  }
+}

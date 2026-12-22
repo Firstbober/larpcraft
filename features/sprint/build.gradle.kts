@@ -1,0 +1,13 @@
+plugins {
+    id("dev.larpest.mod")
+}
+
+larpestMod {
+    modId = "larpest-sprint"
+}
+
+// Sibling modules are consumed through their `namedElements` configuration: the dev jar with the named
+// classes of a dev run. The default runtime variant is the remapped production jar, which is what ships.
+dependencies {
+    implementation(project(path = ":core", configuration = "namedElements"))
+}

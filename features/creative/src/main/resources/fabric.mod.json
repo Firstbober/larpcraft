@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "larpest-creative",
+  "version": "${version}",
+  "name": "Larpest Creative",
+  "description": "Backports the modern creative game mode to Beta 1.7.3.",
+  "license": "All Rights Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "stationapi:event_bus": [
+      "dev.larpest.creative.CreativeFeature",
+      "dev.larpest.creative.WorldDefaults",
+      "dev.larpest.creative.CreativeReach"
+    ],
+    "stationapi:event_bus_client": [
+      "dev.larpest.creative.client.CreativeClient"
+    ],
+    "stationapi:event_bus_server": [
+      "dev.larpest.creative.CreativeDedicated"
+    ]
+  },
+  "mixins": [
+    "larpest-creative.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "*",
+    "minecraft": "1.0.0-beta.7.3",
+    "java": ">=17",
+    "stationapi": "*",
+    "larpest": ">=0.1.0"
+  }
+}

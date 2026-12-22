@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "larpest-b18-mobs:block/infested_chiseled_stone_bricks"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "larpest-sprint",
+  "version": "${version}",
+  "name": "Larpest Sprint",
+  "description": "Backports modern sprinting to Beta 1.7.3.",
+  "license": "All Rights Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "gcapi3": [
+      "dev.larpest.sprint.SprintConfig"
+    ],
+    "stationapi:event_bus": [
+      "dev.larpest.sprint.SprintFeature"
+    ],
+    "stationapi:event_bus_client": [
+      "dev.larpest.sprint.client.SprintClient"
+    ],
+    "stationapi:event_bus_server": [
+      "dev.larpest.sprint.SprintDedicated"
+    ]
+  },
+  "mixins": [
+    "larpest-sprint.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "*",
+    "minecraft": "1.0.0-beta.7.3",
+    "java": ">=17",
+    "stationapi": "*",
+    "gcapi3": "*",
+    "larpest": ">=0.1.0"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "larpest",
+  "version": "${version}",
+  "name": "Larpest Core",
+  "description": "Shared contracts and hooks for the Larpest backport features.",
+  "license": "All Rights Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "stationapi:event_bus": [
+      "dev.larpest.core.LarpestCore"
+    ]
+  },
+  "mixins": [
+    "larpest.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "*",
+    "minecraft": "1.0.0-beta.7.3",
+    "java": ">=17",
+    "stationapi": "*",
+    "gcapi3": "*"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.larpest.b18mobs.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "EntityFallDistanceAccessor"
+  ],
+  "server": [],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

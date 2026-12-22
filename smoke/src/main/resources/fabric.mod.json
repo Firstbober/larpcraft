@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "larpest-smoke",
+  "version": "${version}",
+  "name": "Larpest Smoke",
+  "description": "Development-only assertions behind the smokeServer and smokeClient tasks. Never shipped.",
+  "license": "All Rights Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "stationapi:event_bus_client": [
+      "dev.larpest.smoke.SmokeFeature"
+    ],
+    "stationapi:event_bus_server": [
+      "dev.larpest.smoke.SmokeFeature"
+    ]
+  },
+  "mixins": [
+    "larpest-smoke.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "*",
+    "minecraft": "1.0.0-beta.7.3",
+    "java": ">=17",
+    "stationapi": "*",
+    "larpest": "*"
+  }
+}

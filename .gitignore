@@ -1,0 +1,30 @@
+# Gradle
+.gradle/
+build/
+
+# Dev runs (Loom): worlds, logs, Fabric's processed-mod cache and Mojang's downloaded resources stay local.
+# Only the smoke server's properties are versioned.
+**/run/*
+!**/run/server.properties
+
+# Decompilation of the behavioural reference: Mojang code, never committed
+tools/reference/
+
+# Python
+__pycache__/
+*.pyc
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+out/
+/bin/
+
+# OS
+.DS_Store
